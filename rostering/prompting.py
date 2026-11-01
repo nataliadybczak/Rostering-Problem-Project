@@ -40,6 +40,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from . import cases
 from .config import BASE_DIR
 from .equations import CONSTRAINTS, EQUATIONS, OBJECTIVES, Equation
 from .verify import CHECKS
@@ -49,6 +50,8 @@ SETS_DIR = PROMPTS_DIR / "sets"
 DEFAULT_SET = "s3_spec"
 RUNS_DIR = BASE_DIR / "runs"
 ORDER = [eq.id for eq in CONSTRAINTS + OBJECTIVES]
+VERIFY_MODULE = "rostering.verify"            # rostering.cases.use_case switches these for another case
+BENCH_PREFIX = "benchmark"
 
 OUTPUT_DESCRIPTIONS = {
     "pandemic_bundle": "`m.pandemic_bundle`",
@@ -273,7 +276,7 @@ class EquationRun:
 
 
 def verify_file(eq_id: str, path: Path, function: str, samples: int, timeout: int) -> dict:
-    cmd = [sys.executable, "-m", "rostering.verify", eq_id, "--impl", f"{path}:{function}",
+    cmd = [sys.executable, "-m", VERIFY_MODULE, eq_id, "--impl", f"{path}:{function}",
            "--json", "--samples", str(samples)]
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, cwd=BASE_DIR, timeout=timeout)
@@ -407,7 +410,7 @@ def run(args, provider: Provider | None = None) -> Path:
     model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
     run_dir = Path(args.out) if args.out else RUNS_DIR / f"{stamp}_{args.set}_{provider.name}_{model_tag}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"set": args.set, "provider": provider.name, "model": provider.model, "attempts": args.attempts,
+    meta = {"case": cases.current(), "set": args.set, "provider": provider.name, "model": provider.model, "attempts": args.attempts,
             "samples": args.samples, "equations": len(ids), "commit": _git_commit(), "started": stamp}
     (run_dir / "config.json").write_text(json.dumps(meta, indent=1))
     (run_dir / "system.md").write_text(_read("system.md", args.set) + "\n")
@@ -457,9 +460,9 @@ def benchmark(args) -> Path:
         raise SystemExit("benchmark needs a model provider, not manual")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
-    bench_dir = Path(args.out) if args.out else RUNS_DIR / f"benchmark_{stamp}_{provider.name}_{model_tag}"
+    bench_dir = Path(args.out) if args.out else RUNS_DIR / f"{BENCH_PREFIX}_{stamp}_{provider.name}_{model_tag}"
     bench_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"provider": provider.name, "model": provider.model, "sets": ", ".join(sets), "repeats": args.repeats,
+    meta = {"case": cases.current(), "provider": provider.name, "model": provider.model, "sets": ", ".join(sets), "repeats": args.repeats,
             "attempts": args.attempts, "samples": args.samples, "commit": _git_commit(), "started": stamp}
     (bench_dir / "config.json").write_text(json.dumps(meta, indent=1))
 
@@ -531,6 +534,8 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Prompts for the single equations and their verification.")
+    parser.add_argument("--case", choices=sorted(cases.CASES),
+                        help="case study (default: rostering, or the case recorded in the run for report/check)")
     sub = parser.add_subparsers(dest="command_name", required=True)
 
     sub.add_parser("sets", help="list the prompt sets")
@@ -563,6 +568,8 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--verify-timeout", type=int, default=600)
 
     args = parser.parse_args(argv)
+    recorded = getattr(args, "path", None) or getattr(args, "run_dir", None)
+    cases.use_case(args.case or (cases.case_of(Path(recorded)) if recorded else "rostering"), sys.modules[__name__])
     if args.command_name == "sets":
         for set_name in list_sets():
             config = _set_config(set_name)

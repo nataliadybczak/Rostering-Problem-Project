@@ -1,0 +1,201 @@
+llm,set,repeat,equation,hash,class,detail
+haiku,s0_name,1,D2,115baced83fae6795de0e5e8fd5763c943bb2d09,genuine,1/13 admissible: reference
+haiku,s0_name,1,D3,42be9faae1ec506b1b75ff3549b97c7a9c5ae6df,genuine,5/25 admissible: reference
+haiku,s0_name,1,L3,5f6fc42cdaff094f525b8c1721623f5ebe3ea047,genuine,3/13 admissible: reference
+haiku,s0_name,1,O1,a7fa57e5c913059f1de6ff7df46977511c33a6df,genuine,5/26 admissible: reference
+haiku,s0_name,1,O2,004499decf8a717f9f6d1eb1c82bc7b33b7009e8,contextual,"8 mismatches, all on solutions violating other constraints"
+haiku,s0_name,1,O4,ff02c04be595d9fcf1aabb7b206dae826aa08f65,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s0_name,1,O6,6803dce1810ea8297a89ecfddf439fc892eb3329,genuine,5/20 admissible: reference
+haiku,s0_name,1,R4,8a043cd8d20c57768538cc002d46a6595254cbaa,genuine,1/2 admissible: reference
+haiku,s0_name,1,R6,2a0a3e256e098a9b70316f5446872f5d79ca28ca,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s0_name,1,R8,92c20f7b80a0962262c96d9ed6d5536ad324aeb2,contextual,"13 mismatches, all on solutions violating other constraints"
+haiku,s0_name,2,D2,ebc3e65d35f3624755d4a57215885504efaa7dc6,genuine,1/13 admissible: reference
+haiku,s0_name,2,L2,46d7472df10fd71ce1f047e4f63a809f9a543969,error,TypeError
+haiku,s0_name,2,O1,2916a9db8521f34725b308405d6212cd80ccb213,genuine,5/26 admissible: reference
+haiku,s0_name,2,O2,6a90d6d17f3c948ed21436a30d8e3f46fe7ada4b,contextual,"8 mismatches, all on solutions violating other constraints"
+haiku,s0_name,2,O4,04d4b29c935685fc2ce9ac7b0d3b3ea7fa4da784,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s0_name,2,O6,18995767a8b020b2fbf32daf977ea25574a0acb4,genuine,5/20 admissible: reference
+haiku,s0_name,2,R4,81958da338f5056c0ccfaa13e882cb35e49abf6e,genuine,1/2 admissible: reference
+haiku,s0_name,2,R8,b8f177d5d3b9603bbd1bc8e04398e5516e021d9e,contextual,"13 mismatches, all on solutions violating other constraints"
+haiku,s0_name,3,D1,66c1788b019a9eb197811423c95ddbebad7283df,contextual,"2 mismatches, all on solutions violating other constraints"
+haiku,s0_name,3,D2,79e4c783e4ca7d9c9bdac23f93c7fff6525bf4b9,genuine,1/13 admissible: reference
+haiku,s0_name,3,D3,a2e306e9e1455c2b99a29eb9dbd4ac65e1a5e5d1,genuine,5/26 admissible: reference
+haiku,s0_name,3,K5,1c1f9107fc871f2ee0dd8bb213bb22a820562a5f,genuine,4/13 admissible: reference
+haiku,s0_name,3,O1,c0414d2f5156fc9263de663b5cbdc913e68e29ea,genuine,5/26 admissible: reference
+haiku,s0_name,3,O2,ebf26eed4488daaf3c671cd34efaad72c10ab653,contextual,"12 mismatches, all on solutions violating other constraints"
+haiku,s0_name,3,O4,be8afa144241f47165797b32ad3422af4f58789d,genuine,1/16 admissible: reference
+haiku,s0_name,3,O6,919e007b68aba4e1d735eb6da957cbd828b3801c,genuine,5/20 admissible: reference
+haiku,s0_name,3,R6,64982044889521bb75d7f8c86cddae10c9053b93,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s0_name,3,R8,6b31c63f522acd555cc68a20089b07cf4a7c00a8,contextual,"13 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,1,D2,3109de3e093aad89104781ed8d4d3d1ac8a9b988,genuine,1/13 admissible: reference
+haiku,s1_intent,1,O1,746a4fb39d296a51385e5d2a03aaa2924aaf14d0,genuine,5/26 admissible: reference
+haiku,s1_intent,1,O2,98e2a6c8ea42a1de46078d27ef277250a7a8f1df,contextual,"12 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,1,O4,bf6d13630853ac72c894b3e2e54cfafdce7492b8,genuine,1/12 admissible: reference
+haiku,s1_intent,1,O6,54d4fe904eaebbe8df38d215b89bba78c012286d,genuine,5/20 admissible: reference
+haiku,s1_intent,1,R4,5114a1b4015c25e6cb8460f487f3894206c4b084,genuine,1/2 admissible: reference
+haiku,s1_intent,1,R6,2acf340d13a419f8a369ba35fcdfb0511e0fd91b,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,1,R8,fb84b6f36232ea231e63384cee95d5f60548e316,contextual,"15 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,2,D2,118fc9e79904644f5eb44d9fc5d0d9ad45f76fe4,genuine,1/13 admissible: reference
+haiku,s1_intent,2,D3,9430a80cc5359d33c2cb9fc34e6454e351563cf0,genuine,5/26 admissible: reference
+haiku,s1_intent,2,O1,fe4a22140e8117ee3ade7e5ae701c753f6aa525e,genuine,5/26 admissible: reference
+haiku,s1_intent,2,O2,a7cf0e64d95e2de4dcbf985ad055c8aa499edfc5,contextual,"12 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,2,O4,281bfcb544b728b299774e551785f764075b8239,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,2,O6,ec35026e84d1d8e54970a2717050544f7a2c9039,genuine,5/20 admissible: reference
+haiku,s1_intent,2,R6,e6b388321cb08efb7fe96e88975474feecdb298e,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,2,R8,0268f970f8b1d7bd3fe1965a041e472cbdc459fd,contextual,"15 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,3,D1,72f9a59a6ad1ce4446e9101687d8d829122bdc18,contextual,"4 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,3,D2,fb4c7df2c33b85c8e640642c2e0df448b54e4b82,genuine,1/13 admissible: reference
+haiku,s1_intent,3,D3,849d2ceea5ccef12937aef20237b992f7b725652,genuine,5/26 admissible: reference
+haiku,s1_intent,3,O1,c62610a33179342ef451798bfdbe95af08a80338,genuine,5/26 admissible: reference
+haiku,s1_intent,3,O2,7cbf70785f05781f8477e600141a8fa8c5211635,contextual,"12 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,3,O3,0b49d8494840b7ed519bd78a90524153555117f4,genuine,5/26 admissible: reference
+haiku,s1_intent,3,O4,73643b773314fd7cc8be27cff33ecb3cedee331b,genuine,1/13 admissible: reference
+haiku,s1_intent,3,O6,c66f9d811182d6aea12dd034a8599b9a3c11fcc7,genuine,5/20 admissible: reference
+haiku,s1_intent,3,R5,6dd21ad583600cec139e6d7bf21235130c807489,error,KeyError
+haiku,s1_intent,3,R6,4369673ecad880cb960c09b3ac9f239847f43a94,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s1_intent,3,R8,461cea42686cbed730292653272acfabc2a85706,contextual,"15 mismatches, all on solutions violating other constraints"
+haiku,s2_rules,1,D2,3f4344f47f6a5abf3f9ae2de24efc10f6cf9517e,genuine,1/13 admissible: reference
+haiku,s2_rules,1,O6,a1d470dc7aac7a778dbafef0914066aa99197e56,genuine,5/20 admissible: reference
+haiku,s2_rules,2,D2,42ff6a4538268d2beef19ced3c6e6beeb6f35011,genuine,1/13 admissible: reference
+haiku,s2_rules,2,O2,49a839544d5fa0bf06c271c6edd6011ec8f7b373,contextual,"5 mismatches, all on solutions violating other constraints"
+haiku,s2_rules,2,O4,215924fcf883bfb0a52c32a37ccd150cb6e08f63,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s2_rules,2,O6,e32597c31e802a579f3e775a8f4f123636034e0d,genuine,5/20 admissible: reference
+haiku,s2_rules,3,O2,79a73fb1569e654d61d2202efce469037ca98e57,contextual,"5 mismatches, all on solutions violating other constraints"
+haiku,s2_rules,3,O4,51cdbef14e2652b84996875ef340e5b0222c1aee,contextual,"1 mismatches, all on solutions violating other constraints"
+haiku,s2_rules,3,O6,5515c16e7cd42700aab044e2221dfeb838ea9934,genuine,5/20 admissible: reference
+opus,s0_name,1,D1,c780e705b7d412d92f161b473298e285ee9a8744,contextual,"2 mismatches, all on solutions violating other constraints"
+opus,s0_name,1,D2,4a78c93217939f01d981386f2de729f1e72aa5e6,genuine,1/13 admissible: reference
+opus,s0_name,1,K4,1c7c0a706969047a652e6d768a69b463358b6b0f,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,1,K5,ada0ca686be6e4e5adfa0eac7aaa569942c5afd3,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,1,L2,95df1e22d852026cc89ddab436f7cd0d20887157,contextual,"2 mismatches, all on solutions violating other constraints"
+opus,s0_name,1,O1,12e43c87e7a848d4f984767f1681899ae02f205a,genuine,5/26 admissible: reference
+opus,s0_name,1,O2,fbfef6a82f4dbc81fddd6e4a92b9fc712e431641,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s0_name,1,O4,4512083c4251af31ea6e0703c4ae4de28bfb9541,genuine,1/13 admissible: reference
+opus,s0_name,1,O6,fb44bb262f3e62c2bf8ab5ffa8f84a83eaadd8ce,genuine,5/20 admissible: reference
+opus,s0_name,1,R4,efe2bccc880ebf3fedf8627327dbda0b32315a29,genuine,1/2 admissible: reference
+opus,s0_name,1,R8,024a0931896c8038c824a986f767fdb2f5445033,contextual,"13 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,D2,8db8afbef752d4813acd7e84ff318b97ac218465,genuine,1/13 admissible: reference
+opus,s0_name,2,K4,bd9c3e8719c955659de5b417927151ece16f9a46,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,K5,929378fd8a92287bc0cf6fe47496a86f23de87d7,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,L2,39387ca395d318cb389a7a03f2188c76ad551408,contextual,"2 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,O1,8103ed73b6adf1c0479b06cc6b7b14f1b339b971,genuine,5/26 admissible: reference
+opus,s0_name,2,O2,e89410be3beca1b341446e29add306d28f22a63b,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,O4,53498dca2e487cadd9b919aa1074b568ae9cadfd,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,O6,2706f2982863de9f07ac551a174b878712f1a44b,genuine,5/20 admissible: reference
+opus,s0_name,2,R2,55046c4bbf24e44228f65c533fab643404ed4428,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,R4,48a6e957ded7be4cc10db0e3234a45688e8be61a,genuine,1/2 admissible: reference
+opus,s0_name,2,R6,a4e1e93e35521e7b1e0f56d1b8a6df004d67a6fd,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,2,R8,db52ee0476eb2035a66928e4d612d12e202f5999,contextual,"14 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,D1,ae982ba138cac91be737fe927d35464f6b80f13e,contextual,"2 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,D2,a08cc3dfdfbaf9092db024eed72a4adbed30dd34,genuine,1/13 admissible: reference
+opus,s0_name,3,K4,5474cdb389f7f2d41eaf6e995d7c4bb079beff68,contextual,"3 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,K5,042ae993d0f1908ded1d12aec6fee998353f10ff,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,O1,1098fe11ffe1d5d07fa60629fcd9c7eba0add86b,genuine,5/26 admissible: reference
+opus,s0_name,3,O2,6cc4102c59d060be93d5e7c3da5080c7559ccc39,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,O4,c2aff0146dbe32d4a71befdef2df174afc868f9a,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s0_name,3,O6,fab7dee7c932d8778fca0f5373012d9b2624c33b,genuine,5/20 admissible: reference
+opus,s0_name,3,R8,758ba76b2f6fe55297ad029f51aebc4585612be1,contextual,"13 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,D1,035638d08960d4da5ca3b78755251569b9ae00bd,contextual,"2 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,D2,d4a161e48ca2d7bcaee3d72f75c8d8a0e85c6f9e,genuine,1/13 admissible: reference
+opus,s1_intent,1,K4,43c97f7056f92c34ca4beee9269443b91d545a2a,contextual,"3 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,K5,6645b9701be05010de8a461e1fec2f21bff39446,contextual,"4 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,O1,768eafbc6e363b1a8f0f0b9216c7d321a14267ce,genuine,5/26 admissible: reference
+opus,s1_intent,1,O2,b40afbff9565cb913525da7f6f8ef790b3001ae0,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,O4,a4c3f52cdec442719943bb369a89ec80cd2b37d6,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s1_intent,1,O6,051f5db7ac319ee1f0dbbc6ccdd7eccdcdf199eb,genuine,5/20 admissible: reference
+opus,s1_intent,1,R8,f69714bc7b4b2fa795b397ccaf19656f4c606e86,contextual,"15 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,D1,d1da638ee03c9d33d1daf0012d26838d364995d1,contextual,"3 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,D2,e01bdb96653c18cf45582948c0e6b04d2364b3fb,genuine,1/13 admissible: reference
+opus,s1_intent,2,K4,0b71ed8e6436352a62a785b8aa9bc6bf06a7195a,contextual,"3 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,K5,49e828098f1ab5c6e3b693db527688d029aac061,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,O1,64335ab116f4a53c359b1d47d76543fdaa8e60e6,genuine,5/26 admissible: reference
+opus,s1_intent,2,O2,d0af876d844b031be41c6ab421485668546afe5c,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,O4,848051381f1f8449bc9eaf76ed36b641fc92ff22,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s1_intent,2,O6,47cb4c6a375fc28a660c5cb1d35a258f8a0d046a,genuine,5/20 admissible: reference
+opus,s1_intent,2,R8,8f6efef9cb73723938540504bb719c7365188b35,contextual,"15 mismatches, all on solutions violating other constraints"
+opus,s1_intent,3,D2,8aafea55a0cf58135755af991d8ff9e87e7414c2,genuine,1/13 admissible: reference
+opus,s1_intent,3,K4,7b037a7abcd0347c8abaea09bb6ad690bb92c385,contextual,"3 mismatches, all on solutions violating other constraints"
+opus,s1_intent,3,K5,2565bf5f103a0b33732a6fabdf49ce913b00994c,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s1_intent,3,O1,508398881c252d6d5ea89deaf61bb52e3d9242f5,genuine,5/26 admissible: reference
+opus,s1_intent,3,O2,a82526300ee13a8e10bf15c7479e7bf0175f468e,contextual,"12 mismatches, all on solutions violating other constraints"
+opus,s1_intent,3,O4,387dc3258f3bf2fd31eccd534ab6db86393ef20c,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s1_intent,3,O5,1d68bee2b96f69149662af221d4b60016b54f1c2,error,aborted
+opus,s1_intent,3,O6,9f5c1dae4eda5904d85c6151d825dd53feb8b8e0,genuine,5/20 admissible: reference
+opus,s1_intent,3,R4,b2ac42cf9fb02531ed86e450c28d0fb1d0203dba,genuine,1/2 admissible: reference
+opus,s1_intent,3,R8,a6ed9e0e3b8a6dbb76422374f6e9573e51e72c9a,contextual,"15 mismatches, all on solutions violating other constraints"
+opus,s2_rules,1,D2,6d9848db364515556e0522dc28fca6920e55acae,error,aborted
+opus,s2_rules,1,L2,5c7524be70ddb759dd7a6ed7000529c94fc02b22,genuine,4/13 admissible: reference
+opus,s2_rules,1,O2,fe4c10d95371c8e42aaefc81c6339d1689c1ef8f,contextual,"5 mismatches, all on solutions violating other constraints"
+opus,s2_rules,1,O4,eb4f03987b49215c3bceab872c4a8a13b8da02d0,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s2_rules,2,D2,287bff6dec41f12b739940a449624e7166c9084f,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s2_rules,2,O2,8a3cc655958a9f3f3f7aafe729057860e6b05682,contextual,"5 mismatches, all on solutions violating other constraints"
+opus,s2_rules,2,O4,b7a546d9c79f0f0b7a35de457f4b0523fb9ce7af,contextual,"1 mismatches, all on solutions violating other constraints"
+opus,s2_rules,3,D2,e182840baeb9a31d9e58203dba763fb21b58b8c1,genuine,1/13 admissible: reference
+opus,s2_rules,3,O2,3a0f67dd2545b2387b0d8fb2b9450cbeec7b5880,contextual,"5 mismatches, all on solutions violating other constraints"
+opus,s2_rules,3,O4,042a768a37456ebd32a19de96209d3974105dbdc,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,1,D1,9f11fbe35b78a04d33ab88dfa2e8f30e55db2317,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,1,D2,e42b6d9655b3ef3c622f900f933424531df6a8be,genuine,1/13 admissible: reference
+sonnet,s0_name,1,O1,7ff9c9c60203fbeeb5d2fef1c34381eb9c80e86b,genuine,5/26 admissible: reference
+sonnet,s0_name,1,O2,ad597e527097cb10ba2ab5a2e1d1192f256053a5,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,1,O4,c36172d15af33514b87c57db2ec6069a4c94a98c,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,1,O6,a9c57b13e2042015958d6295afff12aa2453c3af,genuine,5/20 admissible: reference
+sonnet,s0_name,1,R2,5db6fa0d1050587ad3a8e2d2ba6cc397076edfe1,genuine,1/8 admissible: reference
+sonnet,s0_name,1,R4,1b95ccb08c420983386d6c214f15bab3ee19d341,genuine,1/4 admissible: reference
+sonnet,s0_name,1,R8,64a7518c2ba6013521768cd55e7886e5a51c544c,contextual,"13 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,D1,6f0be788005fb31f73446e13f7b990b01df5168e,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,D2,e42b6d9655b3ef3c622f900f933424531df6a8be,genuine,1/13 admissible: reference
+sonnet,s0_name,2,K5,b7850cd03b21a8af10a953130a6556b47e5024c4,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,L2,685d4f8af6b08e9afa5baf4dafbb605b9e6e2b5e,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,O1,1deff3a5335335a621db008cac8d55ac55868c9f,genuine,5/26 admissible: reference
+sonnet,s0_name,2,O2,3ffda24691751658aa34975b044a9c31f8beb12f,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,O4,229427c584ac325a0e5d3a08286eb1974f071104,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,O6,899711c23c51a92777a1b9e961f64a2e98203d2b,genuine,5/20 admissible: reference
+sonnet,s0_name,2,R2,880e37c87428f1100cb5cc62e386d6715dd4861c,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,2,R8,3d8921e537b9fc3f98b0a9466946002acf13e0ad,contextual,"13 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,D1,9d04d6f647d04139bba6c0d15c47e3a1847d5134,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,D2,16f41d65ae796b6e730260ab29518314326fc245,genuine,1/13 admissible: reference
+sonnet,s0_name,3,K5,4f75456ea288afe9d4d5055ff7baf8b9ff87d645,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,O1,9b2328c738b6d3cc9f9e1803beee6177ad25e190,genuine,5/26 admissible: reference
+sonnet,s0_name,3,O2,5405a445860759494421c8bcb7dbad97dd0559f8,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,O4,bb4a0a7fe52d70d81eb7b15f414c7871caebd7b4,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,O6,ebd120d929663f1e9336a27a3ca9d8e4e8cbea3d,genuine,5/20 admissible: reference
+sonnet,s0_name,3,R4,676d4a9fc07cfb434fcfb51b463616ae2b9a5107,genuine,1/4 admissible: reference
+sonnet,s0_name,3,R6,2edc1ad1f57333c09ab67e9f826d1bcfac537b6e,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s0_name,3,R8,e2dd4c53f39af1c7a5626d4221ed70031cbc158b,contextual,"13 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,1,D1,1a6589ecde67d6ae99020f916ac2b96f5a133c3f,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,1,D2,e42b6d9655b3ef3c622f900f933424531df6a8be,genuine,1/13 admissible: reference
+sonnet,s1_intent,1,O1,d1bfbc57d0266ba08f668481aa675e9bc01bfd9d,genuine,5/26 admissible: reference
+sonnet,s1_intent,1,O2,1bd86b5d96512c5c7cbcf72ac00bbaca7d5dd293,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,1,O4,2413ece1e056da908633ec0a6f7f46f5849ff029,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,1,O6,e2bd2768c792b0c59b5a3066d8ce97530f1109a2,genuine,5/20 admissible: reference
+sonnet,s1_intent,1,R6,57d4ca57158048fb60a0637eb820afe17622e9e7,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,1,R8,7bb53cc1842293be3320dd93bc4b1e63f2fd90bc,contextual,"15 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,D1,1a6589ecde67d6ae99020f916ac2b96f5a133c3f,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,D2,e42b6d9655b3ef3c622f900f933424531df6a8be,genuine,1/13 admissible: reference
+sonnet,s1_intent,2,K4,dd399eebf73a5ead97395db678ce45e4182d6756,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,O1,70c7e6d1f26ed57669f473d30ebbb538c1f24717,genuine,5/26 admissible: reference
+sonnet,s1_intent,2,O2,6b4277dbda4e7ed2e67d3d3f93732794c205ba49,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,O4,d2cab2109635622c12030d795938cfa59c84bf7c,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,O6,2521f1c19a78bd49aa7cd23fa82642c91df30ef3,genuine,5/20 admissible: reference
+sonnet,s1_intent,2,R6,f501671d7e8ab4329009f9a236496542895fb4ba,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,2,R8,e49603d5a98608e435139be634caef51bcded6bd,contextual,"15 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,D1,c9498fa4df542fe7972bb6566b688cd572ad1558,contextual,"2 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,D2,16f41d65ae796b6e730260ab29518314326fc245,genuine,1/13 admissible: reference
+sonnet,s1_intent,3,K4,d95cbbb16776472b9541d0527487cceaef0dddf3,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,K5,12585e8ca2b613bcb03e4439be3b507c8fff5c83,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,O1,fc9d9da4b8afb5fce5532b3b7ec2e7cd9b5d3143,genuine,5/26 admissible: reference
+sonnet,s1_intent,3,O2,d51341a16bc4b9e15af60fe2e5a7e9ef86792f5e,contextual,"12 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,O4,d406a3432719a66ebc3616e990f4b5ff6c8a05a4,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,O6,2311b60276b56ef59d6369986961c487b8457411,genuine,5/20 admissible: reference
+sonnet,s1_intent,3,R2,66a5277382d03179e8f8ec5a5bcb8267a8d99a8b,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s1_intent,3,R8,cc188d77a6ce78c42cb77836358f55b3ac7e05dc,contextual,"15 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,1,D2,c6aa27c8b15fe28c9ade1c6b51efb5060966d069,genuine,1/13 admissible: reference
+sonnet,s2_rules,1,O2,839d6255d28d8ff2e6e22d9df1efae4e7a6b9140,contextual,"5 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,1,O4,b9009a3262accd820e6ef80911ccd78f1b36df18,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,2,D2,c6aa27c8b15fe28c9ade1c6b51efb5060966d069,genuine,1/13 admissible: reference
+sonnet,s2_rules,2,O2,1a205e743671d1636cd9284bf17054e26f07f837,contextual,"5 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,2,O4,f58681757154e662cd0fd4cf60b3eeb6b8396b68,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,3,D2,1b2fd688df99b60f17394f66ff2b3e357b7dcef7,genuine,1/13 admissible: reference
+sonnet,s2_rules,3,O2,852ba64a7ee845feefc2b30aa8eff65bdd0d66dc,contextual,"5 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,3,O4,404f092d91c2da60a45919ee069b232baba67866,contextual,"1 mismatches, all on solutions violating other constraints"
+sonnet,s2_rules,3,O6,1034465fddd7794477962d091a0df2367ee03a87,contextual,"5 mismatches, all on solutions violating other constraints"
