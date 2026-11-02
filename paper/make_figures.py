@@ -37,7 +37,7 @@ def load() -> pd.DataFrame:
         df["llm"] = Path(path).parent.name.rsplit("_", 1)[-1]
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
-    df = df[df.attempt == 1]
+    df = df[df.llm.isin(LLMS) & (df.attempt == 1)]          # Claude models only (local models compared apart)
     df["passed"] = df.passed.astype(bool)
     return df
 

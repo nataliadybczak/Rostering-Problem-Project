@@ -226,6 +226,35 @@ class AnthropicProvider(Provider):
         return "".join(block.text for block in message.content if getattr(block, "type", "") == "text")
 
 
+class OpenAICompatibleProvider(Provider):
+    """Any server with the OpenAI chat-completions API: a local model (mlx_lm.server, llama.cpp,
+    vLLM, Ollama) or a hosted one. Base URL from --base-url or OPENAI_BASE_URL, key (if needed)
+    from OPENAI_API_KEY. Sampling defaults follow the Qwen3-Coder recommendation."""
+    name = "openai"
+
+    def __init__(self, model: str | None, base_url: str | None = None, timeout: int = 600,
+                 temperature: float = 0.7, top_p: float = 0.8, max_tokens: int = 8000):
+        self.model = model or "default"
+        self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "http://localhost:8080/v1").rstrip("/")
+        self.timeout, self.temperature, self.top_p, self.max_tokens = timeout, temperature, top_p, max_tokens
+        self.sampling = {"base_url": self.base_url, "temperature": temperature, "top_p": top_p}
+
+    def complete(self, system, prompt, eq):
+        import urllib.request
+
+        body = json.dumps({"model": self.model, "temperature": self.temperature, "top_p": self.top_p,
+                           "max_tokens": self.max_tokens,
+                           "messages": [{"role": "system", "content": system},
+                                        {"role": "user", "content": prompt}]}).encode()
+        headers = {"Content-Type": "application/json"}
+        if os.environ.get("OPENAI_API_KEY"):
+            headers["Authorization"] = f"Bearer {os.environ['OPENAI_API_KEY']}"
+        request = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers)
+        with urllib.request.urlopen(request, timeout=self.timeout) as resp:
+            out = json.load(resp)
+        return out["choices"][0]["message"]["content"] or ""
+
+
 class ManualProvider(Provider):
     """Writes the prompts only; the answers are pasted into response.md and checked with `check`."""
     name = "manual"
@@ -243,6 +272,9 @@ def make_provider(args) -> Provider:
         return ClaudeCliProvider(args.model, timeout=args.timeout)
     if args.provider == "anthropic":
         return AnthropicProvider(args.model)
+    if args.provider == "openai":
+        return OpenAICompatibleProvider(args.model, args.base_url, timeout=args.timeout,
+                                        temperature=args.temperature, top_p=args.top_p)
     if args.provider == "command":
         if not args.command:
             raise SystemExit("--provider command needs --command, e.g. --command 'ollama run qwen2.5-coder'")
@@ -410,7 +442,7 @@ def run(args, provider: Provider | None = None) -> Path:
     model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
     run_dir = Path(args.out) if args.out else RUNS_DIR / f"{stamp}_{args.set}_{provider.name}_{model_tag}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"case": cases.current(), "set": args.set, "provider": provider.name, "model": provider.model, "attempts": args.attempts,
+    meta = {"case": cases.current(), "set": args.set, "provider": provider.name, "model": provider.model, **getattr(provider, "sampling", {}), "attempts": args.attempts,
             "samples": args.samples, "equations": len(ids), "commit": _git_commit(), "started": stamp}
     (run_dir / "config.json").write_text(json.dumps(meta, indent=1))
     (run_dir / "system.md").write_text(_read("system.md", args.set) + "\n")
@@ -462,7 +494,7 @@ def benchmark(args) -> Path:
     model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
     bench_dir = Path(args.out) if args.out else RUNS_DIR / f"{BENCH_PREFIX}_{stamp}_{provider.name}_{model_tag}"
     bench_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"case": cases.current(), "provider": provider.name, "model": provider.model, "sets": ", ".join(sets), "repeats": args.repeats,
+    meta = {"case": cases.current(), "provider": provider.name, "model": provider.model, **getattr(provider, "sampling", {}), "sets": ", ".join(sets), "repeats": args.repeats,
             "attempts": args.attempts, "samples": args.samples, "commit": _git_commit(), "started": stamp}
     (bench_dir / "config.json").write_text(json.dumps(meta, indent=1))
 
@@ -521,9 +553,13 @@ def write_benchmark_report(bench_dir: Path, rows: list[dict], sets: list[str], m
 
 
 def _add_model_options(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--provider", choices=["claude-cli", "anthropic", "command", "manual", "reference"],
+    parser.add_argument("--provider", choices=["claude-cli", "anthropic", "openai", "command", "manual", "reference"],
                         default="claude-cli")
     parser.add_argument("--model", help="model name for claude-cli / anthropic (e.g. sonnet, opus)")
+    parser.add_argument("--base-url", help="--provider openai: API base URL (default $OPENAI_BASE_URL or "
+                        "http://localhost:8080/v1, e.g. mlx_lm.server)")
+    parser.add_argument("--temperature", type=float, default=0.7, help="--provider openai: sampling temperature")
+    parser.add_argument("--top-p", type=float, default=0.8, help="--provider openai: nucleus sampling")
     parser.add_argument("--command", help="command for --provider command (prompt on stdin, answer on stdout)")
     parser.add_argument("--attempts", type=int, default=1, help="attempts per equation (failures are fed back)")
     parser.add_argument("--jobs", type=int, default=4, help="equations processed in parallel")
