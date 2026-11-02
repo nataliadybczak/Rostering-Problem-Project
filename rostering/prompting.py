@@ -439,10 +439,11 @@ def run(args, provider: Provider | None = None) -> Path:
     if unknown:
         raise SystemExit(f"unknown equations: {unknown}")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
+    model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", getattr(args, "label", None) or provider.model or provider.name)
     run_dir = Path(args.out) if args.out else RUNS_DIR / f"{stamp}_{args.set}_{provider.name}_{model_tag}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"case": cases.current(), "set": args.set, "provider": provider.name, "model": provider.model, **getattr(provider, "sampling", {}), "attempts": args.attempts,
+    meta = {"case": cases.current(), "set": args.set, "provider": provider.name, "model": provider.model, "label": getattr(args, "label", None) or "",
+            **getattr(provider, "sampling", {}), "attempts": args.attempts,
             "samples": args.samples, "equations": len(ids), "commit": _git_commit(), "started": stamp}
     (run_dir / "config.json").write_text(json.dumps(meta, indent=1))
     (run_dir / "system.md").write_text(_read("system.md", args.set) + "\n")
@@ -491,10 +492,11 @@ def benchmark(args) -> Path:
     if isinstance(provider, ManualProvider):
         raise SystemExit("benchmark needs a model provider, not manual")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", provider.model or provider.name)
+    model_tag = re.sub(r"[^A-Za-z0-9.-]+", "-", getattr(args, "label", None) or provider.model or provider.name)
     bench_dir = Path(args.out) if args.out else RUNS_DIR / f"{BENCH_PREFIX}_{stamp}_{provider.name}_{model_tag}"
     bench_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"case": cases.current(), "provider": provider.name, "model": provider.model, **getattr(provider, "sampling", {}), "sets": ", ".join(sets), "repeats": args.repeats,
+    meta = {"case": cases.current(), "provider": provider.name, "model": provider.model, "label": getattr(args, "label", None) or "",
+            **getattr(provider, "sampling", {}), "sets": ", ".join(sets), "repeats": args.repeats,
             "attempts": args.attempts, "samples": args.samples, "commit": _git_commit(), "started": stamp}
     (bench_dir / "config.json").write_text(json.dumps(meta, indent=1))
 
@@ -558,6 +560,8 @@ def _add_model_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--model", help="model name for claude-cli / anthropic (e.g. sonnet, opus)")
     parser.add_argument("--base-url", help="--provider openai: API base URL (default $OPENAI_BASE_URL or "
                         "http://localhost:8080/v1, e.g. mlx_lm.server)")
+    parser.add_argument("--label", help="name of the model variant in the run directory and config "
+                        "(e.g. base+lora-rostering); the API still gets --model")
     parser.add_argument("--temperature", type=float, default=0.7, help="--provider openai: sampling temperature")
     parser.add_argument("--top-p", type=float, default=0.8, help="--provider openai: nucleus sampling")
     parser.add_argument("--command", help="command for --provider command (prompt on stdin, answer on stdout)")
