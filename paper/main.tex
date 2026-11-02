@@ -75,6 +75,11 @@ levels is a redundant safeguard that is harmless inside the full model, and that
 failures fall in this category. The ladder thus measures the \emph{specification debt} of a model and
 turns LLM reconstruction into an audit tool: the descriptions needed at the highest levels expose
 exactly the places where the deployed model deviates from what its authors would say it does.
+A second case built after the experiment -- parcel-locker routing with vehicle and compartment loading
+on the 781 real lockers of Krak\'ow, 26 equations -- reproduces the ladder (62\% to 100\%) and the kinds
+of failures. A locally run open-weight coder model verifies only 22--33\% of the equations, also after
+leave-one-case-out LoRA fine-tuning that never shows it the tested equations: fine-tuning almost removes
+hallucinated solver calls but replaces them with invented data fields.
 
 \keywords{Constraint programming \and Physician rostering \and Large language models \and Model
 acquisition \and Specification \and Verification \and CP-SAT}
@@ -132,10 +137,13 @@ function from the description and the contract alone.
 \item An analysis of what makes equations hard -- the implicit decisions of an encoding -- including a
   context-aware re-classification that separates genuine errors from safeguards that are only wrong in
   isolation (Sect.~\ref{sec:results}--\ref{sec:discussion}).
+\item A replication on a second, newly built planning problem (parcel-locker routing with loading,
+  1,170 generations) and a comparison with a locally run open-weight model, including leave-one-case-out
+  fine-tuning that never shows the model the equations it is tested on (Sect.~\ref{sec:generalisation}).
 \end{enumerate}
 
-The pipeline is provider-agnostic; the experiments reported here use the Claude family, and runs with
-further model families are planned (Sect.~\ref{sec:discussion}).
+The pipeline is provider-agnostic; besides three models of the Claude family we evaluate a locally run
+open-weight model (Sect.~\ref{sec:generalisation}).
 
 % =====================================================================================================
 \section{Related Work}\label{sec:related}
@@ -564,7 +572,12 @@ feedback). A call took 5.2\,s (Sonnet), 7.6\,s (Haiku) and 7.8\,s (Opus) on aver
 \item[RQ2] Which equations need which level, and why do the others fail?
 \item[RQ3] Does a larger model need less specification?
 \item[RQ4] Do surface similarities of code or prompt predict correctness?
+\item[RQ5] Do the results carry over to a second planning problem that the LLMs cannot have seen?
+\item[RQ6] Can a locally run open-weight model, fine-tuned without seeing the tested equations, replace
+  the hosted models?
 \end{description}
+RQ1--RQ4 use the rostering runs above; the additional runs for RQ5 and RQ6 are described in
+Sect.~\ref{sec:generalisation}.
 
 % =====================================================================================================
 \section{Results}\label{sec:results}
@@ -749,6 +762,169 @@ semantic verification, and behavioural agreement (correlation 0.82 with the verd
 graded version of it.
 
 % =====================================================================================================
+\section{A Second Case and an Open-Weight Model}\label{sec:generalisation}
+% =====================================================================================================
+
+The rostering model was written by the authors before the experiment, and the LLMs may have seen
+similar code (Sect.~\ref{sec:discussion}). To test whether the findings carry over, we built a second
+case from scratch after the experiment, and we ran a locally deployable open-weight model on both cases.
+
+\subsection{Parcel-locker routing with loading}
+
+The second case plans one day of last-mile delivery from one depot to the parcel lockers of a city.
+Three decisions are coupled: \emph{routing} (which vans visit which lockers, how often and in which
+order, within opening hours and shifts), a \emph{vehicle knapsack} (which parcels are loaded, since the
+fleet cannot carry everything) and a \emph{locker knapsack} (which compartment of size A, B or C each
+delivered parcel takes; a parcel fits a compartment of its size or larger). Compartments are freed
+during the day as customers collect parcels, so a full locker may be visited again later, by the same
+or another van, or a parcel may be redirected to an alternative locker. Express parcels must be
+delivered. The objective is an augmented Chebyshev compromise between transport cost, value of
+undelivered parcels, redirections, route balance and overtime, normalised by a payoff table.
+
+The data are real where they are public and synthetic otherwise. Location, opening hours and
+alternatives of all 781 InPost lockers in Krak\'ow come from the public ShipX API, travel times and
+distances from OSRM~\cite{luxen2011osrm} on OpenStreetMap, and compartment dimensions are the published
+InPost sizes. Compartment counts, occupancy, collection rates, parcels and fleet are generated (seed 0:
+23,371 parcels with 259\,m$^3$ for 35 vans with 236\,m$^3$).
+
+The model has 26 equations with the same kind of contract as in Sect.~\ref{sec:verification}: three
+definitions (service time D1, route duration D2, redirections D3), eight routing restrictions R1--R8
+(one \code{AddCircuit} per van, time propagation, opening hours, shifts with an overtime slack, order of
+repeated visits, symmetry breaking), six loading restrictions K1--K6 (among them van volume and payload
+as products of a visit literal and a load), three locker restrictions L1--L3 (size dominance, cumulative
+compartment capacity with compartments freed over time, allowed lockers) and six objective terms O1--O6.
+Each equation has an independent oracle and is verified as in Sect.~\ref{sec:verification} with 30
+solutions of a small instance of six neighbouring real lockers: the reference solution, boundary cases
+and solutions from 17 mutation operators, re-timed to stay consistent. The prompt sets follow the same
+five levels with the same system prompt and template; the descriptions have 3.1, 11.4, 25.3, 37.9 and
+53.3 words on average at \Lzero--\Lfour. The case was written in November 2026, after the release of
+all evaluated models, so neither its code nor its prompts can be in their training data.
+
+\subsection{RQ5: does the ladder carry over?}
+
+With the same three Claude models, five levels, 26 equations and three repetitions
+($1{,}170$ generations, one attempt), the pooled pass rates are 62.0\%, 65.0\%, 87.6\%, 100\% and 100\%
+for \Lzero--\Lfour{} (Haiku 64.1/65.4/88.5, Sonnet 62.8/65.4/87.2, Opus 59.0/64.1/87.2 at \Lzero--\Ltwo;
+all 100\% at \Lthree{} and \Lfour). The curve has the shape of the rostering curve (42/54/76/98/99\%) but
+starts higher: more equations of a routing model are conventional -- ``one van per visit'', ``a parcel
+is delivered at most once'', ``express parcels are delivered'' are fixed by their names. Again the
+model size hardly matters, and 91.3\% of the cells have the same verdict in all repetitions.
+
+The context-aware re-analysis of Sect.~\ref{sec:context} classifies the 200 failing generations as 112
+contextual, 84 genuine and 4 crashes; the context-aware pass rate is 82.5\%, 84.6\%, 95.3\%, 100\% and
+100\%. The genuine failures repeat the categories of Sect.~\ref{sec:results}; 71 of the 84 fall on four
+equations. D2 (24) defines the route duration as return minus departure time; the reference domain
+implies a non-negative duration, which matters only for unused vans whose times are otherwise free --
+a hidden bound in a variable domain and at the same time a weakness of our own model that the ladder
+exposed. O6 (21) is the Chebyshev compromise and fails on the order of integer division and on the
+upper bound of the compromise variable, the integer normalisation that already broke O3. O1 (18) rounds
+the total cost instead of the cost of every arc, and R4 (8) propagates times differently on unused
+arcs. The specification debt is thus not an artefact of one model or of the authors' first case.
+
+\subsection{RQ6: a locally run open-weight model}
+
+\paragraph{Model and configurations.} We use Qwen3-Coder-\allowbreak 30B-A3B-\allowbreak Instruct~\cite{qwen3}, a
+mixture-of-experts coder model with 30.5\,B total and 3.3\,B active parameters, quantised to 4 bits
+and served by \code{mlx-lm}~\cite{mlx2023} on the same laptop through an OpenAI-compatible endpoint
+(temperature 0.7, top-$p$ 0.8 as recommended for the model). Prompts, contract, sandbox and verifier are
+unchanged. We ran three configurations, each with three repetitions of all levels and equations:
+(a)~one attempt; (b)~up to three attempts, where a rejected answer is returned with the counter-example
+of the verifier; (c)~one attempt after LoRA fine-tuning.
+
+\paragraph{Leave-one-case-out fine-tuning.} Fine-tuning must not break the premise of the study: the
+model may not see the equations on which it is tested. The adapter evaluated on the routing case is
+therefore trained only on the rostering case, and vice versa. The training examples are pairs
+(system prompt and equation prompt, answer) taken from those Claude generations on the training case
+that passed verification (first attempts of all levels, duplicates removed), i.e.\ a verified
+distillation. Whole equations of the training case are held out for validation (rostering: H6, D3, F2,
+U1, O1b; routing: R7, K5, D3, O5), which gives 878 training and 155 validation examples for the
+rostering adapter and 724 and 153 for the routing adapter. We train LoRA~\cite{hu2022lora} adapters of
+rank 16 (scale 20, dropout 0.05) on the last 24 of the 48 blocks (1.4\% of the parameters) with batch
+size 2 for 800 iterations (about two epochs), learning rate $2\cdot10^{-5}$ with warm-up and cosine
+decay, and the loss on the answer only; one adapter takes about 80 minutes. The validation loss on the
+held-out equations falls from 1.09 to 0.45 (rostering) and from 1.22 to 0.45 (routing) and is flat
+after 400--500 iterations, so the adapters learn the training case well. The test case never appears
+in the data; what the two cases share is the system prompt, the template and the level structure of
+the prompts, and generic modelling patterns such as min-max spreads and the Chebyshev compromise.
+
+\begin{table}[t]
+\centering
+\caption{Pass rate (\%) of the open-weight model Qwen3-Coder-30B-A3B (4-bit) and of the three Claude
+models pooled. ``3 attempts'': a separate run with up to two rounds of counter-example feedback, rate
+after the last attempt. ``LoRA'': one attempt with the adapter trained on the other case. $n=99$
+(rostering) and $n=78$ (routing) per Qwen cell, 297 and 234 per Claude cell; ``all'': mean over levels.}
+\label{tab:openweight}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+case & configuration & \Lzero & \Lone & \Ltwo & \Lthree & \Lfour & all \\
+\midrule
+rostering & Claude (3 models) & 42.1 & 53.9 & 75.8 & 97.6 & 99.0 & 73.7 \\
+          & Qwen, 1 attempt & 22.2 & 23.2 & 24.2 & 36.4 & 56.6 & 32.5 \\
+          & Qwen, 3 attempts & 28.3 & 37.4 & 37.4 & 62.6 & 65.7 & 46.3 \\
+          & Qwen + LoRA (routing) & 18.2 & 26.3 & 27.3 & 39.4 & 51.5 & 32.5 \\
+\midrule
+routing   & Claude (3 models) & 62.0 & 65.0 & 87.6 & 100.0 & 100.0 & 82.9 \\
+          & Qwen, 1 attempt & 6.4 & 14.1 & 11.5 & 43.6 & 46.2 & 24.4 \\
+          & Qwen, 3 attempts & 7.7 & 19.2 & 20.5 & 47.4 & 59.0 & 30.8 \\
+          & Qwen + LoRA (rostering) & 5.1 & 7.7 & 19.2 & 38.5 & 39.7 & 22.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Outcome of the first attempt of the open-weight model without and with the LoRA adapter
+(\% of all generations, pooled over levels). Invented solver API: a method or attribute of the CP-SAT
+model, a variable or a constraint that does not exist. Invented data field: an attribute of the
+instance object that does not exist. Other runtime errors: wrong keys, Python truth tests of literals,
+type errors. For comparison, 1.8\% (rostering) and 0.2\% (routing) of the Claude answers crash.}
+\label{tab:failures}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{rostering} & \multicolumn{2}{c}{routing} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& Qwen & + LoRA & Qwen & + LoRA \\
+\midrule
+verified                       & 32.5 & 32.5 & 24.4 & 22.1 \\
+runs, but wrong behaviour      &  8.5 & 13.9 & 20.8 & 29.2 \\
+invented solver API            & 13.9 &  1.0 & 15.6 &  1.8 \\
+invented data field            &  7.5 & 33.1 &  2.8 & 24.6 \\
+other runtime error            & 28.7 & 18.2 & 23.6 & 19.2 \\
+code does not load             &  8.9 &  1.2 & 12.8 &  3.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:openweight} shows that the local model is far behind. It verifies
+32.5\% of the rostering and 24.4\% of the routing generations, against 73.7\% and 82.9\% for the Claude
+models; at \Lfour, where every Claude model reaches 100\%, it passes 57\% and 46\%. The formal statement
+does not help it much, because most of its answers do not fail on the semantics but crash
+(Table~\ref{tab:failures}). Counter-example feedback repairs only 60 of 326 (rostering) and 22 of 292
+(routing) failing answers in two further rounds.
+
+Fine-tuning leaves the pass rate unchanged (32.5\% $\to$ 32.5\%, 24.4\% $\to$ 22.1\%) but completely
+changes why answers fail (Table~\ref{tab:failures}). Without the adapter, the typical failure is a
+hallucinated solver call -- \code{AddEquality}, \code{AddBoolNot}, \code{.Then} on a constraint -- or
+code that does not load. The adapter almost eliminates both (13.9\% $\to$ 1.0\% and 15.6\% $\to$ 1.8\%
+invented API; 8.9\% $\to$ 1.2\% and 12.8\% $\to$ 3.1\% unloadable code): the idiom of the solver and the
+shape of an answer transfer between the cases. In their place the model now invents attributes of the
+data object -- \code{Params.h\_horizon} in the rostering case, \code{Instance.fit} in the routing case --
+plausible names in the style of the training case that the tested case does not have (7.5\% $\to$ 33.1\%
+and 2.8\% $\to$ 24.6\%), and more answers run but encode a different rule. This is negative transfer:
+what the adapter learned about one problem it imposes on the other.
+
+\paragraph{Interpretation.} The gap between the local model and the hosted models is therefore not a
+gap in knowledge of the solver API, which a small amount of fine-tuning closes, but in grounding a
+constraint in an unseen data interface and in its intended meaning -- exactly the competence that the
+ladder measures. Within the constraint that the tested equations are never shown to the model, a
+small open-weight model, even fine-tuned on verified answers for a related planning problem, is no
+substitute for the large hosted models in this task. Fine-tuning on the tested case itself would
+certainly raise its score, but it would measure memorisation, not the information needed to
+reconstruct an equation.
+
+% =====================================================================================================
 \section{Discussion}\label{sec:discussion}
 % =====================================================================================================
 
@@ -791,18 +967,24 @@ modelling assistants should ask about exactly these decisions instead of guessin
 \paragraph{Threats to validity.} (i) A single model and instance: other rostering models may have more
 or less specification debt, and the verifier only distinguishes behaviours exercised by one month of
 data. (ii) The prompt sets were written by the authors of the model, who know the encoding; \Lthree{} was
-refined after a pilot with one of the evaluated models. (iii) The three models come from one family;
-model identifiers behind CLI aliases change over time. (iv) The oracle was written by the same team as the
+refined after a pilot with one of the evaluated models. The routing case was written by the same
+authors, after the rostering experiment. (iii) The three hosted models come from one family;
+model identifiers behind CLI aliases change over time. The open-weight comparison uses one model of
+moderate size in 4-bit quantisation, other sampling settings than the CLI defaults and a single
+fine-tuning configuration; larger open-weight models may close part of the gap. (iv) The oracle was written by the same team as the
 reference; it was written from the specification, cross-checked by the equivalence test, by the
 agreement of all reference functions and by ten wrong implementations, but shared misunderstandings
 cannot be excluded. (v) Contamination: \todo{state whether the repository was public before the training cut-off of the
-models}; independently of that, generic rostering code in the training data may help at low levels. (vi) The sandbox restricts what the LLM can read; the
+models}; independently of that, generic rostering code in the training data may help at low levels.
+The routing case postdates all evaluated models and is free of this threat. (vi) The sandbox restricts what the LLM can read; the
 generated code itself runs in a separate process with a time limit but not in a container.
 
 \paragraph{Ongoing work.} The pipeline is provider-agnostic, and we are extending the experiment to
-other model families (OpenAI GPT and Google Gemini models) through the command-line provider, to the
-feedback loop (how many counter-examples replace how many words of specification), and to a second
-instance and dataset. \todo{add results for GPT/Gemini or remove this sentence}
+other hosted model families (OpenAI GPT, Google Gemini) and to large open-weight models served through
+the same OpenAI-compatible interface, to the feedback loop (how many counter-examples replace how many
+words of specification), and to fine-tuning with a fuller description of the data interface, which
+Table~\ref{tab:failures} identifies as the bottleneck of the small model.
+\todo{add results for GPT/Gemini or remove this sentence}
 
 % =====================================================================================================
 \section{Conclusion}\label{sec:conclusion}
@@ -815,7 +997,11 @@ for 98\% -- 100\% once redundant safeguards that are harmless in the full model 
 difference between the last two levels is not the LLM's capability but the implicit decisions of the
 encoding, which coincide with the defects of the deployed model. Equation-level verification with
 assumption-fixed schedules makes this measurable and turns LLM reconstruction into a tool for auditing
-planning and scheduling models.
+planning and scheduling models. A second, newly built case -- parcel-locker routing with loading --
+shows the same ladder and the same kinds of hidden decisions. A locally run open-weight model stays far
+behind (22--33\% against 74--83\%), and leave-one-case-out fine-tuning only exchanges hallucinated solver
+calls for invented data fields: the hard part of the task is grounding an equation in an unseen model,
+not the solver API.
 
 \ifanonymous
 \else
