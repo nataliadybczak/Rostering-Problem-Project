@@ -153,7 +153,9 @@ open-weight model (Sect.~\ref{sec:generalisation}).
 problems~\cite{ernst2004staff,vandenbergh2013personnel}; nurse rostering in particular has a large
 literature and public competitions~\cite{burke2004nurse,ceschia2019inrc2}. Physician scheduling differs
 from nurse rostering by heterogeneous qualifications, long on-call and 24-hour shifts, supervision of
-residents and strong preferences; Erhard et al.~\cite{erhard2018physician} survey the field. Our model
+residents and strong preferences; Erhard et al.~\cite{erhard2018physician} survey the field. Dybczak and
+Sawik~\cite{dybczak2027reference} study multi-criteria hospital physician scheduling empirically and
+analyse how the choice of the reference point affects the compromise schedules. Our model
 contains the typical ingredients -- coverage with slack, skills, rest and night-shift rules, weekly and
 monthly hour limits, fairness of unpopular shifts and preferences -- plus hiring decisions and a
 pandemic mode. Lexicographic optimisation and weighted Chebyshev (min-max) scalarisation are classic
@@ -344,7 +346,8 @@ n&=\textstyle\bigl(\lfloor pB\rfloor,\ |N|,\ |W\!E|,\ |H\!S|,\ \sum_{d\in R}\lfl
 \sum_{d,w}\lfloor0.95L_{dw}\rfloor,\ \#\text{preferences}\bigr),
 \end{align*}
 where $Z\ge0$, $\mathit{SCALE}=10^6$, $ob\ge\sum_d\mathit{cost}_d-B$ and $ob\in[0,\lfloor pB\rfloor]$.
-A term with $n_k=0$ gets the coefficient~0.
+A term with $n_k=0$ gets the coefficient~0. The targets $\tau$ act as the reference point of the compromise; how
+sensitive physician schedules are to this choice is studied in~\cite{dybczak2027reference}.
 
 \paragraph{Solving.} On the benchmark instance (8 CP-SAT workers, Apple M4 Max) phases 1, 1b and 2 are
 solved to optimality in less than 0.5\,s each: no shift is understaffed, no cross-bubble contact is
