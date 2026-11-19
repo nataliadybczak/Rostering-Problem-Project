@@ -1,0 +1,379 @@
+{
+  "aircraft": [
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC00",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "B"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC01",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "A"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC02",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "A"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC03",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "A"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC04",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "B"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "AC05",
+      "initial_airport": "HUB",
+      "tat": 30,
+      "type": "A"
+    }
+  ],
+  "airports": [
+    "HUB",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07"
+  ],
+  "closures": [
+    {
+      "airport": "P03",
+      "end": 720,
+      "start": 600
+    }
+  ],
+  "data_kind": "synthetic; not airline observations",
+  "delta": 60,
+  "family": "small",
+  "flights": [
+    {
+      "destination": "P06",
+      "duration": 50,
+      "id": "F0000",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 121,
+      "std": 305,
+      "tail": "AC00"
+    },
+    {
+      "destination": "HUB",
+      "duration": 60,
+      "id": "F0001",
+      "max_delay": 600,
+      "origin": "P06",
+      "pax": 146,
+      "std": 395,
+      "tail": "AC00"
+    },
+    {
+      "destination": "P02",
+      "duration": 60,
+      "id": "F0002",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 106,
+      "std": 495,
+      "tail": "AC00"
+    },
+    {
+      "destination": "HUB",
+      "duration": 60,
+      "id": "F0003",
+      "max_delay": 600,
+      "origin": "P02",
+      "pax": 108,
+      "std": 590,
+      "tail": "AC00"
+    },
+    {
+      "destination": "P03",
+      "duration": 60,
+      "id": "F0004",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 166,
+      "std": 685,
+      "tail": "AC00"
+    },
+    {
+      "destination": "P05",
+      "duration": 50,
+      "id": "F0005",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 90,
+      "std": 315,
+      "tail": "AC01"
+    },
+    {
+      "destination": "HUB",
+      "duration": 60,
+      "id": "F0006",
+      "max_delay": 600,
+      "origin": "P05",
+      "pax": 98,
+      "std": 415,
+      "tail": "AC01"
+    },
+    {
+      "destination": "P07",
+      "duration": 70,
+      "id": "F0007",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 118,
+      "std": 535,
+      "tail": "AC01"
+    },
+    {
+      "destination": "HUB",
+      "duration": 70,
+      "id": "F0008",
+      "max_delay": 600,
+      "origin": "P07",
+      "pax": 117,
+      "std": 645,
+      "tail": "AC01"
+    },
+    {
+      "destination": "P04",
+      "duration": 40,
+      "id": "F0009",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 168,
+      "std": 765,
+      "tail": "AC01"
+    },
+    {
+      "destination": "P01",
+      "duration": 60,
+      "id": "F0010",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 130,
+      "std": 320,
+      "tail": "AC02"
+    },
+    {
+      "destination": "HUB",
+      "duration": 40,
+      "id": "F0011",
+      "max_delay": 600,
+      "origin": "P01",
+      "pax": 105,
+      "std": 430,
+      "tail": "AC02"
+    },
+    {
+      "destination": "P06",
+      "duration": 70,
+      "id": "F0012",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 142,
+      "std": 530,
+      "tail": "AC02"
+    },
+    {
+      "destination": "HUB",
+      "duration": 50,
+      "id": "F0013",
+      "max_delay": 600,
+      "origin": "P06",
+      "pax": 104,
+      "std": 635,
+      "tail": "AC02"
+    },
+    {
+      "destination": "P02",
+      "duration": 40,
+      "id": "F0014",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 172,
+      "std": 720,
+      "tail": "AC02"
+    },
+    {
+      "destination": "P03",
+      "duration": 70,
+      "id": "F0015",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 99,
+      "std": 330,
+      "tail": "AC03"
+    },
+    {
+      "destination": "HUB",
+      "duration": 40,
+      "id": "F0016",
+      "max_delay": 600,
+      "origin": "P03",
+      "pax": 84,
+      "std": 440,
+      "tail": "AC03"
+    },
+    {
+      "destination": "P05",
+      "duration": 40,
+      "id": "F0017",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 138,
+      "std": 530,
+      "tail": "AC03"
+    },
+    {
+      "destination": "HUB",
+      "duration": 40,
+      "id": "F0018",
+      "max_delay": 600,
+      "origin": "P05",
+      "pax": 148,
+      "std": 605,
+      "tail": "AC03"
+    },
+    {
+      "destination": "P07",
+      "duration": 60,
+      "id": "F0019",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 127,
+      "std": 685,
+      "tail": "AC03"
+    },
+    {
+      "destination": "P04",
+      "duration": 40,
+      "id": "F0020",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 70,
+      "std": 340,
+      "tail": "AC04"
+    },
+    {
+      "destination": "HUB",
+      "duration": 60,
+      "id": "F0021",
+      "max_delay": 600,
+      "origin": "P04",
+      "pax": 135,
+      "std": 430,
+      "tail": "AC04"
+    },
+    {
+      "destination": "P01",
+      "duration": 70,
+      "id": "F0022",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 175,
+      "std": 540,
+      "tail": "AC04"
+    },
+    {
+      "destination": "HUB",
+      "duration": 70,
+      "id": "F0023",
+      "max_delay": 600,
+      "origin": "P01",
+      "pax": 96,
+      "std": 670,
+      "tail": "AC04"
+    },
+    {
+      "destination": "P06",
+      "duration": 70,
+      "id": "F0024",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 93,
+      "std": 800,
+      "tail": "AC04"
+    },
+    {
+      "destination": "P02",
+      "duration": 50,
+      "id": "F0025",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 147,
+      "std": 355,
+      "tail": "AC05"
+    },
+    {
+      "destination": "HUB",
+      "duration": 70,
+      "id": "F0026",
+      "max_delay": 600,
+      "origin": "P02",
+      "pax": 159,
+      "std": 440,
+      "tail": "AC05"
+    },
+    {
+      "destination": "P03",
+      "duration": 50,
+      "id": "F0027",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 97,
+      "std": 560,
+      "tail": "AC05"
+    },
+    {
+      "destination": "HUB",
+      "duration": 50,
+      "id": "F0028",
+      "max_delay": 600,
+      "origin": "P03",
+      "pax": 82,
+      "std": 660,
+      "tail": "AC05"
+    },
+    {
+      "destination": "P05",
+      "duration": 60,
+      "id": "F0029",
+      "max_delay": 600,
+      "origin": "HUB",
+      "pax": 133,
+      "std": 745,
+      "tail": "AC05"
+    }
+  ],
+  "generator_version": "1.0.0",
+  "id": "small_s2027_c1007_d120",
+  "scenario_seed": 1007,
+  "schedule_seed": 2027,
+  "schema_version": 1
+}

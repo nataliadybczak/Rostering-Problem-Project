@@ -1,0 +1,1085 @@
+{
+  "generator_version": "1.0.0",
+  "instances": [
+    {
+      "aircraft": 2,
+      "airports": 3,
+      "family": "micro",
+      "file": "micro_no_closure.json",
+      "flights": 4,
+      "id": "micro_no_closure",
+      "sha256": "481991dfe7a91806d7fe903a8f65bf51aeb1281835bec0630b2066f0a4be6905"
+    },
+    {
+      "aircraft": 1,
+      "airports": 3,
+      "family": "micro",
+      "file": "micro_propagation.json",
+      "flights": 2,
+      "id": "micro_propagation",
+      "sha256": "1a5bfca936ca4701cc94653a00c8f962058670862510d18154b71aa0ae488cca"
+    },
+    {
+      "aircraft": 2,
+      "airports": 3,
+      "family": "micro",
+      "file": "micro_swap.json",
+      "flights": 4,
+      "id": "micro_swap",
+      "sha256": "c966474ce7e053b12338e725cbdbf7fe6f943e615497c345523322bfce9810f8"
+    },
+    {
+      "aircraft": 1,
+      "airports": 3,
+      "family": "micro",
+      "file": "micro_reopening.json",
+      "flights": 1,
+      "id": "micro_reopening",
+      "sha256": "cfa6f8e8fde32fc48ce2d56c6334935353b1ba25d9ac968fe3140adcb417ec80"
+    },
+    {
+      "aircraft": 1,
+      "airports": 3,
+      "family": "micro",
+      "file": "micro_closure_start.json",
+      "flights": 1,
+      "id": "micro_closure_start",
+      "sha256": "a22abec3ed6831f2f088bfb8be956dfa89def29c9726bde62bc5baa870d977a4"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1000_d30.json",
+      "flights": 30,
+      "id": "small_s2027_c1000_d30",
+      "sha256": "2ad0c891db9ed3ede0905b9eece547853bb5208ae0adbfecac2ce0c6a46e4068"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1001_d60.json",
+      "flights": 30,
+      "id": "small_s2027_c1001_d60",
+      "sha256": "476dd6bf50e779331b69a0222b03ce8a173b9cc3f66a95394f895b238e6f0fb5"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1002_d90.json",
+      "flights": 30,
+      "id": "small_s2027_c1002_d90",
+      "sha256": "c2b4e2df5dd9b0e198cafddffca91e58edcda857717f1e6d5c9b494c38afa9a5"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1003_d120.json",
+      "flights": 30,
+      "id": "small_s2027_c1003_d120",
+      "sha256": "0508fb380ced873f5246e65338617e5c2d31e85c0498a8af73b1810977dba36f"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1004_d30.json",
+      "flights": 30,
+      "id": "small_s2027_c1004_d30",
+      "sha256": "63cf45ed1d085ea04245eb498a36d370ef1a286fac0ae80c912b38e9a3fbcbb9"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1005_d60.json",
+      "flights": 30,
+      "id": "small_s2027_c1005_d60",
+      "sha256": "cc1daefa733525675c7a9ab0e930fd8f72b4a8d42361526ff4ce89cdc97174fa"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1006_d90.json",
+      "flights": 30,
+      "id": "small_s2027_c1006_d90",
+      "sha256": "ec48b4ae4485560bbb84b7b2a4575f2683c50a8217f2ed143ba9aef719e18d68"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1007_d120.json",
+      "flights": 30,
+      "id": "small_s2027_c1007_d120",
+      "sha256": "c7efb717847b1320a975a3374e29acb6624b35698d3bf33ff74d3308d18cc938"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1008_d30.json",
+      "flights": 30,
+      "id": "small_s2027_c1008_d30",
+      "sha256": "a2318b3bee1d1d9840c7f60a958ca93d574984e27c96c417d07d53c16d6200c1"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1009_d60.json",
+      "flights": 30,
+      "id": "small_s2027_c1009_d60",
+      "sha256": "d2f09ebd3f1fcbf25c391e8a81209b1fa789aa5807ee8795c3bf6b39c98f588e"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1010_d90.json",
+      "flights": 30,
+      "id": "small_s2027_c1010_d90",
+      "sha256": "3a3d63e16978b630adb29da72740310f4c35b014d9facb716e93cafa52e5995b"
+    },
+    {
+      "aircraft": 6,
+      "airports": 8,
+      "family": "small",
+      "file": "small_s2027_c1011_d120.json",
+      "flights": 30,
+      "id": "small_s2027_c1011_d120",
+      "sha256": "486864e52c0a910b5941f27140db1d5f825e980134d50a652f829900ac12c5bd"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2000_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2000_d30",
+      "sha256": "2474a644c1b3c8f12979a95a331d8f4d03182f7b22210a15603c70d667a2cae0"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2001_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2001_d60",
+      "sha256": "fcfd31f542aa603659a01b2ebf59374c958ab3c4462f734eff10a7f7be441226"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2002_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2002_d90",
+      "sha256": "e72329010008faaceff322eab6f423d84745d74f0013e64fa49a5b084d691c1c"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2003_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2003_d120",
+      "sha256": "6ea33a180ab288524329b344c64a6c0579131d713e42b2b252e3ae9b02c72ab9"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2004_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2004_d30",
+      "sha256": "71f44f10aa65d3e30a450d949595ca4cb437e7aaec68c368e3a5e00cf1499339"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2005_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2005_d60",
+      "sha256": "2e407388a6616d9330bb7806f47da5f2479083f302fd3be91668805fbdb5e758"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2006_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2006_d90",
+      "sha256": "e0af0d33729690114d296e78cd79e3712b23dd63482fc14cf0c75e0d7fd5af5d"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2007_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2007_d120",
+      "sha256": "4d72a2310a0b9921ffa447240546dc547739b2ee6243012e6b0ccc401fe44ca7"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2008_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2008_d30",
+      "sha256": "c8135315e743dbe4ff44b48c0f81e8d1c461bad401ccb68b00b6d864faf5db15"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2009_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2009_d60",
+      "sha256": "d6493ea0b3d2fd17b2910d650015aa1d9c10aa5691816935ac2bc77646689949"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2010_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2010_d90",
+      "sha256": "0dae80c4285492b2c5758298600c93f0583f7b1640204a9af17b82b446a4f489"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2011_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2011_d120",
+      "sha256": "b4e2a2a41ba2a3c5b2d1576c87443d6de9a09694e4eff6a5760e735212791216"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2012_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2012_d30",
+      "sha256": "1ae4b5a66d3e162a9db74e27d5f17be84340e420394f49afc6f3b0f656072475"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2013_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2013_d60",
+      "sha256": "256f9012477320643bed55df40fde44c2cc6de0349f53c43ad89f3b20e5b3631"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2014_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2014_d90",
+      "sha256": "a5b61e80054f4fd76b34d5d31701f0280a148756c2e52f751cb24cb698c1144c"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2015_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2015_d120",
+      "sha256": "59a42458aa38f5a793342240baefa8d23e11152d70b683f0b434732ddd88d330"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2016_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2016_d30",
+      "sha256": "ec4f4c8cf47f5b6f28c456424ab6c54da9691d4b0667241ecc2a508bc24dcefa"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2017_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2017_d60",
+      "sha256": "bac758293df37d01468937603afd65c5336bdb412ed73c0cd17c352434d946cb"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2018_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2018_d90",
+      "sha256": "19f8980489332d8505990b59d8b3d3b38fa7e9470019dd750afdc73f76380c36"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2019_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2019_d120",
+      "sha256": "0cffd6be3dcb5d4641999bea7e6c43383d26c492c29463e6c0b5f977a8479c4a"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2020_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2020_d30",
+      "sha256": "b46421b3923d2cb3ebf1e4bc0e58c2e200d0ef0e1d8e206f6a229d4af673c88c"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2021_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2021_d60",
+      "sha256": "7aa1983de1ea7de8d1570603eb652e265b012dbb51fdd78e3ecbcf5343cb3f53"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2022_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2022_d90",
+      "sha256": "8b849318dae7c8861c14573e9991e522a8b15d711e7a3eba4655203c4ffa6973"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2023_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2023_d120",
+      "sha256": "c831d94dfcc3fbce58a0464da1ab24a554bf1f028d09ceb29a1adbaba2171d1e"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2024_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2024_d30",
+      "sha256": "71bff3fc915192eb4ab3fd215bf3227372a66f8089a04b63a410cf03f95adb46"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2025_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2025_d60",
+      "sha256": "91361eda35cb6daf8d67cbfd26c4cc246dcd33854024fcf0e720faa81c677e14"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2026_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2026_d90",
+      "sha256": "eb8b4a477c64842b07134768bd9a401d0478525be8daa6ab276b5d2d762832fe"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2027_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2027_d120",
+      "sha256": "64950bc0b555bf5bd3c830c46134108b0c95608ed9c93023dbdb9cb21568f861"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2028_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2028_d30",
+      "sha256": "6e9213ff44f3e38072da75aaced2f698e9bcfc985b0d6c2f7928ae6beeea18b7"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2029_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2029_d60",
+      "sha256": "438bad892600a8acb4433bb6a30bd505e2e25d59df27869b7ace7ab4442ddb6c"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2030_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2030_d90",
+      "sha256": "58b32ea31982593606654221b40d22c19ec5409c2fa898839282685803af0c8a"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2031_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2031_d120",
+      "sha256": "5fb1dd73525df2847abc4d831c7ba4d1e2e6b01248aa31b3845d9c0387103365"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2032_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2032_d30",
+      "sha256": "18f71db83d5dc9b37e9334cba1b219a6bc688a16e965d30b01f703591cf94ea4"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2033_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2033_d60",
+      "sha256": "4595b131ea9a30520356c5d10df554a0986ce8707a1cfdc984c819d7a3ff97b1"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2034_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2034_d90",
+      "sha256": "9c6d71ab6409bbb28cc769abe866a2bc03ba119e02f335599dba89e28c9af18b"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2035_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2035_d120",
+      "sha256": "31ae7668e69fc22d2ed45e0ccc9ca86db2756fa6e02e9d117838782e3deb5d49"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2036_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2036_d30",
+      "sha256": "7a610b41ca59b2714e669064deba654b6bde9aaa5ee0b9f78ec2e5ed8613ee42"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2037_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2037_d60",
+      "sha256": "cee23edf797b5bd39b83b538395d5ca74ae23ee53d3b92f1022382a3cd660692"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2038_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2038_d90",
+      "sha256": "a4fb6ebda3ad850c0b3b22f7f9ea8a3febc9ebd1632d76810853e8885d0e1799"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2039_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2039_d120",
+      "sha256": "fd038df5be5f92c907b5c25d67dcb2079f28a4e5eea525e053555f9563230b88"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2040_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2040_d30",
+      "sha256": "1121bcfc53c6720217d8f28dcc0bf0442481945e96c69a3de9d98e57dbf247df"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2041_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2041_d60",
+      "sha256": "40b8900a03b073a7a404554610c9b5e9f5883cbfdd9837b0414b099eba785205"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2042_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2042_d90",
+      "sha256": "f4ae36f9b6a71fd00d410893306fb24b39c22f87b6e96d5e324e68fced0905ab"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2043_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2043_d120",
+      "sha256": "36ef238a37126f6da6f163101601930a93736875da82ee6552783f8badbcdf0c"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2044_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2044_d30",
+      "sha256": "7e53a7d23322d6aa1223e65a1da3e019036dddb44cf2ac421849b3a9c2ad3e41"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2045_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2045_d60",
+      "sha256": "826daf0f604a2d0700100e42f1c61d14f542e32d60aa71c1e6b8acd8182520f5"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2046_d90.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2046_d90",
+      "sha256": "30d713ef471169db3d7ca0fd292db79a664794faa79c95e2b2daeab96834e744"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2047_d120.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2047_d120",
+      "sha256": "e4f2658536969b683971b7044fd061c98abd53e2820a2faf30e217d158cf66d2"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2048_d30.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2048_d30",
+      "sha256": "07ce281c33957f61a40c390911e6b6dc1b34937abc15b82a8c34dba4929e6611"
+    },
+    {
+      "aircraft": 15,
+      "airports": 26,
+      "family": "domestic",
+      "file": "domestic_s2701_c2049_d60.json",
+      "flights": 105,
+      "id": "domestic_s2701_c2049_d60",
+      "sha256": "9d7646abd7f0b6c6b754ebe2c8eb943268886790964f0cf58b5be2c800810376"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2000_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2000_d30",
+      "sha256": "1eed06ce0480339986817490ece99b9ba34eabcb8353af6b012018d68370f25e"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2001_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2001_d60",
+      "sha256": "ba0e64511bb387e3f831a17a82ff2fb4c595f10668ff9c73fb0d0a58c545bb51"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2002_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2002_d90",
+      "sha256": "5b6be541f1fc5bc08b9416f904056587479f1ec87c1993b01f32c212933b0b4d"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2003_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2003_d120",
+      "sha256": "60ad8b68669432e0ab5ab9993089ba19614a5cee0c456c2da97d162766519e5d"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2004_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2004_d30",
+      "sha256": "0ff1b8bb3e8d926e2e752c5ac18eed4b42940d44044314d8078330e02d9a031d"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2005_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2005_d60",
+      "sha256": "9b11506c067d9a5550fb03b6265487ee0f6d00542d1aba3f4702ddcc8522a7ad"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2006_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2006_d90",
+      "sha256": "45f6138e37155e3697f0e4918a037b9980e59f3075ab82973a2007270a302636"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2007_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2007_d120",
+      "sha256": "2316abed9494e2b5f57cc41216c21de8ed1118898ec708f77ec49a82afd6b1bd"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2008_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2008_d30",
+      "sha256": "d2c6975f554db21a77a0ba1498ea39a3cf5e7ea5e1400b2e116e4b22f52595a4"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2009_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2009_d60",
+      "sha256": "f50623b71276a996069bc5f7736ed7ab9f70e33afde3013f111afb6d7f6a3b8f"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2010_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2010_d90",
+      "sha256": "d69c0e46e388e35f63105b78f99681434f2894d2ddf4d54e57dc5bc8ca1dc3eb"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2011_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2011_d120",
+      "sha256": "0c0e2b3178c8f0693f0561e3350e582ea50d4c985673e745919788d6ce41fdec"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2012_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2012_d30",
+      "sha256": "2cf0c492752958e680a6118d1bf074e7ccac7c994ccb0564be4b78f9d2a0b31c"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2013_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2013_d60",
+      "sha256": "420a2613c5d2ac42fb98a44515df865d3d563e8f7f380ccad4a7535560f278cc"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2014_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2014_d90",
+      "sha256": "71855d9f4c22992747b0df584f5c9c59ee19da645f3222a1ed97f8b0d320b3f5"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2015_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2015_d120",
+      "sha256": "5425fd9c0a9ffd7111ff9257ddfd46c43d5a6990d07df0b8c567f915233a3604"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2016_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2016_d30",
+      "sha256": "81124756e74d737d63029846c5803d5ec3006e6d01f33ecd1c0527d6c83452e8"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2017_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2017_d60",
+      "sha256": "10efefb85a7e9353e9d8c2cc7ef0cf7f4672aa7b00b9a4aa0d0ecc3a2294d442"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2018_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2018_d90",
+      "sha256": "1c93cc10fbd6ba9358010c25400567e7cd03dc5051e1ebd0d49f02f83d003c09"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2019_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2019_d120",
+      "sha256": "ae5412c2cb2d2ce576121c62f672a256cdfcb962e7858483766ad9a9c11e76bd"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2020_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2020_d30",
+      "sha256": "2200c02f56b6aa76273a2f078052e90202533c88eb10e1edb5b548f72280239d"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2021_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2021_d60",
+      "sha256": "b955a48ad43330008e6bdb496412cf04656322280425e155347dfd6829a8008f"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2022_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2022_d90",
+      "sha256": "a7157658b033f2327774b29635c824ad5ea4bbbf5c08f23290c2a79e36c65b23"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2023_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2023_d120",
+      "sha256": "ddc851df34186cf7d1f8b62560aaead6bcbe4916e4ff99b159e8cbdfd88f4923"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2024_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2024_d30",
+      "sha256": "06fd54c6e44b55460d6c8ad788576b54cb8bdd55b47714cdc9c3885c572d660b"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2025_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2025_d60",
+      "sha256": "86967a104c6f013e83375526d3898dbedb1f8e1e93e3de8683974338308fe8d3"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2026_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2026_d90",
+      "sha256": "ac2d41ac34a300b9b97c270e4137d6282743247f7d3c156809132960d87b41cc"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2027_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2027_d120",
+      "sha256": "7a809826aa4188f706e25fcafca5f3857befb21b4cbb5eac7237572472967e1a"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2028_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2028_d30",
+      "sha256": "82af4d236de7458b68f1d3cfb4b6ea554c8a5d7dbd9a42b6d723f1310380162e"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2029_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2029_d60",
+      "sha256": "db2238edc8a3285b83e9a144de4a29ccff9e367996f8a8b3c9f219dfbc5d5397"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2030_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2030_d90",
+      "sha256": "ea7073a08028b8856e88c9c43185e3cea11a30717ff0fe07f8528785d4091968"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2031_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2031_d120",
+      "sha256": "15d6a80d58a11eaac4473b38b474cbb8f90d093343b8c7c2fe689afddc12dfb7"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2032_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2032_d30",
+      "sha256": "4e075601981f88c0a421162faf3cbde5663d931a75d41cab25f1d3d5601f980b"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2033_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2033_d60",
+      "sha256": "0cf9a609d39f6cba9e8988833bddbadd102b728639d0e8a43f9b871907fcbb81"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2034_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2034_d90",
+      "sha256": "1234483f7ec87a3cbc573b21ec9a972a0649e2696e71febd7e4dbf94b7d08f9d"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2035_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2035_d120",
+      "sha256": "d7ab737fd49c6983b21e8066c0b7a464ddea7939e49826d7ff21c18663b9d09e"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2036_d30.json",
+      "flights": 393,
+      "id": "international_s2702_c2036_d30",
+      "sha256": "f8bc45b32998cc6e5f5627ad710a8891ddb66f57121b6f8152323e9bc16520af"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2037_d60.json",
+      "flights": 393,
+      "id": "international_s2702_c2037_d60",
+      "sha256": "721f68a7f27d72d7a707b63153f52c3f6bcc15c2735cada68e3168ca1e6cd235"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2038_d90.json",
+      "flights": 393,
+      "id": "international_s2702_c2038_d90",
+      "sha256": "df24d3fd59182e8f2459c587e18aee55b25453940de05669e144e765747188f8"
+    },
+    {
+      "aircraft": 40,
+      "airports": 40,
+      "family": "international",
+      "file": "international_s2702_c2039_d120.json",
+      "flights": 393,
+      "id": "international_s2702_c2039_d120",
+      "sha256": "240cdd701125bde814d85f3d6f24592f981ca54c2bc1ee8bd173b13bcf56fdb2"
+    }
+  ],
+  "schema_version": 1,
+  "suites": {
+    "paper": [
+      "domestic_s2701_c2000_d30",
+      "domestic_s2701_c2001_d60",
+      "domestic_s2701_c2002_d90",
+      "domestic_s2701_c2003_d120",
+      "domestic_s2701_c2004_d30",
+      "domestic_s2701_c2005_d60",
+      "domestic_s2701_c2006_d90",
+      "domestic_s2701_c2007_d120",
+      "domestic_s2701_c2008_d30",
+      "domestic_s2701_c2009_d60",
+      "domestic_s2701_c2010_d90",
+      "domestic_s2701_c2011_d120",
+      "domestic_s2701_c2012_d30",
+      "domestic_s2701_c2013_d60",
+      "domestic_s2701_c2014_d90",
+      "domestic_s2701_c2015_d120",
+      "domestic_s2701_c2016_d30",
+      "domestic_s2701_c2017_d60",
+      "domestic_s2701_c2018_d90",
+      "domestic_s2701_c2019_d120",
+      "domestic_s2701_c2020_d30",
+      "domestic_s2701_c2021_d60",
+      "domestic_s2701_c2022_d90",
+      "domestic_s2701_c2023_d120",
+      "domestic_s2701_c2024_d30",
+      "domestic_s2701_c2025_d60",
+      "domestic_s2701_c2026_d90",
+      "domestic_s2701_c2027_d120",
+      "domestic_s2701_c2028_d30",
+      "domestic_s2701_c2029_d60",
+      "domestic_s2701_c2030_d90",
+      "domestic_s2701_c2031_d120",
+      "domestic_s2701_c2032_d30",
+      "domestic_s2701_c2033_d60",
+      "domestic_s2701_c2034_d90",
+      "domestic_s2701_c2035_d120",
+      "domestic_s2701_c2036_d30",
+      "domestic_s2701_c2037_d60",
+      "domestic_s2701_c2038_d90",
+      "domestic_s2701_c2039_d120",
+      "domestic_s2701_c2040_d30",
+      "domestic_s2701_c2041_d60",
+      "domestic_s2701_c2042_d90",
+      "domestic_s2701_c2043_d120",
+      "domestic_s2701_c2044_d30",
+      "domestic_s2701_c2045_d60",
+      "domestic_s2701_c2046_d90",
+      "domestic_s2701_c2047_d120",
+      "domestic_s2701_c2048_d30",
+      "domestic_s2701_c2049_d60",
+      "international_s2702_c2000_d30",
+      "international_s2702_c2001_d60",
+      "international_s2702_c2002_d90",
+      "international_s2702_c2003_d120",
+      "international_s2702_c2004_d30",
+      "international_s2702_c2005_d60",
+      "international_s2702_c2006_d90",
+      "international_s2702_c2007_d120",
+      "international_s2702_c2008_d30",
+      "international_s2702_c2009_d60",
+      "international_s2702_c2010_d90",
+      "international_s2702_c2011_d120",
+      "international_s2702_c2012_d30",
+      "international_s2702_c2013_d60",
+      "international_s2702_c2014_d90",
+      "international_s2702_c2015_d120",
+      "international_s2702_c2016_d30",
+      "international_s2702_c2017_d60",
+      "international_s2702_c2018_d90",
+      "international_s2702_c2019_d120",
+      "international_s2702_c2020_d30",
+      "international_s2702_c2021_d60",
+      "international_s2702_c2022_d90",
+      "international_s2702_c2023_d120",
+      "international_s2702_c2024_d30",
+      "international_s2702_c2025_d60",
+      "international_s2702_c2026_d90",
+      "international_s2702_c2027_d120",
+      "international_s2702_c2028_d30",
+      "international_s2702_c2029_d60",
+      "international_s2702_c2030_d90",
+      "international_s2702_c2031_d120",
+      "international_s2702_c2032_d30",
+      "international_s2702_c2033_d60",
+      "international_s2702_c2034_d90",
+      "international_s2702_c2035_d120",
+      "international_s2702_c2036_d30",
+      "international_s2702_c2037_d60",
+      "international_s2702_c2038_d90",
+      "international_s2702_c2039_d120"
+    ],
+    "pilot": [
+      "small_s2027_c1000_d30",
+      "small_s2027_c1001_d60",
+      "small_s2027_c1002_d90",
+      "small_s2027_c1003_d120",
+      "small_s2027_c1004_d30",
+      "small_s2027_c1005_d60",
+      "small_s2027_c1006_d90",
+      "small_s2027_c1007_d120",
+      "small_s2027_c1008_d30",
+      "small_s2027_c1009_d60",
+      "small_s2027_c1010_d90",
+      "small_s2027_c1011_d120"
+    ],
+    "smoke": [
+      "micro_no_closure",
+      "micro_propagation",
+      "micro_swap",
+      "micro_reopening",
+      "micro_closure_start",
+      "small_s2027_c1000_d30"
+    ]
+  }
+}

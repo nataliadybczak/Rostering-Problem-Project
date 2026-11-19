@@ -1,4 +1,5 @@
-"""Case studies sharing the prompt pipeline: hospital rostering (default) and parcel-locker routing.
+"""Case studies sharing the prompt pipeline: hospital rostering (default), parcel-locker routing
+and aircraft recovery.
 
 ``use_case("vrp")`` points rostering.prompting, rostering.report and rostering.similarity at the
 equations, checks, verifier and prompts of the vrp package (prompts/vrp/). The modules read
@@ -17,6 +18,8 @@ CASES = {
                   "prompts": BASE_DIR / "prompts", "bench_prefix": "benchmark"},
     "vrp": {"equations": "vrp.equations", "verify": "vrp.verify", "model": "vrp.model",
             "prompts": BASE_DIR / "prompts" / "vrp", "bench_prefix": "vrp_benchmark"},
+    "ar": {"equations": "ar.equations", "verify": "ar.verify", "model": "ar.model",
+           "prompts": BASE_DIR / "prompts" / "ar", "bench_prefix": "ar_benchmark"},
 }
 
 VRP_OUTPUTS = {

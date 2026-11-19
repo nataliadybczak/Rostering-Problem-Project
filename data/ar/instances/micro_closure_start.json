@@ -1,0 +1,48 @@
+{
+  "aircraft": [
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "A",
+      "initial_airport": "X",
+      "tat": 40,
+      "type": "A"
+    }
+  ],
+  "airports": [
+    "H",
+    "X",
+    "Y"
+  ],
+  "closures": [
+    {
+      "airport": "H",
+      "end": 400,
+      "start": 350
+    }
+  ],
+  "data_kind": "hand-constructed control case",
+  "delta": 60,
+  "expected": {
+    "optimal_delay": 50,
+    "wsap_delay": 50
+  },
+  "family": "micro",
+  "flights": [
+    {
+      "destination": "H",
+      "duration": 60,
+      "id": "F0",
+      "max_delay": 600,
+      "origin": "X",
+      "pax": 100,
+      "std": 290,
+      "tail": "A"
+    }
+  ],
+  "generator_version": "1.0.0",
+  "id": "micro_closure_start",
+  "scenario_seed": 0,
+  "schedule_seed": 0,
+  "schema_version": 1
+}
