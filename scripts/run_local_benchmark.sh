@@ -2,7 +2,8 @@
 # Benchmark a local model (MLX, OpenAI-compatible server) on both cases.
 #   scripts/run_local_benchmark.sh [hf-model] [port]
 # Downloads the model if needed, starts mlx_lm.server, runs a smoke test and the benchmarks
-# (rostering and vrp, sets s0-s4, 3 repeats, $ATTEMPTS attempts with feedback (default 1), 30 samples).
+# (cases $CASES, default "vrp rostering"; sets s0-s4, 3 repeats, $ATTEMPTS attempts with feedback
+# (default 1), 30 samples). SMOKE=0 skips the smoke test.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODEL="${1:-mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit}"
@@ -21,9 +22,11 @@ for _ in $(seq 1 120); do
 done
 
 COMMON=(--provider openai --model "$MODEL" --base-url "http://localhost:$PORT/v1" --attempts "${ATTEMPTS:-1}" --samples 30 --jobs 2)
-echo "== smoke test" | tee "$LOG.log"
-uv run python -m rostering.prompting --case vrp run R1 K4 L2 --set s3_spec "${COMMON[@]}" 2>&1 | tee -a "$LOG.log" || true
-for CASE in vrp rostering; do
+if [ "${SMOKE:-1}" != 0 ]; then
+  echo "== smoke test" | tee -a "$LOG.log"
+  uv run python -m rostering.prompting --case vrp run R1 K4 L2 --set s3_spec "${COMMON[@]}" 2>&1 | tee -a "$LOG.log" || true
+fi
+for CASE in ${CASES:-vrp rostering}; do
   echo "== benchmark $CASE" | tee -a "$LOG.log"
   uv run python -m rostering.prompting --case "$CASE" benchmark --repeats 3 "${COMMON[@]}" 2>&1 | tee -a "$LOG.log"
 done
