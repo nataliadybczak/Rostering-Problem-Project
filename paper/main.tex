@@ -75,11 +75,16 @@ levels is a redundant safeguard that is harmless inside the full model, and that
 failures fall in this category. The ladder thus measures the \emph{specification debt} of a model and
 turns LLM reconstruction into an audit tool: the descriptions needed at the highest levels expose
 exactly the places where the deployed model deviates from what its authors would say it does.
-A second case built after the experiment -- parcel-locker routing with vehicle and compartment loading
-on the 781 real lockers of Krak\'ow, 26 equations -- reproduces the ladder (62\% to 100\%) and the kinds
-of failures. A locally run open-weight coder model verifies only 22--33\% of the equations, also after
-leave-one-case-out LoRA fine-tuning that never shows it the tested equations: fine-tuning almost removes
-hallucinated solver calls but replaces them with invented data fields.
+Two further cases reproduce the ladder and the kinds of failures: parcel-locker routing with vehicle
+and compartment loading on the 781 real lockers of Krak\'ow (26 equations, built after the experiment;
+62\% to 100\%) and an existing aircraft-recovery model that the authors did not write, kept in its
+original big-M encoding (10 equations; 56\% to 100\%). In the latter the ladder exposes an undocumented
+exemption from airport closures that lowers the total delay of the benchmark instances by 53--91\%.
+A locally run open-weight coder model verifies only 19--33\% of the equations. Leave-one-case-out LoRA
+fine-tuning that never shows it the tested equations removes hallucinated solver calls; between the
+first two cases it only replaces them by invented data fields, on the third case it raises the pass
+rate from 19\% to 26--39\%, mainly where the prompt spells everything out -- still far below the hosted
+models.
 
 \keywords{Constraint programming \and Physician rostering \and Large language models \and Model
 acquisition \and Specification \and Verification \and CP-SAT}
@@ -137,9 +142,11 @@ function from the description and the contract alone.
 \item An analysis of what makes equations hard -- the implicit decisions of an encoding -- including a
   context-aware re-classification that separates genuine errors from safeguards that are only wrong in
   isolation (Sect.~\ref{sec:results}--\ref{sec:discussion}).
-\item A replication on a second, newly built planning problem (parcel-locker routing with loading,
-  1,170 generations) and a comparison with a locally run open-weight model, including leave-one-case-out
-  fine-tuning that never shows the model the equations it is tested on (Sect.~\ref{sec:generalisation}).
+\item A replication on two further planning problems -- a newly built parcel-locker routing model
+  with loading (1,170 generations) and an existing aircraft-recovery model written by others, whose
+  original equations we reconstruct, verify and audit (450 generations) -- and a comparison with a
+  locally run open-weight model, including leave-one-case-out fine-tuning that never shows the model the
+  equations it is tested on (Sect.~\ref{sec:generalisation}).
 \end{enumerate}
 
 The pipeline is provider-agnostic; besides three models of the Claude family we evaluate a locally run
@@ -153,9 +160,7 @@ open-weight model (Sect.~\ref{sec:generalisation}).
 problems~\cite{ernst2004staff,vandenbergh2013personnel}; nurse rostering in particular has a large
 literature and public competitions~\cite{burke2004nurse,ceschia2019inrc2}. Physician scheduling differs
 from nurse rostering by heterogeneous qualifications, long on-call and 24-hour shifts, supervision of
-residents and strong preferences; Erhard et al.~\cite{erhard2018physician} survey the field. Dybczak and
-Sawik~\cite{dybczak2027reference} study multi-criteria hospital physician scheduling empirically and
-analyse how the choice of the reference point affects the compromise schedules. Our model
+residents and strong preferences; Erhard et al.~\cite{erhard2018physician} survey the field. Our model
 contains the typical ingredients -- coverage with slack, skills, rest and night-shift rules, weekly and
 monthly hour limits, fairness of unpopular shifts and preferences -- plus hiring decisions and a
 pandemic mode. Lexicographic optimisation and weighted Chebyshev (min-max) scalarisation are classic
@@ -346,8 +351,10 @@ n&=\textstyle\bigl(\lfloor pB\rfloor,\ |N|,\ |W\!E|,\ |H\!S|,\ \sum_{d\in R}\lfl
 \sum_{d,w}\lfloor0.95L_{dw}\rfloor,\ \#\text{preferences}\bigr),
 \end{align*}
 where $Z\ge0$, $\mathit{SCALE}=10^6$, $ob\ge\sum_d\mathit{cost}_d-B$ and $ob\in[0,\lfloor pB\rfloor]$.
-A term with $n_k=0$ gets the coefficient~0. The targets $\tau$ act as the reference point of the compromise; how
-sensitive physician schedules are to this choice is studied in~\cite{dybczak2027reference}.
+A term with $n_k=0$ gets the coefficient~0.
+
+The targets $\tau$ act as the reference point of the compromise; how sensitive physician schedules
+are to this choice is studied in~\cite{dybczak2027reference}.
 
 \paragraph{Solving.} On the benchmark instance (8 CP-SAT workers, Apple M4 Max) phases 1, 1b and 2 are
 solved to optimality in less than 0.5\,s each: no shift is understaffed, no cross-bubble contact is
@@ -575,7 +582,8 @@ feedback). A call took 5.2\,s (Sonnet), 7.6\,s (Haiku) and 7.8\,s (Opus) on aver
 \item[RQ2] Which equations need which level, and why do the others fail?
 \item[RQ3] Does a larger model need less specification?
 \item[RQ4] Do surface similarities of code or prompt predict correctness?
-\item[RQ5] Do the results carry over to a second planning problem that the LLMs cannot have seen?
+\item[RQ5] Do the results carry over to other planning problems, to a model that the LLMs cannot have
+  seen and to a model that its authors did not write for this study?
 \item[RQ6] Can a locally run open-weight model, fine-tuned without seeing the tested equations, replace
   the hosted models?
 \end{description}
@@ -765,12 +773,14 @@ semantic verification, and behavioural agreement (correlation 0.82 with the verd
 graded version of it.
 
 % =====================================================================================================
-\section{A Second Case and an Open-Weight Model}\label{sec:generalisation}
+\section{Further Cases and an Open-Weight Model}\label{sec:generalisation}
 % =====================================================================================================
 
 The rostering model was written by the authors before the experiment, and the LLMs may have seen
-similar code (Sect.~\ref{sec:discussion}). To test whether the findings carry over, we built a second
-case from scratch after the experiment, and we ran a locally deployable open-weight model on both cases.
+similar code (Sect.~\ref{sec:discussion}). To test whether the findings carry over, we added two cases
+that remove one of these limitations each: a routing model built from scratch after the experiment, and
+an existing aircraft-recovery model that was written by others, whose equations we take over unchanged.
+We also ran a locally deployable open-weight model on all three cases.
 
 \subsection{Parcel-locker routing with loading}
 
@@ -803,6 +813,101 @@ five levels with the same system prompt and template; the descriptions have 3.1,
 53.3 words on average at \Lzero--\Lfour. The case was written in November 2026, after the release of
 all evaluated models, so neither its code nor its prompts can be in their training data.
 
+\subsection{Aircraft recovery: an existing model}\label{sec:ar}
+
+In the first two cases the authors of the reference also wrote the prompts, so they knew every
+decision of the encoding. The third case reverses the roles: we take an existing constraint model for
+\emph{aircraft recovery} that was developed outside the author team
+\todo{provenance and citation of the original model and of the benchmark}, keep its equations in their
+original encoding, and write the prompts from its code. An airport is closed for a while, and the
+airline recovers its day by delaying flights and by exchanging aircraft between flights (\emph{swaps}).
+
+\paragraph{Data.} We use the synthetic instances of a benchmark built around the original model: 12
+\emph{small} instances (6 aircraft, 30 flights, 8 airports), 50 \emph{domestic} (15 aircraft, 105
+flights, 26 airports) and 40 \emph{international} ones (40 aircraft, 393 flights, 40 airports). The
+aircraft fly hub-and-spoke rotations with two aircraft types, 180 seats, a turnaround of 30 or 40
+minutes, at most 600 minutes of delay per flight and a swap window of $\delta=60$ minutes. Each
+instance closes the airport of one randomly drawn \emph{alerted} flight for 30 to 120 minutes around
+its departure or arrival.
+
+\paragraph{Model.} The original does not index flights but \emph{events}. Aircraft $r$ has the events
+$(r,0)$ and $(r,1)$ -- the departure and arrival of a zero-length anchor flight at its initial airport at
+time 0 -- followed by the departure $(r,2k{+}2)$ and the arrival $(r,2k{+}3)$ of its $k$-th flight. A
+departure event is also a \emph{slot}, the position of a flight in the rotation of its aircraft. The
+variables are the time $t_e\in[\sigma_e,H]$ and the delay $d_e\in[0,600]$ of every event $e$ with
+scheduled time $\sigma_e$, and for every slot $e$ and every candidate partner $f\in P_e$ a literal $x_{ef}$:
+flight $f$ is flown in slot $e$. $P_e$ contains $e$ itself ($x_{ee}$: the flight keeps its aircraft) and
+the departures of flights of other aircraft of the same type that leave from the same airport, are
+scheduled at most $\delta$ apart and fit the passengers both ways; swaps are reciprocal, $x_{ef}=x_{fe}$.
+The \emph{main} aircraft is the one of the alerted flight. Table~\ref{tab:areq} lists the ten equations:
+the eight families of the original that the benchmark data exercise and the benchmark's own objective
+O2. The original encodes every rule as linear rows with a big-M of $M=5\cdot10^9$ and soft switches;
+since the benchmark fixes all switches to zero, we omit them, and we leave out the families that the
+data never activate (maintenance, connection times, curfew exemptions). Each equation is one function
+with the contract of the other cases.
+
+\begin{table}[t]
+\centering
+\caption{Equations of the aircraft-recovery case in the original encoding. $E$: events; $E^{d}$:
+departure events (slots); $a(e)$: arrival of the flight of $e$; $o(f)$, $\mathit{dst}(f)$: origin and
+destination of flight $f$; $e,e'$: consecutive slots of one aircraft; $m$: main aircraft; $\alpha$:
+scheduled departure of the alerted flight.}
+\label{tab:areq}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.83\textwidth}@{}}
+\toprule
+D1 & $d_e=t_e-\sigma_e$ for all $e\in E$ (departures, arrivals and anchors) \\
+D2 & $t_{a(e)}-t_e=\sigma_{a(e)}-\sigma_e$ for all $e\in E^d$: a flight keeps its duration \\
+R1 & $d_e\le\bar d_e$ for all $e\in E^d$; the anchor has $\bar d_e=0$ \\
+R2 & $\sum_{f\in P_e}x_{ef}=1$ for all $e\in E^d$: exactly one flight per slot \\
+R3 & $t_e-t_f+Mx_{ef}\le\delta+M$ and $t_e-t_f-Mx_{ef}\ge-\delta-M$: swapped flights depart at most
+  $\delta$ apart \\
+R4 & $t_g-t_{a(f)}-Mx_{ef}-Mx_{e'g}\ge\mu_{fg}-2M$ for consecutive flight slots $e,e'$ of aircraft
+  $i$, $f\in P_e$, $g\in P_{e'}$; $\mu_{fg}=\mathit{tat}_i$, except the scheduled gap
+  $\sigma_g-\sigma_{a(f)}$ if $f$ and $g$ belong to one aircraft $k\ne m$ and the gap is shorter \\
+R5 & $\sum_{g\in P_{e'}:o(g)=A}x_{e'g}=\sum_{f\in P_e:\mathit{dst}(f)=A}x_{ef}$ for consecutive slots
+  $e,e'$ (anchor slot included) and every airport $A$: a flight leaves from where the previous one arrived \\
+R6 & closure of airport $A$ in $[s,\bar s)$, flight event $e$ of aircraft $i$ at $A$ in slot $\hat e$:
+  $t_e+Mb+MS\le s-1+2M$ and $t_e+Mb-MS\ge\bar s-M$ with a new literal $b$ and $S=\sum x_{\hat e f}$
+  over the \emph{counted} partners: all of $P_{\hat e}$, but only those of aircraft $m$ if $i\ne m$ and
+  $\sigma_e\in[s,\bar s)$ \\
+O1 & $\min\sum_{e\in E}w_ed_e+\sum_{e<f}2c_{ef}x_{ef}$ with $w_e=10$ on aircraft $m$ and $1000$
+  otherwise; $c_{ef}=\max(|\sigma_e-\alpha|,|\sigma_f-\alpha|)+1$ if $e$ or $f$ is on aircraft $m$,
+  else $100$ \\
+O2 & $\min\sum_{e\in E^d\setminus\text{anchors}}(t_e-\sigma_e)$: total departure delay (benchmark KPI) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A hidden decision with a large effect.} Writing an independent oracle for R6 forced us to
+state what the rows do. If the event belongs to another aircraft than the main one and is
+\emph{scheduled} inside the closure, only swaps with the main aircraft count. A flight of another
+aircraft that keeps its aircraft then has $S=0$, both rows are void, and the flight may take off or land
+during the closure. The original evidently treats a closure as the problem of the alerted aircraft. To
+measure the effect we solved all 102 benchmark instances to optimality with the total delay O2, once
+with the original R6 and once with R6 applied to every flight. With the latter, our model reproduces the
+optimum of the benchmark's independent reference model on all 102 instances, which cross-checks the
+other nine equations. With the original R6, the optimum is lower on 52 instances, and the total delay
+falls by 53\% (small), 79\% (domestic) and 91\% (international); on average 1.8, 6.0 and 15.0 events of
+other aircraft operate at the closed hub. Further decisions that a rule-level description does not
+transmit are the tolerance of tight scheduled connections in R4, the anchor events that carry the
+initial airport into R5, the delays of arrivals and anchors in D1 and O1 (every delayed flight is paid
+twice), the doubled swap cost in O1 (the original adds both orders of every pair) and its distance to
+the alerted departure.
+
+\paragraph{Verification and prompts.} The oracles are written from the rules, not from the rows. Each
+equation is verified with 30 solutions of a small instance (main aircraft 2, hub closed from minute 470
+to 560): the optimum for O2, which contains one swap, its re-timed version and mutations by 12 operators
+(shifted flights, wrong delays, swaps switched on or off, events moved into the closure, delays above the
+maximum, short ground times, swaps outside the window, moved anchors), half of them re-synchronised so
+that only the targeted rule is broken. All ten reference functions pass, and seven wrong variants are
+rejected (among them the closure for all flights, swap costs counted once and arrival delays in O2).
+The five prompt levels follow the other cases; because the encoding is foreign and its decisions are
+many, the full specification is long: 2.7, 14.0, 25.1, 71.8 and 118.8 words on average at \Lzero--\Lfour.
+The \Ltwo{} rule for R6 reads ``for every closure, no departure or arrival of a flight takes place at the
+closed airport during the closure'', which is what the benchmark implements; \Lthree{} states the
+counted partners and the void rows.
+
 \subsection{RQ5: does the ladder carry over?}
 
 With the same three Claude models, five levels, 26 equations and three repetitions
@@ -822,7 +927,32 @@ a hidden bound in a variable domain and at the same time a weakness of our own m
 exposed. O6 (21) is the Chebyshev compromise and fails on the order of integer division and on the
 upper bound of the compromise variable, the integer normalisation that already broke O3. O1 (18) rounds
 the total cost instead of the cost of every arc, and R4 (8) propagates times differently on unused
-arcs. The specification debt is thus not an artefact of one model or of the authors' first case.
+arcs.
+
+\paragraph{Aircraft recovery.} With the same protocol (3 models, 5 levels, 10 equations, 3
+repetitions: 450 generations), the pooled pass rates are 55.6\%, 54.4\%, 62.2\%, 100\% and 100\% (Haiku
+43.3/46.7/60.0, Sonnet 56.7/56.7/70.0, Opus 66.7/60.0/56.7 at \Lzero--\Ltwo; all 100\% at \Lthree{} and
+\Lfour); 89.3\% of the cells have the same verdict in all repetitions. The step from the rules to the
+full specification is the largest of the three cases (62\% $\to$ 100\%, against 76\% $\to$ 98\% and
+88\% $\to$ 100\%), and so is the number of words it costs. D1, R2 and R3 pass in all 27 generations at
+\Lzero--\Ltwo: a delay, one flight per slot and a swap window are conventional even in big-M form.
+At the other end, R6 and O1 fail in all 27 generations up to \Ltwo{} and pass in all 18 at \Lthree{}
+and \Lfour. For R6 every model implements the rule as stated -- no movement at a closed airport -- and
+thereby declares the original's own optimal solution infeasible; no model invents the exemption of the
+other aircraft. For O1 the models typically weight the delays as intended but charge each swap once, choose their
+own distance function (in hours, or a sum of both distances) and price swaps of other aircraft by the
+swap weight; the doubled ordered pairs, the maximum of the distances and the cost of 100 for such swaps
+are not in the rule. The context-aware re-analysis classifies the 115 failures as 46 contextual, 66 genuine and 3
+crashes or time-outs (context-aware pass rate 72.2\%, 74.4\%, 76.7\%, 100\% and 100\%). The contextual
+answers are mostly R5 (20 of 21 failures), O2 (15 of 16) and R1 (8 of 12): airport continuity, the delay
+objective and the delay bound written over a different but, given R2 and D2, equivalent set of events.
+Of the 66 genuine failures, 52 are O1 and R6. Of the rest, six apply the ground time of R4 to the
+scheduled rotation and ignore that a swap changes which flights follow each other in a slot.
+
+The specification debt is thus not an artefact of one model or of the authors' own modelling: in a
+model written by others, the ladder points exactly at the place where the model does something other
+than its rules say -- the closure exemption that changes the total delay of the benchmark by more than
+half.
 
 \subsection{RQ6: a locally run open-weight model}
 
@@ -836,26 +966,28 @@ of the verifier; (c)~one attempt after LoRA fine-tuning.
 
 \paragraph{Leave-one-case-out fine-tuning.} Fine-tuning must not break the premise of the study: the
 model may not see the equations on which it is tested. The adapter evaluated on the routing case is
-therefore trained only on the rostering case, and vice versa. The training examples are pairs
+therefore trained only on the rostering case, and vice versa; on the aircraft-recovery case we evaluate
+both single-case adapters and a third adapter trained on the rostering and routing cases together. The training examples are pairs
 (system prompt and equation prompt, answer) taken from those Claude generations on the training case
 that passed verification (first attempts of all levels, duplicates removed), i.e.\ a verified
 distillation. Whole equations of the training case are held out for validation (rostering: H6, D3, F2,
 U1, O1b; routing: R7, K5, D3, O5), which gives 878 training and 155 validation examples for the
-rostering adapter and 724 and 153 for the routing adapter. We train LoRA~\cite{hu2022lora} adapters of
+rostering adapter, 724 and 153 for the routing adapter, and 1,602 and 308 for the joint adapter. We train LoRA~\cite{hu2022lora} adapters of
 rank 16 (scale 20, dropout 0.05) on the last 24 of the 48 blocks (1.4\% of the parameters) with batch
 size 2 for 800 iterations (about two epochs), learning rate $2\cdot10^{-5}$ with warm-up and cosine
 decay, and the loss on the answer only; one adapter takes about 80 minutes. The validation loss on the
-held-out equations falls from 1.09 to 0.45 (rostering) and from 1.22 to 0.45 (routing) and is flat
-after 400--500 iterations, so the adapters learn the training case well. The test case never appears
-in the data; what the two cases share is the system prompt, the template and the level structure of
+held-out equations falls from 1.09 to 0.45 (rostering), from 1.22 to 0.45 (routing) and from 1.14 to
+0.40 (joint) and is flat after 400--500 iterations, so the adapters learn the training cases well. The
+test case never appears in the data; what the cases share is the system prompt, the template and the level structure of
 the prompts, and generic modelling patterns such as min-max spreads and the Chebyshev compromise.
 
 \begin{table}[t]
 \centering
 \caption{Pass rate (\%) of the open-weight model Qwen3-Coder-30B-A3B (4-bit) and of the three Claude
 models pooled. ``3 attempts'': a separate run with up to two rounds of counter-example feedback, rate
-after the last attempt. ``LoRA'': one attempt with the adapter trained on the other case. $n=99$
-(rostering) and $n=78$ (routing) per Qwen cell, 297 and 234 per Claude cell; ``all'': mean over levels.}
+after the last attempt. ``LoRA'': one attempt with the adapter trained on the case(s) in brackets.
+$n=99$ (rostering), $n=78$ (routing) and $n=30$ (recovery) per Qwen cell, 297, 234 and 90 per Claude
+cell; ``all'': mean over levels.}
 \label{tab:openweight}
 \small
 \begin{tabular}{@{}llrrrrrr@{}}
@@ -871,6 +1003,13 @@ routing   & Claude (3 models) & 62.0 & 65.0 & 87.6 & 100.0 & 100.0 & 82.9 \\
           & Qwen, 1 attempt & 6.4 & 14.1 & 11.5 & 43.6 & 46.2 & 24.4 \\
           & Qwen, 3 attempts & 7.7 & 19.2 & 20.5 & 47.4 & 59.0 & 30.8 \\
           & Qwen + LoRA (rostering) & 5.1 & 7.7 & 19.2 & 38.5 & 39.7 & 22.1 \\
+\midrule
+recovery  & Claude (3 models) & 55.6 & 54.4 & 62.2 & 100.0 & 100.0 & 74.4 \\
+          & Qwen, 1 attempt & 6.7 & 13.3 & 10.0 & 33.3 & 33.3 & 19.3 \\
+          & Qwen, 3 attempts & 10.0 & 13.3 & 16.7 & 46.7 & 60.0 & 29.3 \\
+          & Qwen + LoRA (rostering) & 3.3 & 3.3 & 10.0 & 53.3 & 60.0 & 26.0 \\
+          & Qwen + LoRA (routing) & 6.7 & 23.3 & 26.7 & 56.7 & 70.0 & 36.7 \\
+          & Qwen + LoRA (both) & 16.7 & 20.0 & 16.7 & 56.7 & 83.3 & 38.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -881,31 +1020,32 @@ routing   & Claude (3 models) & 62.0 & 65.0 & 87.6 & 100.0 & 100.0 & 82.9 \\
 (\% of all generations, pooled over levels). Invented solver API: a method or attribute of the CP-SAT
 model, a variable or a constraint that does not exist. Invented data field: an attribute of the
 instance object that does not exist. Other runtime errors: wrong keys, Python truth tests of literals,
-type errors. For comparison, 1.8\% (rostering) and 0.2\% (routing) of the Claude answers crash.}
+type errors. Recovery: adapter trained on both other cases. For comparison, 1.8\% (rostering), 0.2\%
+(routing) and 0.4\% (recovery) of the Claude answers crash.}
 \label{tab:failures}
 \small
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{rostering} & \multicolumn{2}{c}{routing} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-& Qwen & + LoRA & Qwen & + LoRA \\
+& \multicolumn{2}{c}{rostering} & \multicolumn{2}{c}{routing} & \multicolumn{2}{c}{recovery} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+& Qwen & + LoRA & Qwen & + LoRA & Qwen & + LoRA \\
 \midrule
-verified                       & 32.5 & 32.5 & 24.4 & 22.1 \\
-runs, but wrong behaviour      &  8.5 & 13.9 & 20.8 & 29.2 \\
-invented solver API            & 13.9 &  1.0 & 15.6 &  1.8 \\
-invented data field            &  7.5 & 33.1 &  2.8 & 24.6 \\
-other runtime error            & 28.7 & 18.2 & 23.6 & 19.2 \\
-code does not load             &  8.9 &  1.2 & 12.8 &  3.1 \\
+verified                       & 32.5 & 32.5 & 24.4 & 22.1 & 19.3 & 38.7 \\
+runs, but wrong behaviour      &  8.5 & 13.9 & 20.8 & 29.2 & 25.3 & 27.3 \\
+invented solver API            & 13.9 &  1.0 & 15.6 &  1.8 & 16.0 &  2.7 \\
+invented data field            &  7.5 & 33.1 &  2.8 & 24.6 &  6.0 &  3.3 \\
+other runtime error            & 28.7 & 18.2 & 23.6 & 19.2 & 24.0 & 27.3 \\
+code does not load             &  8.9 &  1.2 & 12.8 &  3.1 &  9.3 &  0.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Results.} Table~\ref{tab:openweight} shows that the local model is far behind. It verifies
-32.5\% of the rostering and 24.4\% of the routing generations, against 73.7\% and 82.9\% for the Claude
-models; at \Lfour, where every Claude model reaches 100\%, it passes 57\% and 46\%. The formal statement
-does not help it much, because most of its answers do not fail on the semantics but crash
-(Table~\ref{tab:failures}). Counter-example feedback repairs only 60 of 326 (rostering) and 22 of 292
-(routing) failing answers in two further rounds.
+32.5\% of the rostering, 24.4\% of the routing and 19.3\% of the recovery generations, against 73.7\%,
+82.9\% and 74.4\% for the Claude models; at \Lfour, where every Claude model reaches 100\%, it passes
+57\%, 46\% and 33\%. The formal statement does not help it much, because most of its answers do not
+fail on the semantics but crash (Table~\ref{tab:failures}). Counter-example feedback repairs only 60 of
+326 (rostering), 22 of 292 (routing) and 9 of 115 (recovery) failing answers in two further rounds.
 
 Fine-tuning leaves the pass rate unchanged (32.5\% $\to$ 32.5\%, 24.4\% $\to$ 22.1\%) but completely
 changes why answers fail (Table~\ref{tab:failures}). Without the adapter, the typical failure is a
@@ -918,12 +1058,28 @@ plausible names in the style of the training case that the tested case does not 
 and 2.8\% $\to$ 24.6\%), and more answers run but encode a different rule. This is negative transfer:
 what the adapter learned about one problem it imposes on the other.
 
+On the recovery case, which none of the adapters has seen, fine-tuning does help: the pass rate rises
+from 19.3\% to 26.0\% (rostering adapter), 36.7\% (routing) and 38.7\% (both). The adapters again remove
+most invented solver calls and unloadable code (16.0\% $\to$ 2.7\% and 9.3\% $\to$ 0.7\% with the joint
+adapter), but this time the model does not replace them by invented data fields (6.0\% $\to$ 3.3\%).
+The gain lies almost entirely at \Lthree{} and \Lfour{} (33\% $\to$ 53--83\%), where the long
+recovery prompts name every field and every row; at \Lzero--\Ltwo{} the adapters stay at 3--27\%, as
+before. With $n=150$ generations per configuration the difference between the routing and the joint
+adapter is within noise (two runs of the base model differ by four points in their first attempts);
+the difference to the base model is not. We read this as follows: the adapters teach the solver idiom
+and the shape of an answer, which pays off where the prompt itself supplies the grounding, and they
+impose the vocabulary of the training case where the prompt leaves the interface open; how much of the
+recovery gain comes from the interface of the routing case, which like the recovery case passes an
+\code{Instance} object with named fields, we cannot separate.
+
 \paragraph{Interpretation.} The gap between the local model and the hosted models is therefore not a
 gap in knowledge of the solver API, which a small amount of fine-tuning closes, but in grounding a
 constraint in an unseen data interface and in its intended meaning -- exactly the competence that the
 ladder measures. Within the constraint that the tested equations are never shown to the model, a
-small open-weight model, even fine-tuned on verified answers for a related planning problem, is no
-substitute for the large hosted models in this task. Fine-tuning on the tested case itself would
+small open-weight model, even fine-tuned on verified answers for one or two related planning problems,
+is no substitute for the large hosted models in this task: its best configuration on the recovery case
+(38.7\%) stays at half of the hosted models (74.4\%) and far below them at the rule level (17\% against
+62\% at \Ltwo). Fine-tuning on the tested case itself would
 certainly raise its score, but it would measure memorisation, not the information needed to
 reconstruct an equation.
 
@@ -943,7 +1099,9 @@ model is most likely to surprise its users. In our case, the equations that (alm
 C2, U1, U2 and O3 (0--1 of 9 verified), followed by F4 (4 of 9). C2, U2 and F4 coincide with documented
 defects of the deployed model (defects 2, 1 and 9), H7 with a side effect of the aggregated encoding
 that the pilot run revealed, U1 with a scope ambiguity, and O3 with integer details of the Chebyshev
-normalisation.
+normalisation. In the aircraft-recovery model they are R6 and O1 (0 of 9 at \Ltwo), and the debt is
+visible in the length of the specification: \Lthree{} needs almost three times as many words as \Ltwo,
+against about 1.5 times in the routing model that we designed ourselves.
 
 \paragraph{LLM reconstruction as an audit.} This suggests a use of LLMs that does not depend on their
 reliability as modellers: write the rules of each equation as a domain expert would (\Ltwo), let an
@@ -951,7 +1109,12 @@ LLM implement them several times, verify against the existing model, and inspect
 In our experiment the disagreements at \Ltwo{} pointed at a slack that relaxes nothing, a ratio that
 forbids most working hours, underwork for the wrong doctors and an aggregated night rule that
 re-states H2 -- the same defects that a careful manual refactoring found. Where the LLM's version is
-the more sensible one (C2, F4), the reference should arguably be changed rather than the prompt.
+the more sensible one (C2, F4), the reference should arguably be changed rather than the prompt. The
+aircraft-recovery case shows that the audit also works on a model one did not write: the rule-level
+prompt for R6 states what a planner and the benchmark mean by a closure, all 27 answers disagree with
+the original, and the disagreement leads to an exemption that halves the total delay or more. Whether
+the exemption is intended (the closure as a problem of the alerted aircraft) or a defect, it is a
+modelling decision that a user of the model should know about, and the ladder made it explicit.
 
 \paragraph{Verification design.} Isolated verification is simple and gives counter-examples that can
 be fed back to the LLM, but it is stricter than necessary: a third of all rejections are redundant
@@ -967,11 +1130,15 @@ three quarters of the equations from rules stated at expert level, but the failu
 they are the equations with auxiliary variables, slacks, domains and normalisations. Interactive
 modelling assistants should ask about exactly these decisions instead of guessing them.
 
-\paragraph{Threats to validity.} (i) A single model and instance: other rostering models may have more
-or less specification debt, and the verifier only distinguishes behaviours exercised by one month of
-data. (ii) The prompt sets were written by the authors of the model, who know the encoding; \Lthree{} was
+\paragraph{Threats to validity.} (i) One model and one verification instance per case: other models of
+the same problems may have more or less specification debt, and the verifier only distinguishes
+behaviours exercised by one month of rostering data, one routing instance and one recovery instance.
+(ii) The prompt sets were written by the authors, who know the encoding; \Lthree{} was
 refined after a pilot with one of the evaluated models. The routing case was written by the same
-authors, after the rostering experiment. (iii) The three hosted models come from one family;
+authors, after the rostering experiment. The aircraft-recovery model was written by others, but its
+prompts and oracles were written by us from its code; an oracle that shares our reading of the code
+would not detect a misreading, which is why we cross-checked the model against the benchmark's
+independent reference on 102 instances. (iii) The three hosted models come from one family;
 model identifiers behind CLI aliases change over time. The open-weight comparison uses one model of
 moderate size in 4-bit quantisation, other sampling settings than the CLI defaults and a single
 fine-tuning configuration; larger open-weight models may close part of the gap. (iv) The oracle was written by the same team as the
@@ -979,7 +1146,9 @@ reference; it was written from the specification, cross-checked by the equivalen
 agreement of all reference functions and by ten wrong implementations, but shared misunderstandings
 cannot be excluded. (v) Contamination: \todo{state whether the repository was public before the training cut-off of the
 models}; independently of that, generic rostering code in the training data may help at low levels.
-The routing case postdates all evaluated models and is free of this threat. (vi) The sandbox restricts what the LLM can read; the
+The routing case postdates all evaluated models and is free of this threat; the prompts, the contract
+and the interface of the aircraft-recovery case are new, but the original model may predate the models
+\todo{date and availability of the original aircraft-recovery code}. (vi) The sandbox restricts what the LLM can read; the
 generated code itself runs in a separate process with a time limit but not in a container.
 
 \paragraph{Ongoing work.} The pipeline is provider-agnostic, and we are extending the experiment to
@@ -1001,10 +1170,13 @@ difference between the last two levels is not the LLM's capability but the impli
 encoding, which coincide with the defects of the deployed model. Equation-level verification with
 assumption-fixed schedules makes this measurable and turns LLM reconstruction into a tool for auditing
 planning and scheduling models. A second, newly built case -- parcel-locker routing with loading --
-shows the same ladder and the same kinds of hidden decisions. A locally run open-weight model stays far
-behind (22--33\% against 74--83\%), and leave-one-case-out fine-tuning only exchanges hallucinated solver
-calls for invented data fields: the hard part of the task is grounding an equation in an unseen model,
-not the solver API.
+shows the same ladder and the same kinds of hidden decisions, and an existing aircraft-recovery model
+written by others shows that the ladder also audits a foreign model: it exposed an undocumented
+exemption from airport closures that more than halves the total delay of the benchmark. A locally run
+open-weight model stays far behind (19--33\% against 74--83\%). Leave-one-case-out fine-tuning removes
+hallucinated solver calls; between the first two cases it replaces them by invented data fields, on the
+third case it doubles the pass rate at best, but mainly where the prompt spells everything out: the
+hard part of the task is grounding an equation in an unseen model, not the solver API.
 
 \ifanonymous
 \else
