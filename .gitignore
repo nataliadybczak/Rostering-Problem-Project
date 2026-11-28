@@ -213,3 +213,13 @@ scheduler
 output
 analysis
 exports
+
+# Prompt runs (rostering.prompting)
+runs/
+prompts_preview/
+
+# OpenStreetMap extract and OSRM graph (rebuilt by data/vrp/README.md)
+data/vrp/osm/
+
+# Fine-tuning data and adapters (rebuilt by scripts/finetune/)
+/finetune/

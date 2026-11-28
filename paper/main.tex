@@ -1,0 +1,1278 @@
+% LNCS manuscript. Build: latexmk -pdf main.tex  (figures: uv run --with matplotlib python make_figures.py)
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{upquote}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+
+% Double-blind review (ICAPS): set to true to hide authors and identifying links.
+\newif\ifanonymous
+\anonymoustrue
+
+% Open points before submission (remove before the camera-ready version).
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true, breaklines=true,
+        frame=single, framerule=0.3pt, xleftmargin=2pt, xrightmargin=2pt, aboveskip=4pt, belowskip=4pt,
+        language=Python, showstringspaces=false, keywordstyle=\bfseries}
+
+\newcommand{\Lzero}{L0}
+\newcommand{\Lone}{L1}
+\newcommand{\Ltwo}{L2}
+\newcommand{\Lthree}{L3}
+\newcommand{\Lfour}{L4}
+\newcommand{\eq}[1]{\textsf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{How Much Must We Say?\\
+Reconstructing a Constraint-Based Physician Rostering Model Equation by Equation from Graded Natural-Language Specifications}
+\titlerunning{How Much Must We Say?}
+
+\ifanonymous
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous Institution}
+\else
+\author{Natalia Dybczak\inst{1} \and Michał Pikus\inst{1}}
+\authorrunning{N. Dybczak and M. Pikus}
+\institute{\todo{affiliation} \email{\todo{e-mail}}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) are increasingly used to turn natural-language problem descriptions into
+optimisation models, but most evaluations are end-to-end: a whole model is generated and judged by its
+optimal value on a textbook-size instance. We study the inverse, fine-grained question for a realistic
+planning and scheduling application: \emph{how much has to be said about each individual equation of
+an existing model for an LLM to rewrite it correctly?} Our subject is a CP-SAT model for monthly hospital
+physician rostering with hiring decisions, a pandemic mode with isolated staff ``bubbles'' and a
+lexicographic objective ending in a Chebyshev compromise between budget, fairness, under-utilisation and
+preferences. We decompose the model into 33 equations with a uniform programming contract and verify
+each one in isolation by differential testing against an independent pure-Python oracle: the decision
+variables are fixed by solver assumptions to 30 reference, boundary and mutated schedules, and the
+feasibility, defined values or optimum produced by CP-SAT are compared with the oracle. We then
+generate every equation from a ladder of five prompt sets of increasing detail -- name, intent, rules,
+full specification and formal statement -- with the model sandboxed from the code base. In 1,485
+generations by three Claude models the share of verified equations rises from 42\% (name only) via
+54\% and 76\% to 98\% and 99\%; it is almost independent of model size. Failures concentrate on equations
+whose reference encoding carries decisions that the natural reading does not imply: slack semantics,
+aggregated inequalities, implicit bounds in variable domains, scope of index sets and integer
+normalisation. A context-aware re-analysis shows that every remaining failure at the two most detailed
+levels is a redundant safeguard that is harmless inside the full model, and that a third of all
+failures fall in this category. The ladder thus measures the \emph{specification debt} of a model and
+turns LLM reconstruction into an audit tool: the descriptions needed at the highest levels expose
+exactly the places where the deployed model deviates from what its authors would say it does.
+Two further cases reproduce the ladder and the kinds of failures: parcel-locker routing with vehicle
+and compartment loading on the 781 real lockers of Krak\'ow (26 equations, built after the experiment;
+62\% to 100\%) and an existing aircraft-recovery model that the authors did not write, kept in its
+original big-M encoding (10 equations; 56\% to 100\%). In the latter the ladder exposes an undocumented
+exemption from airport closures that lowers the total delay of the benchmark instances by 53--91\%.
+A locally run open-weight coder model verifies only 19--33\% of the equations. Leave-one-case-out LoRA
+fine-tuning that never shows it the tested equations removes hallucinated solver calls; between the
+first two cases it only replaces them by invented data fields, on the third case it raises the pass
+rate from 19\% to 26--39\%, mainly where the prompt spells everything out -- still far below the hosted
+models.
+
+\keywords{Constraint programming \and Physician rostering \and Large language models \and Model
+acquisition \and Specification \and Verification \and CP-SAT}
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+% =====================================================================================================
+
+Building a planning or scheduling model is still largely a craft. A domain expert explains the rules
+of the application -- in a hospital: who may work which shift, how much rest is required, what counts
+as fair -- and a modelling expert turns them into variables, constraints and objectives. Freuder called
+the automation of this step the ``Holy Grail'' of constraint programming~\cite{freuder2018holy}, and
+large language models (LLMs) have recently revived the goal~\cite{tsouros2023holy}. Systems such as
+NL4Opt~\cite{ramamonjison2023nl4opt}, OptiMUS~\cite{ahmaditeshnizi2024optimus},
+Chain-of-Experts~\cite{xiao2024chain} and in-context constraint modelling~\cite{michailidis2024cp}
+translate textual problem descriptions into solver code, and planning research uses LLMs to write
+PDDL domains rather than plans~\cite{guan2023world,liu2023llmp,kambhampati2024llmmodulo}.
+
+These studies mostly measure \emph{end-to-end} success: the whole model is generated, solved, and
+compared with a known optimal value on small benchmark problems. Such a measurement is informative but
+coarse. It cannot tell which part of a model was wrong, it accepts models that are right by accident on
+one instance, and it says little about the question a practitioner faces when maintaining a real,
+grown model: \emph{which of my constraints can I safely describe in a sentence, and which need a precise
+specification before anyone -- human or machine -- can reproduce them?}
+
+We address this question on a realistic application: a monthly physician rostering model for a
+hospital with a ward, an intensive care unit (ICU) and an outpatient clinic, written in Google OR-Tools
+CP-SAT~\cite{ortools}. Next to the usual hard rules (skills, rest times, weekly hour limits, night-shift
+patterns, mentoring of junior doctors) it decides which external candidates to hire, has a pandemic
+mode that separates staff into isolated ``bubbles'', and optimises lexicographically: understaffing
+first, cross-bubble contacts and hires next, and finally a min-max (Chebyshev) compromise between
+budget, three fairness measures, under-utilisation and preferences.
+
+\paragraph{Approach.} We refactor the model, without changing a single constraint (checked by
+canonical fingerprints of the CP-SAT model), into 33 functions, one per equation, with a common
+contract. Each function can be replaced by another implementation and verified alone against an
+independent oracle by fixing the decision variables to 30 schedules with solver assumptions.
+For every equation we write five descriptions of increasing detail -- a \emph{prompt ladder} from the
+name of the equation (\Lzero) via its intent (\Lone), its exact rules (\Ltwo) and a full specification
+(\Lthree) to a formal statement (\Lfour) -- and ask an LLM, cut off from the repository, to implement the
+function from the description and the contract alone.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A documented CP-SAT model for physician rostering with hiring, pandemic isolation and a
+  lexicographic-Chebyshev objective, together with ten defects of the deployed model that the
+  equation-level analysis exposed (Sect.~\ref{sec:problem}--\ref{sec:model}).
+\item An equation-level verification method for constraint models based on differential testing with
+  assumption-fixed schedules and independent oracles, which turns ``is this constraint right?'' into a
+  push-button check that is independent of variable names and of the encoding
+  (Sect.~\ref{sec:verification}).
+\item A prompt ladder and a sandboxed generation pipeline that measure how much information each
+  equation needs, and an experiment with 1,485 generations by three LLMs (Sect.~\ref{sec:ladder}--\ref{sec:results}).
+\item An analysis of what makes equations hard -- the implicit decisions of an encoding -- including a
+  context-aware re-classification that separates genuine errors from safeguards that are only wrong in
+  isolation (Sect.~\ref{sec:results}--\ref{sec:discussion}).
+\item A replication on two further planning problems -- a newly built parcel-locker routing model
+  with loading (1,170 generations) and an existing aircraft-recovery model written by others, whose
+  original equations we reconstruct, verify and audit (450 generations) -- and a comparison with a
+  locally run open-weight model, including leave-one-case-out fine-tuning that never shows the model the
+  equations it is tested on (Sect.~\ref{sec:generalisation}).
+\end{enumerate}
+
+The pipeline is provider-agnostic; besides three models of the Claude family we evaluate a locally run
+open-weight model (Sect.~\ref{sec:generalisation}).
+
+% =====================================================================================================
+\section{Related Work}\label{sec:related}
+% =====================================================================================================
+
+\paragraph{Personnel and physician rostering.} Staff rostering is one of the most studied scheduling
+problems~\cite{ernst2004staff,vandenbergh2013personnel}; nurse rostering in particular has a large
+literature and public competitions~\cite{burke2004nurse,ceschia2019inrc2}. Physician scheduling differs
+from nurse rostering by heterogeneous qualifications, long on-call and 24-hour shifts, supervision of
+residents and strong preferences; Erhard et al.~\cite{erhard2018physician} survey the field. Our model
+contains the typical ingredients -- coverage with slack, skills, rest and night-shift rules, weekly and
+monthly hour limits, fairness of unpopular shifts and preferences -- plus hiring decisions and a
+pandemic mode. Lexicographic optimisation and weighted Chebyshev (min-max) scalarisation are classic
+tools of multi-objective optimisation~\cite{miettinen1999,steuer1983tchebycheff}; we use them in that
+order, which is common in practice because coverage must never be traded for comfort.
+
+\paragraph{From natural language to optimisation models.} The NL4Opt competition~\cite{ramamonjison2023nl4opt}
+established the task of formulating linear programs from word problems. OptiMUS~\cite{ahmaditeshnizi2024optimus}
+and Chain-of-Experts~\cite{xiao2024chain} use agent pipelines with LLMs to formulate and debug MILP
+models; ORLM~\cite{huang2024orlm} fine-tunes open models for the task. For constraint programming,
+Tsouros et al.~\cite{tsouros2023holy} outline a modelling assistant and Michailidis et al.~\cite{michailidis2024cp}
+study in-context learning for CP modelling. All these works evaluate complete models, typically by the
+optimal objective value on one instance. We instead fix a realistic model and its interface and ask how
+the \emph{description} of each equation determines whether it is reproduced, which isolates the
+specification from the surrounding modelling decisions.
+
+\paragraph{LLMs and planning.} PlanBench~\cite{valmeekam2023planbench} and related work show that LLMs
+are unreliable planners, and the LLM-Modulo position~\cite{kambhampati2024llmmodulo} argues for LLMs as
+generators inside a loop with sound external verifiers. Guan et al.~\cite{guan2023world} and LLM+P~\cite{liu2023llmp}
+let LLMs write planning models that a classical planner solves. Our pipeline follows the same pattern
+for a scheduling model: the LLM proposes one equation, a solver-backed verifier accepts or rejects it,
+and the counter-example can be fed back.
+
+\paragraph{Code generation and test oracles.} Code benchmarks such as HumanEval~\cite{chen2021codex} or
+SWE-bench~\cite{jimenez2024swebench} judge generated code by tests. Our verifier is a differential
+test~\cite{mckeeman1998differential} against an independent oracle; its test schedules include
+mutations of a reference solution in the spirit of mutation testing~\cite{demillo1978hints}, and it is
+subject to the usual limits of test oracles~\cite{barr2015oracle}: it can only distinguish behaviours that
+the data exercises.
+
+% =====================================================================================================
+\section{The Physician Rostering Problem}\label{sec:problem}
+% =====================================================================================================
+
+A hospital plans the shifts of its physicians one month ahead. The \emph{horizon} is a calendar month,
+here December 2026 (31 days, 5 calendar weeks). Every day has a fixed set of shifts in three
+departments (Table~\ref{tab:instance}): ward shifts (morning 07--15, evening 15--23, night 23--07, and a
+24-hour duty), ICU shifts (day 07--19, night 19--07, 24-hour duty) and clinic shifts (07--14 and
+14--18). Every shift requires a skill and has a minimum and a regular staffing level. A shift that ends
+after midnight is stored with an end time above 24, e.g.\ 31 for 07:00 the next day.
+
+\paragraph{Doctors.} Employed doctors have a role (specialist, ICU specialist, resident, outpatient
+doctor), skills, a weekly hour limit, an hourly cost, permissions for night and 24-hour shifts, a flag
+for needing a mentor, and an \emph{opt-out} flag for doctors who waived the standard working-time limit.
+They report unavailable days and shifts and ``like''/``dislike'' preferences for single shifts.
+\emph{Candidates} are external doctors who may be hired for the month; they work only if hired.
+
+\paragraph{Rules.} A doctor works only shifts matching their skills, at most one shift starting per
+day, with at least 11 hours of rest between shifts, within the weekly hour limit (scaled by the days of
+the week on which the doctor is available), at most two night shifts in any three consecutive days,
+with a day off after a night shift and at most six working days per seven-day block. Doctors without
+the permission do not work night or 24-hour shifts, nobody works when unavailable, and doctors who
+need a mentor work only together with a specialist. Each shift should be staffed with at least its
+minimum, and no more employed doctors than its regular staffing may be assigned.
+
+\paragraph{Goals.} The planner's priorities are strictly ordered. First, understaffing must be as small
+as possible. Second, as few candidates as possible should be hired. Third, among the remaining
+schedules, a good compromise between cost (budget $B$ with a tolerated overrun of $p=5\%$), fairness
+(spread of night, weekend and ``hard'' shifts among specialists), under-utilisation (doctors should
+reach 95\% of their monthly and weekly limits) and preferences is sought.
+
+\paragraph{Pandemic mode.} During an epidemic, the doctors are partitioned into three ``bubbles'' of
+staff that must not meet: in contact departments (ward and ICU) no two doctors from different bubbles
+should work the same shift; doctors of the outpatient clinic form a separate pool. 24-hour shifts are
+suspended, and understaffing is weighted by department (ICU 100, ward 50, clinic 1). Cross-bubble
+contacts are minimised in their own phase directly after understaffing. The package also contains a
+quarantine simulation and the replacement of a sick doctor, which reuse the model but are not part of
+this study.
+
+\begin{table}[t]
+\centering
+\caption{The benchmark instance (December 2026) and the size of the CP-SAT model in the baseline
+scenario. Pandemic mode adds one Boolean per cross-bubble pair and contact shift.}
+\label{tab:instance}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+& Quantity & Value \\
+\midrule
+Doctors & employed $D$ & 15 (8 specialists, 5 ICU specialists, 1 resident, 1 outpatient) \\
+        & candidates $C$ & 4 (2 specialists, 1 ICU specialist, 1 resident) \\
+        & opt-out / need a mentor & 10 / 4 \\
+Shifts  & total $|S|$ & 277 (ward 124, ICU 93, clinic 60) \\
+        & night / 24\,h / weekend / hard & 124 / 62 / 56 / 29 \\
+        & lengths & 4, 7, 8, 12 and 24\,h \\
+Wishes  & preferences & 1035 \\
+        & unavailable days / shifts & 30 / 27 \\
+\midrule
+CP-SAT  & assignment variables $x_{ds}$ & 5263 ($|D\cup C|\cdot|S|$) \\
+        & variables / constraints, normal & 6711 / 20106 \\
+        & variables / constraints, pandemic & 30147 / 44721 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================
+\section{The CP-SAT Model}\label{sec:model}
+% =====================================================================================================
+
+\subsection{Sets, parameters and variables}
+
+Let $D$ be the employed doctors, $C$ the candidates, $A=D\cup C$, $S$ the shifts, $T$ the days and $W$
+the calendar weeks (starting on Monday). $S_t$ and $S_w$ are the shifts starting on day $t$ and in week
+$w$; $N\subseteq S$ are night shifts (including 24-hour shifts), $N_t=N\cap S_t$, $F$ the 24-hour shifts,
+$W\!E$ the weekend shifts and $H\!S$ the hard shifts. $S\!P\subseteq D$ are the employed specialists,
+$M\!N\subseteq A$ the doctors needing a mentor, $O\!O\subseteq D$ the opt-out doctors and $R=D\setminus O\!O$.
+Shift $s$ starts at $a_s$ and ends at $e_s$ hours from the start of the horizon and lasts $h_s$ hours.
+For doctor $d$ with weekly limit $\mathit{maxh}_d$ and $\mathit{avail}_d$ ($\mathit{avail}_{dw}$)
+available days in the month (week $w$), the monthly and weekly hour limits are
+$M_d=\lfloor \mathit{maxh}_d\cdot\mathit{avail}_d/7\rfloor$ and $L_{dw}=\lfloor
+\mathit{maxh}_d\cdot\mathit{avail}_{dw}/7\rfloor$.
+
+The decisions are Booleans $x_{ds}$ (doctor $d\in A$ works shift $s$) and $y_c$ (candidate $c$ is
+hired). Auxiliary variables are the understaffing $u_s\in[0,\mathit{min}_s]$, worked hours
+$H_d\in[0,M_d]$ and weekly hours $W\!H_{dw}\in[0,L_{dw}]$, costs, counts and spreads for fairness, a
+workload ratio $r_d$, monthly and weekly underwork $U\!W_d$, $W\!U_{dw}$, cross-bubble contacts
+$v_{d_1d_2s}$, the Chebyshev level $Z$ and the budget overrun $ob$.
+
+\subsection{Equations}
+
+Table~\ref{tab:equations} lists all 33 equations. They fall into four groups that are also verified
+differently (Sect.~\ref{sec:verification}): \emph{restrictions} (hard constraints H1--H13 and the staffing
+cap C2), \emph{definitions} that give auxiliary variables a value (D1--D3, S1, F1--F3), \emph{slack
+minima} whose variables are only bounded from one side and take their value through minimisation
+(C1, HP1, F4, U1, U2), and \emph{objectives} of the lexicographic phases (O1--O3).
+
+\begin{table}[p]
+\centering
+\caption{The 33 equations of the model. ``Check'' is the verification type of
+Sect.~\ref{sec:verification}: R restriction, V value, M minimum, O objective. $\forall d$ ranges over
+$A$ unless stated otherwise.}
+\label{tab:equations}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.3cm}c@{}}
+\toprule
+Id & Name & Statement & Check \\
+\midrule
+H1 & skills & $x_{ds}=0$ if $\mathit{skill}_s\notin \mathit{skills}_d$ & R\\
+H2 & one shift per day & $\sum_{s\in S_t}x_{ds}\le 1$ $\forall d,t$ & R\\
+H3 & 11 h rest & $x_{ds_1}+x_{ds_2}\le1$ for $s_1\ne s_2$, $e_{s_1}<a_{s_2}<e_{s_1}+11$ & R\\
+H4 & weekly hours & $\sum_{s\in S_w}h_sx_{ds}\le L_{dw}$ $\forall d,w$ & R\\
+H5 & mentor & $x_{ds}\le\sum_{k\in SP}x_{ks}$ $\forall d\in MN,s$ & R\\
+H6 & nights in 3 days & $\sum_{s\in N_t\cup N_{t+1}\cup N_{t+2}}x_{ds}\le2$ $\forall d,t$ & R\\
+H7 & day off after night & $\sum_{s\in N_t}x_{ds}+\sum_{s\in S_{t+1}}x_{ds}\le1$ $\forall d,t$ with $N_t,S_{t+1}\neq\emptyset$ & R\\
+H8 & 6 days per block & $\mathit{work}_{dt}\le\sum_{s\in S_t}x_{ds}\le|S_t|\,\mathit{work}_{dt}$; $\sum_{t\in\text{block}}\mathit{work}_{dt}\le6$ for 7-day blocks from day 1 & R\\
+H9 & 24 h eligibility & $x_{ds}=0$ $\forall s\in F$ if $\mathit{tf}_d=0$ & R\\
+H9a & pandemic: no 24 h & $x_{ds}=0$ $\forall d, s\in F$ & R\\
+H10a/b & unavailability & $x_{ds}=0$ for $s\in S_t$, $t\in U^{day}_d$ / for $s\in U^{shift}_d$ & R\\
+H11 & hiring link & $x_{cs}\le y_c$ $\forall c\in C,s$ & R\\
+H12 & night eligibility & $x_{ds}=0$ $\forall s\in N$ if $\mathit{night}_d=0$ & R\\
+H13 & baseline & $y_c=0$ $\forall c$ (scenario without hiring) & R\\
+HP1 & bubble isolation & $x_{d_1s}+x_{d_2s}\le1+v_{d_1d_2s}$ for contact shifts $s$ and $d_1,d_2$ in different bubbles & M\\
+C1 & minimum staffing & $\sum_{d\in A}x_{ds}+u_s\ge\mathit{min}_s$, $u_s\in[0,\mathit{min}_s]$ & M\\
+C2 & staffing cap & $\sum_{d\in D}x_{ds}+o_s\le\mathit{reg}_s$, $o_s\in[0,\mathit{reg}_s]$ & R\\
+D1 & worked hours & $H_d=\sum_sh_sx_{ds}$, $H_d\in[0,M_d]$ & V\\
+D2a/b & cost & $\mathit{cost}_d=\mathit{rate}_dH_d$ ($d\in D$); $E_c=H_cy_c$, $\mathit{cost}_c=\mathit{rate}_cE_c$ ($c\in C$) & V\\
+D3 & weekly hours & $W\!H_{dw}=\sum_{s\in S_w}h_sx_{ds}$, $W\!H_{dw}\in[0,L_{dw}]$ & V\\
+S1 & preferences & $P=\sum_{\text{like}}(-x_{ds})+\sum_{\text{dislike}}x_{ds}$ & V\\
+F1 & night fairness & $n_d=\sum_{s\in N}x_{ds}$ for specialists in $A$ with night permission; $\mathit{spread}_N=\max n_d-\min n_d$ & V\\
+F2/F3 & weekend / hard fairness & as F1 over $W\!E$ / $H\!S$ for specialists in $D$ & V\\
+F4 & workload ratio & $r_dM_d\in[1000H_d-50,\,1000H_d+50]$ for $d\in OO$; spread of $r_d$ & M\\
+U1 & monthly underwork & $U\!W_d\ge\lfloor0.95M_d\rfloor-H_d$, $U\!W_d\ge0$, $d\in R$ & M\\
+U2 & weekly underwork & $W\!U_{dw}\ge\mathit{target}_{dw}-W\!H_{dw}$, $W\!U_{dw}\in[0,L_{dw}]$ & M\\
+O1 & phase 1 & $\min\sum_sw_su_s$ (pandemic: $w_s$ by department) & O\\
+O1b & phase 1b & $\min\sum v_{d_1d_2s}$ (pandemic) & O\\
+O2 & phase 2 & $\min\sum_cy_c$ & O\\
+O3 & phase 3 & $\min Z$, see Eq.~\eqref{eq:chebyshev} & O\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lexicographic optimisation}
+
+The phases O1, (O1b), O2 and O3 are solved in sequence; after each phase its objective is fixed to the
+best value found by an equality constraint. Phase~3 is a weighted Chebyshev
+programme~\cite{steuer1983tchebycheff}: every criterion $k$ with value $f_k$, target $\tau_k$ and
+normaliser $n_k$ (its largest meaningful value) contributes
+\begin{equation}\label{eq:chebyshev}
+Z\;\ge\;(f_k-\tau_k)\cdot\left\lfloor \frac{\mathit{SCALE}}{n_k}\right\rfloor
+\end{equation}
+for the seven criteria $f$ with targets $\tau$ and normalisers $n$
+\begin{align*}
+f&=\textstyle\bigl(ob,\ \mathit{spread}_N,\ \mathit{spread}_{W\!E},\ \mathit{spread}_{H},\ \sum_d
+U\!W_d,\ \sum_{d,w}W\!U_{dw},\ P\bigr),\\
+\tau&=(0,\ 4,\ 3,\ 2,\ 0,\ 0,\ -300),\\
+n&=\textstyle\bigl(\lfloor pB\rfloor,\ |N|,\ |W\!E|,\ |H\!S|,\ \sum_{d\in R}\lfloor0.95M_d\rfloor,\
+\sum_{d,w}\lfloor0.95L_{dw}\rfloor,\ \#\text{preferences}\bigr),
+\end{align*}
+where $Z\ge0$, $\mathit{SCALE}=10^6$, $ob\ge\sum_d\mathit{cost}_d-B$ and $ob\in[0,\lfloor pB\rfloor]$.
+A term with $n_k=0$ gets the coefficient~0.
+
+The targets $\tau$ act as the reference point of the compromise; how sensitive physician schedules
+are to this choice is studied in~\cite{dybczak2027reference}.
+
+\paragraph{Solving.} On the benchmark instance (8 CP-SAT workers, Apple M4 Max) phases 1, 1b and 2 are
+solved to optimality in less than 0.5\,s each: no shift is understaffed, no cross-bubble contact is
+needed in pandemic mode and no candidate is hired. Phase~3 is the hard part; with a 90\,s limit it
+reaches $Z=219{,}282$ (normal) and $239{,}568$ (pandemic) with optimality gaps of 0.44\% and 0.43\%, a
+cost of 545,800 and 536,460 against the budget $B=540{,}000$, and night/weekend/hard spreads of 10/6/1
+and 9/4/1.
+
+\subsection{Defects of the deployed model}\label{sec:defects}
+
+Refactoring the original 1,800-line script into one function per equation, writing an independent
+oracle for each and documenting the result exposed ten places where the deployed model does not do what
+its comments and its authors said. We kept all of them, because the study asks whether an LLM can
+reproduce the \emph{existing} model, but they matter for the results:
+(1)~the weekly underwork target uses the wrong set of ``regular'' doctors, because a membership test on
+a pandas Series checks the index, not the doctor ids;
+(2)~the staffing ``slack'' $o_s$ of C2 is not penalised, so it relaxes nothing and C2 is a hard cap;
+(3)~the upper bound of $ob$ turns the budget into a hard cap $\sum\mathit{cost}\le(1+p)B$, so phase~3 is
+infeasible on larger hospitals;
+(4)~H8 was commented as ``35 hours of weekly rest'' but counts working days in blocks from the first
+day of the horizon, while H4 uses calendar weeks;
+(5)~the weekly target can exceed the weekly limit, which turns the domain of $W\!U_{dw}$ into a hidden
+lower bound on worked hours;
+(6)~unhired candidates still receive a (constant) weekly underwork term;
+(7)~night-shift fairness includes candidates while weekend and hard-shift fairness do not, so in the
+baseline the minimum night count is always~0;
+(8)~H3 does not cover overlapping shifts, which are excluded only by H2 and H7;
+(9)~the workload ratio F4 is not used by any objective but restricts the hours of opt-out doctors:
+with $M_d>100$ the tolerance interval is narrower than one unit, so about 60\% of the possible monthly
+hours have no integer $r_d$;
+(10)~specialists that ``need a mentor'' count as their own mentor in H5.
+Several of these defects reappear in Sect.~\ref{sec:results} as the equations that LLMs fail to
+reproduce from anything but a full specification.
+
+% =====================================================================================================
+\section{Equation-Level Decomposition and Verification}\label{sec:verification}
+% =====================================================================================================
+
+\subsection{A uniform contract}
+
+Every equation is a Python function \code{fn(m)} that receives a model container \code{m} with the
+\code{CpModel}, the decision variables \code{m.x[(d,s)]} and \code{m.hire[c]}, index sets \code{m.ctx},
+parameters \code{m.p} (Table~\ref{tab:instance} quantities, limits, eligibility, preferences, \dots)
+and the phase-3 targets. A constraint function adds constraints and stores declared outputs (e.g.\
+\code{m.worked\_hours[d]}); an objective function returns the expression to minimise. A registry
+records for every equation its kind, the equations whose outputs it reads (e.g.\ D2a requires D1; O3
+requires ten definitions) and a condition for when it applies (e.g.\ pandemic mode). The full model is
+built by calling the registry in order, and any entry can be replaced by another implementation.
+
+The refactoring must not change the model. Before refactoring we recorded a canonical, order-independent
+fingerprint of the CP-SAT model -- variables with domains, constraints and objective -- at every
+\code{Solve} call of the lexicographic phases, for 12 scenarios (three datasets $\times$ normal/pandemic
+$\times$ with/without hiring). The refactored code reproduces all fingerprints exactly.
+
+\subsection{Differential verification with fixed schedules}
+
+To verify a single implementation $f$ of equation $e$ we build a model that contains only the decision
+variables, the reference implementations of the equations that $e$ requires, and $f$. A schedule
+$a=(X,Y)$ -- a set of (doctor, shift) assignments and a set of hired candidates -- is imposed with
+solver \emph{assumptions} ($x_{ds}$ or $\lnot x_{ds}$ for every pair), so the same model is re-solved for
+many schedules without rebuilding it. An independent oracle, written in plain Python from the
+specification and not from the CP-SAT code, says what $e$ must do on $a$. The comparison depends on the
+kind of equation:
+\begin{itemize}
+\item \textbf{restriction}: CP-SAT finds the fixed schedule feasible iff the oracle reports no violation;
+\item \textbf{value}: the defined outputs take exactly the oracle values, both when their sum is
+  minimised and when it is maximised (this catches definitions that are only bounds);
+\item \textbf{minimum}: when the slack variables are minimised they take the oracle values;
+\item \textbf{objective}: the optimum of the returned expression equals the oracle value;
+\end{itemize}
+and in every case a schedule that the oracle declares infeasible (e.g.\ worked hours above the domain of
+$H_d$) must be infeasible for CP-SAT. Because only feasibility and values are compared, the check is
+independent of variable names, of the order of constraints and of the encoding: a pairwise and an
+aggregated formulation of the same restriction are indistinguishable if they admit the same schedules.
+
+\paragraph{Test schedules.} Each check uses 30 schedules (seed fixed): a reference schedule obtained by
+solving the full model, the empty schedule, the reference with all candidates hired, four schedules in
+which candidates take over 1--7 shifts of employed doctors (hired or not), and random mutations of the
+reference (removing 1--8 or 10--40 assignments, adding 1--3, moving 1--4 to other doctors, toggling a
+hire). For restrictions, about half of the schedules are single additions to the reference that the
+oracle reports as violations, found by rejection sampling, so that both directions of the equivalence
+are exercised. Normal-mode equations use the normal reference schedule, pandemic equations (H9a, HP1,
+O1, O1b) the pandemic one.
+
+\paragraph{Validation of the verifier.} All 33 reference functions agree with their oracles on all
+schedules, and ten deliberately wrong implementations -- each differing from the specification in one
+detail, e.g.\ two shifts per day, 13 instead of 11 hours of rest, mentors from all doctors instead of
+specialists, calendar weeks instead of blocks in H8, missing upper bound of $H_d$, the ``corrected''
+set of regular doctors in U2, an unweighted O1 or O3 without the budget term -- are all rejected. The
+verifier is as strong as the data it exercises: a rest of 10, 11 or 12 hours cannot be distinguished,
+because the instance has no gap of 10--11 hours between two shifts.
+
+% =====================================================================================================
+\section{Prompt Ladder and Sandboxed Generation}\label{sec:ladder}
+% =====================================================================================================
+
+\subsection{Prompt structure}
+
+A prompt for equation $e$ is assembled from editable files: a short system prompt (``You are an expert in
+constraint programming with Google OR-Tools CP-SAT \dots{} Answer with a single python code block''), the
+interface contract (a table of all fields of \code{m} with their meaning, about 600 words), the task
+header with the identifier and name of $e$, the description of $e$ from the selected prompt set, the
+list of outputs of other equations that are already available, a rule for the return value, and the
+answer format (one code block defining \code{def <function>(m):}, only CP-SAT and the standard
+library, no solving, no I/O). The prompt never contains reference code; a unit test enforces this.
+
+\subsection{Five levels of description}
+
+The five prompt sets differ only in the description of $e$ (Table~\ref{tab:ladder}):
+\begin{description}
+\item[\Lzero{} name] -- the name of the equation only (``Day off after a night shift.''), 3.5 words on average;
+\item[\Lone{} intent] -- what the planner wants, in one or two sentences, 13 words;
+\item[\Ltwo{} rules] -- the exact rule a domain expert would state, without the CP-SAT encoding, 25 words;
+\item[\Lthree{} spec] -- a full specification: domains of auxiliary variables, outputs, scope of
+  index sets, the form of aggregated inequalities and of integer arithmetic, 48 words;
+\item[\Lfour{} formal] -- \Lthree{} plus the formal statement of the equation (the docstring of the
+  reference function, e.g.\ the statement column of Table~\ref{tab:equations}), 70 words.
+\end{description}
+The levels are cumulative in information but not in text: each level is written anew. \Lthree{} was
+refined once after a pilot run with Claude Sonnet that revealed ambiguities (the exact max/min in
+F1--F4 and the aggregated form of H7); no other set was tuned on model outputs.
+
+\begin{table}[t]
+\centering
+\caption{The prompt ladder for two equations (descriptions abbreviated only where marked
+``\dots'').}
+\label{tab:ladder}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+& H7 -- day off after a night shift & C2 -- maximum staffing \\
+\midrule
+\Lzero & Day off after a night shift. & Maximum staffing (employed doctors). \\
+\Lone & After a night shift the doctor gets the next day off. & Do not put more employed doctors on a
+shift than its regular staffing. \\
+\Ltwo & A doctor who works a night shift starting on one day works no shift starting on the next day
+of the horizon. & The number of employed doctors on a shift (candidates are not counted) must not
+exceed its regular staffing; formulate it with a non-negative slack variable. \\
+\Lthree & \dots{} Only apply this to pairs of consecutive days where the first day has night shifts and
+the next day has shifts. For such a pair of days, state it as one inequality per doctor: the number of
+night shifts the doctor works on the first day plus the number of shifts the doctor works on the next
+day is at most 1. & \dots{} Formulate it with an integer slack variable with domain from 0 to the
+regular staffing: the number of employed doctors plus the slack is at most the regular staffing. Store
+the slack in \code{m.slacks\_o[s]}. \\
+\Lfour & \Lthree{} + $\sum_{s\in N_t}x_{ds}+\sum_{s\in S_{t+1}}x_{ds}\le1$ & \Lthree{} +
+$\sum_{d\in D}x_{ds}+o_s\le \mathit{reg}_s$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sandbox and pipeline}
+
+The LLM must not see the reference implementation, so it is called without any access to the
+repository. With the Claude Code command-line client we use non-interactive mode with \emph{no tools}
+(no file access, no shell, no web), no MCP servers (\code{-{}-strict-mcp-config} without configuration),
+no session persistence and a replaced system prompt, started in a fresh empty temporary directory. The
+model therefore sees exactly the prompt and nothing else. Every call is independent; there is no
+conversation history across equations, levels or repetitions.
+
+The pipeline (Fig.~\ref{fig:pipeline}) extracts the last Python block that defines the requested
+function, writes it to a file and runs the verifier in a separate process with a time limit, which
+isolates crashes and endless loops of generated code. Optionally the failing schedules are sent back to
+the LLM (``It failed on these schedules: \dots{} Correct the function'') for further attempts; the
+experiments below use a single attempt to measure the information in the description alone. Other
+providers plug in through the same interface: the Anthropic API, any command that reads a prompt from
+standard input (which is how other model families can be added), a manual mode for answers pasted by
+hand, and a reference provider that returns the reference function as a sanity check of the pipeline.
+Every run stores prompts, answers, code, verification results and a summary, so all numbers in this
+paper can be recomputed from the stored artefacts.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=1.5pt, align=center, minimum height=7mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=1.6mm]}, thin}]
+  \node[box] (set) {prompt set\\\Lzero--\Lfour};
+  \node[box, below=of set] (contract) {contract +\\template};
+  \node[box, anchor=west] (prompt) at ($(set.east)!0.5!(contract.east)+(7mm,0)$) {prompt\\for $e$};
+  \node[box, right=of prompt, fill=gray!10] (llm) {LLM\\(sandbox)};
+  \node[box, right=of llm] (code) {code\\\code{fn(m)}};
+  \node[box, right=of code] (model) {model with\\requires$(e)$ + \code{fn}};
+  \node[box, below=of model] (sched) {30 schedules\\(assumptions)};
+  \node[box, right=of model] (cmp) {compare};
+  \node[box, below=of cmp] (oracle) {oracle\\(Python)};
+  \node[box, right=of cmp] (verdict) {PASS /\\FAIL};
+  \draw[arr] (set.east) -- (prompt.west);
+  \draw[arr] (contract.east) -- (prompt.west);
+  \draw[arr] (prompt) -- (llm);
+  \draw[arr] (llm) -- (code);
+  \draw[arr] (code) -- (model);
+  \draw[arr] (sched) -- (model);
+  \draw[arr] (sched) -- (oracle);
+  \draw[arr] (model) -- (cmp);
+  \draw[arr] (oracle) -- (cmp);
+  \draw[arr] (cmp) -- (verdict);
+  \draw[arr, dashed] (verdict.north) -- ++(0,4.5mm) -| node[pos=0.25, above]{counter-examples (optional feedback)} (llm.north);
+  \begin{scope}[on background layer]
+    \node[draw, dotted, inner sep=3pt, fit=(model)(sched)(cmp)(oracle), label={[font=\scriptsize]below:verifier (separate process)}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Generation and verification of one equation $e$.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Metrics}
+
+The primary metric is the \emph{pass rate}: the share of generated equations that the verifier accepts.
+As continuous companions we record (i) the \emph{behavioural agreement}, the share of the 30 schedules
+on which the answer behaves like the oracle (0 if the code does not load or crashes); (ii) the cosine
+similarity of TF-IDF vectors~\cite{salton1988term} of the generated and the reference code, once over
+lexical tokens and once over bigrams of AST node types (structure); and (iii) for the prompt, the
+number of words of the description and its TF-IDF cosine to the formal statement.
+
+% =====================================================================================================
+\section{Experimental Setup}\label{sec:setup}
+% =====================================================================================================
+
+We generated all 33 equations at all five levels, three times each, with three models of the Claude
+family through the Claude Code CLI aliases \code{haiku}, \code{sonnet} and \code{opus} on 14--15 October
+2026 \todo{exact model identifiers and CLI version}, with default sampling settings. This gives
+$3\times5\times33\times3=1{,}485$ generations. Each was verified with 30 schedules and one attempt (no
+feedback). A call took 5.2\,s (Sonnet), 7.6\,s (Haiku) and 7.8\,s (Opus) on average. We ask:
+\begin{description}
+\item[RQ1] How does the share of correct equations grow with the information in the description?
+\item[RQ2] Which equations need which level, and why do the others fail?
+\item[RQ3] Does a larger model need less specification?
+\item[RQ4] Do surface similarities of code or prompt predict correctness?
+\item[RQ5] Do the results carry over to other planning problems, to a model that the LLMs cannot have
+  seen and to a model that its authors did not write for this study?
+\item[RQ6] Can a locally run open-weight model, fine-tuned without seeing the tested equations, replace
+  the hosted models?
+\end{description}
+RQ1--RQ4 use the rostering runs above; the additional runs for RQ5 and RQ6 are described in
+Sect.~\ref{sec:generalisation}.
+
+% =====================================================================================================
+\section{Results}\label{sec:results}
+% =====================================================================================================
+
+\subsection{RQ1: information versus correctness}
+
+Table~\ref{tab:rates} and Fig.~\ref{fig:passrate}a show the pass rates. With the name of the equation
+alone, 42\% of the equations are already correct; the intent adds 12 percentage points, the exact rules
+another 22, and the full specification brings the rate to 98\%. The formal statement adds little on top
+(99\%). The behavioural agreement follows the same curve but is much higher at low levels (0.65 at
+\Lzero): wrong answers are mostly wrong on a minority of schedules -- they encode a plausible but
+different rule rather than nonsense. Results are stable: 91.9\% of the (model, level, equation) cells
+have the same verdict in all three repetitions.
+
+The kind of equation matters more than the model (Fig.~\ref{fig:passrate}b). Restrictions are the
+easiest (65\% at \Lzero, 86\% at \Ltwo): ``skills'', ``one shift per day'' or ``unavailable shifts'' are
+fully determined by their names and the contract. Definitions, slack minima and objectives start at
+about 20\% and need \Lthree: they introduce auxiliary variables whose domains, scope and arithmetic are
+modelling decisions that a name or an intent does not fix.
+
+\begin{table}[t]
+\centering
+\caption{Pass rate (\%) per model and prompt level ($n=99$ per cell: 33 equations $\times$ 3
+repetitions), mean behavioural agreement, and properties of the descriptions.}
+\label{tab:rates}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \Lzero{} name & \Lone{} intent & \Ltwo{} rules & \Lthree{} spec & \Lfour{} formal \\
+\midrule
+\csname @@input\endcsname generated/rates.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pass_rate.pdf}
+\caption{(a) Pass rate per model and level with 95\% Wilson intervals. (b) Pass rate per kind of
+verification, pooled over models.}
+\label{fig:passrate}
+\end{figure}
+
+\subsection{RQ2: which equations need which level}
+
+Fig.~\ref{fig:heatmap} shows, for every equation and level, how many of the nine generations (three
+models $\times$ three repetitions) were verified. We define the \emph{required level} of an equation for
+a model as the lowest level from which on all generations pass. Pooled over the three models, 31 of the
+99 (model, equation) pairs need only the name, 7 the intent, 26 the rules, 31 the full specification
+and 2 the formal statement; two pairs (Haiku on F1 and H8) never pass reliably. Seven equations are
+reproduced from their name alone by every model (H1, H2, H9, H9a, H10b, H11 and H12), three more by two
+of the three models (C1, H4, H6), and six need \Lthree{} for every model: H7, C2, F4, U1, U2 and O3.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/heatmap.pdf}
+\caption{Verified generations out of nine (three models $\times$ three repetitions) per equation and
+level.}
+\label{fig:heatmap}
+\end{figure}
+
+We inspected all failing answers at \Ltwo{} and a sample at \Lzero{}/\Lone{} and grouped their causes.
+
+\paragraph{Slack semantics (C2).} Asked for a staffing cap ``with a non-negative slack variable'',
+every model writes the textbook soft constraint $\sum_{d\in D}x_{ds}\le\mathit{reg}_s+o_s$, in which the
+slack relaxes the cap. The reference writes $\sum_{d\in D}x_{ds}+o_s\le\mathit{reg}_s$, in which the slack
+can only tighten it and the constraint is hard (defect~2). No description short of spelling out the
+inequality makes a model reproduce a slack that does nothing -- which is the correct behaviour of the
+LLM and a defect of the reference.
+
+\paragraph{Hidden bounds and tolerances (F4, D1, U2).} The workload ratio of F4 is a ``ratio per mille
+with a tolerance of 50'' at \Ltwo; models compute an exact or rounded ratio, while the reference
+interval constraint has no integer solution for most hours (defect~9). Likewise the domain
+$[0,M_d]$ of $H_d$ in D1 is a hard monthly limit that is not part of ``hours worked'', and the domain
+of $W\!U_{dw}$ in U2 bounds hours from below (defect~5). Variable domains carry constraints, and a
+description that does not state them does not transmit them.
+
+\paragraph{Scope of index sets (U1, U2, F1).} ``For every regular doctor \dots{} for a candidate the target
+only applies if hired'' (\Ltwo, U1) leads all models to define underwork for candidates too; the reference
+does so only for employed doctors with \code{opt\_out}$=0$, and the verifier reports the extra outputs.
+U2 uses the inherited, wrong set of ``regular'' doctors (defect~1), which no model can guess. In F1 the
+night-fairness group contains unhired candidates (defect~7).
+
+\paragraph{Integer normalisation (O3).} The Chebyshev objective at \Ltwo{} lists the six criteria and
+their normalisers in words. All models produce a correct min-max structure, but differ in the details
+that determine the optimum on every schedule: integer division before multiplication
+($\lfloor\mathit{SCALE}/n_k\rfloor$), the coefficient 0 for empty normalisers, $Z\ge0$, and the upper
+bound of the overrun. The optimum then differs by a few units on most schedules.
+
+\paragraph{Aggregated inequalities (H7).} At \Ltwo, H7 fails for all nine generations although the rule
+is stated precisely. Sonnet and Opus write the pairwise form $x_{dn}+x_{ds}\le1$ for every night shift
+$n$ on day $t$ and shift $s$ on day $t+1$, which is exactly the rule. The reference aggregates:
+$\sum_{s\in N_t}x_{ds}+\sum_{s\in S_{t+1}}x_{ds}\le1$ forbids, in addition, two shifts on day $t+1$ even after
+a day without a night shift. The difference only shows on schedules that violate H2 anyway -- we return
+to this in Sect.~\ref{sec:context}.
+
+\paragraph{Interface errors.} 45 of the 391 failing answers (11.5\%) crash. Most are misunderstandings of
+the contract rather than of the equation: indexing \code{days\_to\_shifts} by day number instead of date
+string (Haiku, H7, which silently generates no constraint at all), assuming an output structure that
+another equation creates (\code{KeyError: 'crossbubble\_violations'}), using a CP-SAT expression in a
+Python \code{if}, passing tuples to \code{LinearExpr.Sum}, or building an invalid model. Crashes occur
+only at \Lzero--\Ltwo.
+
+\paragraph{Non-monotonicity (H13).} H13 (``no candidate is hired'') passes for all nine generations at
+\Ltwo{} but only for five at \Lthree, whose text adds ``in the baseline scenario''. Opus and Haiku then add
+a ``consistency safeguard'' that also forbids every assignment of a candidate -- correct in the full model
+(H11 makes it redundant) but a different restriction in isolation. More text can invite more
+defensive modelling.
+
+\subsection{Isolated versus contextual equivalence}\label{sec:context}
+
+The verifier tests each equation alone. Inside the full model, an implementation only has to agree with
+the reference on schedules that satisfy all other hard constraints. To quantify the difference we re-ran
+every failing answer and checked, for each schedule on which it disagrees with the oracle, whether that
+schedule violates another hard constraint of the reference model (H1--H12, C2 and, in pandemic mode,
+H9a). If all disagreements are on such schedules, the answer is \emph{contextually equivalent} on the
+sample: it cannot change the solutions of the full model through the schedules we test.
+
+Table~\ref{tab:context} shows the result. A third of all failures (129 of 391) are contextually
+equivalent: H7 (pairwise form, equivalent to the aggregated one given H2), H3 at \Lzero/\Lone{}
+(rest rules that differ only on schedules that break other rules), D1 and D3 without the domain bound
+(every tested schedule exceeding the bound also violates another hard constraint), H13 and F1 with the
+safeguard ``an unhired candidate does not work'' (implied by H11). All
+ten failures at \Lthree{} and \Lfour{} are of this kind. With contextual equivalence the pooled pass
+rate is 60\%, 70\%, 82\%, 100\% and 100\% for \Lzero--\Lfour; every model reaches 100\% at
+\Lthree{} and \Lfour. The genuine failures concentrate on the equations of the previous subsection:
+C2, F4, U1, U2 and O3 account for 114 of the 217.
+
+\begin{table}[t]
+\centering
+\caption{Classification of the 391 failing generations. \emph{Contextual}: all disagreements with the
+oracle occur on schedules that violate another hard constraint. \emph{Genuine}: at least one
+disagreement on a schedule that satisfies all other hard constraints. Last row: pass rate counting
+contextual answers as correct.}
+\label{tab:context}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \Lzero & \Lone & \Ltwo & \Lthree & \Lfour & total \\
+\midrule
+crash & 16 & 16 & 13 & 0 & 0 & 45 \\
+genuine & 103 & 73 & 41 & 0 & 0 & 217 \\
+contextual & 53 & 48 & 18 & 7 & 3 & 129 \\
+\midrule
+failing generations & 172 & 137 & 72 & 7 & 3 & 391 \\
+context-aware pass rate (\%) & 59.9 & 70.0 & 81.8 & 100.0 & 100.0 & 82.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: model size}
+
+The differences between the three models are small: their 95\% intervals overlap at every level
+(Fig.~\ref{fig:passrate}a). At \Lzero{} the smallest model is even nominally best (45.5\% vs.\ 39.4\% and
+41.4\%). Opus is ahead at \Ltwo{} (82.8\% vs.\ 74.7\% and 69.7\%) -- it more often infers the intended
+scope or arithmetic from the rule -- and Sonnet is the only model without failures at \Lthree, which
+may partly reflect that \Lthree{} was refined after a Sonnet pilot. After the contextual re-analysis all
+three models reach 100\% at \Lthree{} and \Lfour. The missing information, not the reasoning capacity
+of the model, limits the result: no model can recover a decision that is arbitrary from the point of
+view of the description, such as the set of doctors in defect~1.
+
+\subsection{RQ4: surface similarity}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/information.pdf}
+\caption{(a) Length of the description against behavioural agreement (mean over models and
+repetitions, one point per equation and level). (b) Distribution of the agreement of single answers.}
+\label{fig:information}
+\end{figure}
+
+Passing answers are lexically closer to the reference code (TF-IDF cosine 0.61 vs.\ 0.49), but the
+correlation with correctness is weak ($r=0.31$) and vanishes for the structural similarity of the AST
+($r=0.08$): correct implementations use different but equivalent encodings (pairwise or aggregated
+constraints, \code{AddMaxEquality} or two inequalities and a bound, helper functions). The length of the
+description correlates weakly with correctness ($r=0.24$), its cosine to the formal statement more
+strongly ($r=0.43$). Fig.~\ref{fig:information} shows why length alone is a poor predictor: some
+one-word descriptions are sufficient and some 40-word descriptions are not; what matters is whether the
+text contains the decisive modelling decision. Code similarity is therefore no substitute for
+semantic verification, and behavioural agreement (correlation 0.82 with the verdict) is a useful
+graded version of it.
+
+% =====================================================================================================
+\section{Further Cases and an Open-Weight Model}\label{sec:generalisation}
+% =====================================================================================================
+
+The rostering model was written by the authors before the experiment, and the LLMs may have seen
+similar code (Sect.~\ref{sec:discussion}). To test whether the findings carry over, we added two cases
+that remove one of these limitations each: a routing model built from scratch after the experiment, and
+an existing aircraft-recovery model that was written by others, whose equations we take over unchanged.
+We also ran a locally deployable open-weight model on all three cases.
+
+\subsection{Parcel-locker routing with loading}
+
+The second case plans one day of last-mile delivery from one depot to the parcel lockers of a city.
+Three decisions are coupled: \emph{routing} (which vans visit which lockers, how often and in which
+order, within opening hours and shifts), a \emph{vehicle knapsack} (which parcels are loaded, since the
+fleet cannot carry everything) and a \emph{locker knapsack} (which compartment of size A, B or C each
+delivered parcel takes; a parcel fits a compartment of its size or larger). Compartments are freed
+during the day as customers collect parcels, so a full locker may be visited again later, by the same
+or another van, or a parcel may be redirected to an alternative locker. Express parcels must be
+delivered. The objective is an augmented Chebyshev compromise between transport cost, value of
+undelivered parcels, redirections, route balance and overtime, normalised by a payoff table.
+
+The data are real where they are public and synthetic otherwise. Location, opening hours and
+alternatives of all 781 InPost lockers in Krak\'ow come from the public ShipX API, travel times and
+distances from OSRM~\cite{luxen2011osrm} on OpenStreetMap, and compartment dimensions are the published
+InPost sizes. Compartment counts, occupancy, collection rates, parcels and fleet are generated (seed 0:
+23,371 parcels with 259\,m$^3$ for 35 vans with 236\,m$^3$).
+
+The model has 26 equations with the same kind of contract as in Sect.~\ref{sec:verification}: three
+definitions (service time D1, route duration D2, redirections D3), eight routing restrictions R1--R8
+(one \code{AddCircuit} per van, time propagation, opening hours, shifts with an overtime slack, order of
+repeated visits, symmetry breaking), six loading restrictions K1--K6 (among them van volume and payload
+as products of a visit literal and a load), three locker restrictions L1--L3 (size dominance, cumulative
+compartment capacity with compartments freed over time, allowed lockers) and six objective terms O1--O6.
+Each equation has an independent oracle and is verified as in Sect.~\ref{sec:verification} with 30
+solutions of a small instance of six neighbouring real lockers: the reference solution, boundary cases
+and solutions from 17 mutation operators, re-timed to stay consistent. The prompt sets follow the same
+five levels with the same system prompt and template; the descriptions have 3.1, 11.4, 25.3, 37.9 and
+53.3 words on average at \Lzero--\Lfour. The case was written in November 2026, after the release of
+all evaluated models, so neither its code nor its prompts can be in their training data.
+
+\subsection{Aircraft recovery: an existing model}\label{sec:ar}
+
+In the first two cases the authors of the reference also wrote the prompts, so they knew every
+decision of the encoding. The third case reverses the roles: we take an existing constraint model for
+\emph{aircraft recovery} that was developed outside the author team
+\todo{provenance and citation of the original model and of the benchmark}, keep its equations in their
+original encoding, and write the prompts from its code. An airport is closed for a while, and the
+airline recovers its day by delaying flights and by exchanging aircraft between flights (\emph{swaps}).
+
+\paragraph{Data.} We use the synthetic instances of a benchmark built around the original model: 12
+\emph{small} instances (6 aircraft, 30 flights, 8 airports), 50 \emph{domestic} (15 aircraft, 105
+flights, 26 airports) and 40 \emph{international} ones (40 aircraft, 393 flights, 40 airports). The
+aircraft fly hub-and-spoke rotations with two aircraft types, 180 seats, a turnaround of 30 or 40
+minutes, at most 600 minutes of delay per flight and a swap window of $\delta=60$ minutes. Each
+instance closes the airport of one randomly drawn \emph{alerted} flight for 30 to 120 minutes around
+its departure or arrival.
+
+\paragraph{Model.} The original does not index flights but \emph{events}. Aircraft $r$ has the events
+$(r,0)$ and $(r,1)$ -- the departure and arrival of a zero-length anchor flight at its initial airport at
+time 0 -- followed by the departure $(r,2k{+}2)$ and the arrival $(r,2k{+}3)$ of its $k$-th flight. A
+departure event is also a \emph{slot}, the position of a flight in the rotation of its aircraft. The
+variables are the time $t_e\in[\sigma_e,H]$ and the delay $d_e\in[0,600]$ of every event $e$ with
+scheduled time $\sigma_e$, and for every slot $e$ and every candidate partner $f\in P_e$ a literal $x_{ef}$:
+flight $f$ is flown in slot $e$. $P_e$ contains $e$ itself ($x_{ee}$: the flight keeps its aircraft) and
+the departures of flights of other aircraft of the same type that leave from the same airport, are
+scheduled at most $\delta$ apart and fit the passengers both ways; swaps are reciprocal, $x_{ef}=x_{fe}$.
+The \emph{main} aircraft is the one of the alerted flight. Table~\ref{tab:areq} lists the ten equations:
+the eight families of the original that the benchmark data exercise and the benchmark's own objective
+O2. The original encodes every rule as linear rows with a big-M of $M=5\cdot10^9$ and soft switches;
+since the benchmark fixes all switches to zero, we omit them, and we leave out the families that the
+data never activate (maintenance, connection times, curfew exemptions). Each equation is one function
+with the contract of the other cases.
+
+\begin{table}[t]
+\centering
+\caption{Equations of the aircraft-recovery case in the original encoding. $E$: events; $E^{d}$:
+departure events (slots); $a(e)$: arrival of the flight of $e$; $o(f)$, $\mathit{dst}(f)$: origin and
+destination of flight $f$; $e,e'$: consecutive slots of one aircraft; $m$: main aircraft; $\alpha$:
+scheduled departure of the alerted flight.}
+\label{tab:areq}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.83\textwidth}@{}}
+\toprule
+D1 & $d_e=t_e-\sigma_e$ for all $e\in E$ (departures, arrivals and anchors) \\
+D2 & $t_{a(e)}-t_e=\sigma_{a(e)}-\sigma_e$ for all $e\in E^d$: a flight keeps its duration \\
+R1 & $d_e\le\bar d_e$ for all $e\in E^d$; the anchor has $\bar d_e=0$ \\
+R2 & $\sum_{f\in P_e}x_{ef}=1$ for all $e\in E^d$: exactly one flight per slot \\
+R3 & $t_e-t_f+Mx_{ef}\le\delta+M$ and $t_e-t_f-Mx_{ef}\ge-\delta-M$: swapped flights depart at most
+  $\delta$ apart \\
+R4 & $t_g-t_{a(f)}-Mx_{ef}-Mx_{e'g}\ge\mu_{fg}-2M$ for consecutive flight slots $e,e'$ of aircraft
+  $i$, $f\in P_e$, $g\in P_{e'}$; $\mu_{fg}=\mathit{tat}_i$, except the scheduled gap
+  $\sigma_g-\sigma_{a(f)}$ if $f$ and $g$ belong to one aircraft $k\ne m$ and the gap is shorter \\
+R5 & $\sum_{g\in P_{e'}:o(g)=A}x_{e'g}=\sum_{f\in P_e:\mathit{dst}(f)=A}x_{ef}$ for consecutive slots
+  $e,e'$ (anchor slot included) and every airport $A$: a flight leaves from where the previous one arrived \\
+R6 & closure of airport $A$ in $[s,\bar s)$, flight event $e$ of aircraft $i$ at $A$ in slot $\hat e$:
+  $t_e+Mb+MS\le s-1+2M$ and $t_e+Mb-MS\ge\bar s-M$ with a new literal $b$ and $S=\sum x_{\hat e f}$
+  over the \emph{counted} partners: all of $P_{\hat e}$, but only those of aircraft $m$ if $i\ne m$ and
+  $\sigma_e\in[s,\bar s)$ \\
+O1 & $\min\sum_{e\in E}w_ed_e+\sum_{e<f}2c_{ef}x_{ef}$ with $w_e=10$ on aircraft $m$ and $1000$
+  otherwise; $c_{ef}=\max(|\sigma_e-\alpha|,|\sigma_f-\alpha|)+1$ if $e$ or $f$ is on aircraft $m$,
+  else $100$ \\
+O2 & $\min\sum_{e\in E^d\setminus\text{anchors}}(t_e-\sigma_e)$: total departure delay (benchmark KPI) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A hidden decision with a large effect.} Writing an independent oracle for R6 forced us to
+state what the rows do. If the event belongs to another aircraft than the main one and is
+\emph{scheduled} inside the closure, only swaps with the main aircraft count. A flight of another
+aircraft that keeps its aircraft then has $S=0$, both rows are void, and the flight may take off or land
+during the closure. The original evidently treats a closure as the problem of the alerted aircraft. To
+measure the effect we solved all 102 benchmark instances to optimality with the total delay O2, once
+with the original R6 and once with R6 applied to every flight. With the latter, our model reproduces the
+optimum of the benchmark's independent reference model on all 102 instances, which cross-checks the
+other nine equations. With the original R6, the optimum is lower on 52 instances, and the total delay
+falls by 53\% (small), 79\% (domestic) and 91\% (international); on average 1.8, 6.0 and 15.0 events of
+other aircraft operate at the closed hub. Further decisions that a rule-level description does not
+transmit are the tolerance of tight scheduled connections in R4, the anchor events that carry the
+initial airport into R5, the delays of arrivals and anchors in D1 and O1 (every delayed flight is paid
+twice), the doubled swap cost in O1 (the original adds both orders of every pair) and its distance to
+the alerted departure.
+
+\paragraph{Verification and prompts.} The oracles are written from the rules, not from the rows. Each
+equation is verified with 30 solutions of a small instance (main aircraft 2, hub closed from minute 470
+to 560): the optimum for O2, which contains one swap, its re-timed version and mutations by 12 operators
+(shifted flights, wrong delays, swaps switched on or off, events moved into the closure, delays above the
+maximum, short ground times, swaps outside the window, moved anchors), half of them re-synchronised so
+that only the targeted rule is broken. All ten reference functions pass, and seven wrong variants are
+rejected (among them the closure for all flights, swap costs counted once and arrival delays in O2).
+The five prompt levels follow the other cases; because the encoding is foreign and its decisions are
+many, the full specification is long: 2.7, 14.0, 25.1, 71.8 and 118.8 words on average at \Lzero--\Lfour.
+The \Ltwo{} rule for R6 reads ``for every closure, no departure or arrival of a flight takes place at the
+closed airport during the closure'', which is what the benchmark implements; \Lthree{} states the
+counted partners and the void rows.
+
+\subsection{RQ5: does the ladder carry over?}
+
+With the same three Claude models, five levels, 26 equations and three repetitions
+($1{,}170$ generations, one attempt), the pooled pass rates are 62.0\%, 65.0\%, 87.6\%, 100\% and 100\%
+for \Lzero--\Lfour{} (Haiku 64.1/65.4/88.5, Sonnet 62.8/65.4/87.2, Opus 59.0/64.1/87.2 at \Lzero--\Ltwo;
+all 100\% at \Lthree{} and \Lfour). The curve has the shape of the rostering curve (42/54/76/98/99\%) but
+starts higher: more equations of a routing model are conventional -- ``one van per visit'', ``a parcel
+is delivered at most once'', ``express parcels are delivered'' are fixed by their names. Again the
+model size hardly matters, and 91.3\% of the cells have the same verdict in all repetitions.
+
+The context-aware re-analysis of Sect.~\ref{sec:context} classifies the 200 failing generations as 112
+contextual, 84 genuine and 4 crashes; the context-aware pass rate is 82.5\%, 84.6\%, 95.3\%, 100\% and
+100\%. The genuine failures repeat the categories of Sect.~\ref{sec:results}; 71 of the 84 fall on four
+equations. D2 (24) defines the route duration as return minus departure time; the reference domain
+implies a non-negative duration, which matters only for unused vans whose times are otherwise free --
+a hidden bound in a variable domain and at the same time a weakness of our own model that the ladder
+exposed. O6 (21) is the Chebyshev compromise and fails on the order of integer division and on the
+upper bound of the compromise variable, the integer normalisation that already broke O3. O1 (18) rounds
+the total cost instead of the cost of every arc, and R4 (8) propagates times differently on unused
+arcs.
+
+\paragraph{Aircraft recovery.} With the same protocol (3 models, 5 levels, 10 equations, 3
+repetitions: 450 generations), the pooled pass rates are 55.6\%, 54.4\%, 62.2\%, 100\% and 100\% (Haiku
+43.3/46.7/60.0, Sonnet 56.7/56.7/70.0, Opus 66.7/60.0/56.7 at \Lzero--\Ltwo; all 100\% at \Lthree{} and
+\Lfour); 89.3\% of the cells have the same verdict in all repetitions. The step from the rules to the
+full specification is the largest of the three cases (62\% $\to$ 100\%, against 76\% $\to$ 98\% and
+88\% $\to$ 100\%), and so is the number of words it costs. D1, R2 and R3 pass in all 27 generations at
+\Lzero--\Ltwo: a delay, one flight per slot and a swap window are conventional even in big-M form.
+At the other end, R6 and O1 fail in all 27 generations up to \Ltwo{} and pass in all 18 at \Lthree{}
+and \Lfour. For R6 every model implements the rule as stated -- no movement at a closed airport -- and
+thereby declares the original's own optimal solution infeasible; no model invents the exemption of the
+other aircraft. For O1 the models typically weight the delays as intended but charge each swap once, choose their
+own distance function (in hours, or a sum of both distances) and price swaps of other aircraft by the
+swap weight; the doubled ordered pairs, the maximum of the distances and the cost of 100 for such swaps
+are not in the rule. The context-aware re-analysis classifies the 115 failures as 46 contextual, 66 genuine and 3
+crashes or time-outs (context-aware pass rate 72.2\%, 74.4\%, 76.7\%, 100\% and 100\%). The contextual
+answers are mostly R5 (20 of 21 failures), O2 (15 of 16) and R1 (8 of 12): airport continuity, the delay
+objective and the delay bound written over a different but, given R2 and D2, equivalent set of events.
+Of the 66 genuine failures, 52 are O1 and R6. Of the rest, six apply the ground time of R4 to the
+scheduled rotation and ignore that a swap changes which flights follow each other in a slot.
+
+The specification debt is thus not an artefact of one model or of the authors' own modelling: in a
+model written by others, the ladder points exactly at the place where the model does something other
+than its rules say -- the closure exemption that changes the total delay of the benchmark by more than
+half.
+
+\subsection{RQ6: a locally run open-weight model}
+
+\paragraph{Model and configurations.} We use Qwen3-Coder-\allowbreak 30B-A3B-\allowbreak Instruct~\cite{qwen3}, a
+mixture-of-experts coder model with 30.5\,B total and 3.3\,B active parameters, quantised to 4 bits
+and served by \code{mlx-lm}~\cite{mlx2023} on the same laptop through an OpenAI-compatible endpoint
+(temperature 0.7, top-$p$ 0.8 as recommended for the model). Prompts, contract, sandbox and verifier are
+unchanged. We ran three configurations, each with three repetitions of all levels and equations:
+(a)~one attempt; (b)~up to three attempts, where a rejected answer is returned with the counter-example
+of the verifier; (c)~one attempt after LoRA fine-tuning.
+
+\paragraph{Leave-one-case-out fine-tuning.} Fine-tuning must not break the premise of the study: the
+model may not see the equations on which it is tested. The adapter evaluated on the routing case is
+therefore trained only on the rostering case, and vice versa; on the aircraft-recovery case we evaluate
+both single-case adapters and a third adapter trained on the rostering and routing cases together. The training examples are pairs
+(system prompt and equation prompt, answer) taken from those Claude generations on the training case
+that passed verification (first attempts of all levels, duplicates removed), i.e.\ a verified
+distillation. Whole equations of the training case are held out for validation (rostering: H6, D3, F2,
+U1, O1b; routing: R7, K5, D3, O5), which gives 878 training and 155 validation examples for the
+rostering adapter, 724 and 153 for the routing adapter, and 1,602 and 308 for the joint adapter. We train LoRA~\cite{hu2022lora} adapters of
+rank 16 (scale 20, dropout 0.05) on the last 24 of the 48 blocks (1.4\% of the parameters) with batch
+size 2 for 800 iterations (about two epochs), learning rate $2\cdot10^{-5}$ with warm-up and cosine
+decay, and the loss on the answer only; one adapter takes about 80 minutes. The validation loss on the
+held-out equations falls from 1.09 to 0.45 (rostering), from 1.22 to 0.45 (routing) and from 1.14 to
+0.40 (joint) and is flat after 400--500 iterations, so the adapters learn the training cases well. The
+test case never appears in the data; what the cases share is the system prompt, the template and the level structure of
+the prompts, and generic modelling patterns such as min-max spreads and the Chebyshev compromise.
+
+\begin{table}[t]
+\centering
+\caption{Pass rate (\%) of the open-weight model Qwen3-Coder-30B-A3B (4-bit) and of the three Claude
+models pooled. ``3 attempts'': a separate run with up to two rounds of counter-example feedback, rate
+after the last attempt. ``LoRA'': one attempt with the adapter trained on the case(s) in brackets.
+$n=99$ (rostering), $n=78$ (routing) and $n=30$ (recovery) per Qwen cell, 297, 234 and 90 per Claude
+cell; ``all'': mean over levels.}
+\label{tab:openweight}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+case & configuration & \Lzero & \Lone & \Ltwo & \Lthree & \Lfour & all \\
+\midrule
+rostering & Claude (3 models) & 42.1 & 53.9 & 75.8 & 97.6 & 99.0 & 73.7 \\
+          & Qwen, 1 attempt & 22.2 & 23.2 & 24.2 & 36.4 & 56.6 & 32.5 \\
+          & Qwen, 3 attempts & 28.3 & 37.4 & 37.4 & 62.6 & 65.7 & 46.3 \\
+          & Qwen + LoRA (routing) & 18.2 & 26.3 & 27.3 & 39.4 & 51.5 & 32.5 \\
+\midrule
+routing   & Claude (3 models) & 62.0 & 65.0 & 87.6 & 100.0 & 100.0 & 82.9 \\
+          & Qwen, 1 attempt & 6.4 & 14.1 & 11.5 & 43.6 & 46.2 & 24.4 \\
+          & Qwen, 3 attempts & 7.7 & 19.2 & 20.5 & 47.4 & 59.0 & 30.8 \\
+          & Qwen + LoRA (rostering) & 5.1 & 7.7 & 19.2 & 38.5 & 39.7 & 22.1 \\
+\midrule
+recovery  & Claude (3 models) & 55.6 & 54.4 & 62.2 & 100.0 & 100.0 & 74.4 \\
+          & Qwen, 1 attempt & 6.7 & 13.3 & 10.0 & 33.3 & 33.3 & 19.3 \\
+          & Qwen, 3 attempts & 10.0 & 13.3 & 16.7 & 46.7 & 60.0 & 29.3 \\
+          & Qwen + LoRA (rostering) & 3.3 & 3.3 & 10.0 & 53.3 & 60.0 & 26.0 \\
+          & Qwen + LoRA (routing) & 6.7 & 23.3 & 26.7 & 56.7 & 70.0 & 36.7 \\
+          & Qwen + LoRA (both) & 16.7 & 20.0 & 16.7 & 56.7 & 83.3 & 38.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Outcome of the first attempt of the open-weight model without and with the LoRA adapter
+(\% of all generations, pooled over levels). Invented solver API: a method or attribute of the CP-SAT
+model, a variable or a constraint that does not exist. Invented data field: an attribute of the
+instance object that does not exist. Other runtime errors: wrong keys, Python truth tests of literals,
+type errors. Recovery: adapter trained on both other cases. For comparison, 1.8\% (rostering), 0.2\%
+(routing) and 0.4\% (recovery) of the Claude answers crash.}
+\label{tab:failures}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{rostering} & \multicolumn{2}{c}{routing} & \multicolumn{2}{c}{recovery} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+& Qwen & + LoRA & Qwen & + LoRA & Qwen & + LoRA \\
+\midrule
+verified                       & 32.5 & 32.5 & 24.4 & 22.1 & 19.3 & 38.7 \\
+runs, but wrong behaviour      &  8.5 & 13.9 & 20.8 & 29.2 & 25.3 & 27.3 \\
+invented solver API            & 13.9 &  1.0 & 15.6 &  1.8 & 16.0 &  2.7 \\
+invented data field            &  7.5 & 33.1 &  2.8 & 24.6 &  6.0 &  3.3 \\
+other runtime error            & 28.7 & 18.2 & 23.6 & 19.2 & 24.0 & 27.3 \\
+code does not load             &  8.9 &  1.2 & 12.8 &  3.1 &  9.3 &  0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:openweight} shows that the local model is far behind. It verifies
+32.5\% of the rostering, 24.4\% of the routing and 19.3\% of the recovery generations, against 73.7\%,
+82.9\% and 74.4\% for the Claude models; at \Lfour, where every Claude model reaches 100\%, it passes
+57\%, 46\% and 33\%. The formal statement does not help it much, because most of its answers do not
+fail on the semantics but crash (Table~\ref{tab:failures}). Counter-example feedback repairs only 60 of
+326 (rostering), 22 of 292 (routing) and 9 of 115 (recovery) failing answers in two further rounds.
+
+Fine-tuning leaves the pass rate unchanged (32.5\% $\to$ 32.5\%, 24.4\% $\to$ 22.1\%) but completely
+changes why answers fail (Table~\ref{tab:failures}). Without the adapter, the typical failure is a
+hallucinated solver call -- \code{AddEquality}, \code{AddBoolNot}, \code{.Then} on a constraint -- or
+code that does not load. The adapter almost eliminates both (13.9\% $\to$ 1.0\% and 15.6\% $\to$ 1.8\%
+invented API; 8.9\% $\to$ 1.2\% and 12.8\% $\to$ 3.1\% unloadable code): the idiom of the solver and the
+shape of an answer transfer between the cases. In their place the model now invents attributes of the
+data object -- \code{Params.h\_horizon} in the rostering case, \code{Instance.fit} in the routing case --
+plausible names in the style of the training case that the tested case does not have (7.5\% $\to$ 33.1\%
+and 2.8\% $\to$ 24.6\%), and more answers run but encode a different rule. This is negative transfer:
+what the adapter learned about one problem it imposes on the other.
+
+On the recovery case, which none of the adapters has seen, fine-tuning does help: the pass rate rises
+from 19.3\% to 26.0\% (rostering adapter), 36.7\% (routing) and 38.7\% (both). The adapters again remove
+most invented solver calls and unloadable code (16.0\% $\to$ 2.7\% and 9.3\% $\to$ 0.7\% with the joint
+adapter), but this time the model does not replace them by invented data fields (6.0\% $\to$ 3.3\%).
+The gain lies almost entirely at \Lthree{} and \Lfour{} (33\% $\to$ 53--83\%), where the long
+recovery prompts name every field and every row; at \Lzero--\Ltwo{} the adapters stay at 3--27\%, as
+before. With $n=150$ generations per configuration the difference between the routing and the joint
+adapter is within noise (two runs of the base model differ by four points in their first attempts);
+the difference to the base model is not. We read this as follows: the adapters teach the solver idiom
+and the shape of an answer, which pays off where the prompt itself supplies the grounding, and they
+impose the vocabulary of the training case where the prompt leaves the interface open; how much of the
+recovery gain comes from the interface of the routing case, which like the recovery case passes an
+\code{Instance} object with named fields, we cannot separate.
+
+\paragraph{Interpretation.} The gap between the local model and the hosted models is therefore not a
+gap in knowledge of the solver API, which a small amount of fine-tuning closes, but in grounding a
+constraint in an unseen data interface and in its intended meaning -- exactly the competence that the
+ladder measures. Within the constraint that the tested equations are never shown to the model, a
+small open-weight model, even fine-tuned on verified answers for one or two related planning problems,
+is no substitute for the large hosted models in this task: its best configuration on the recovery case
+(38.7\%) stays at half of the hosted models (74.4\%) and far below them at the rule level (17\% against
+62\% at \Ltwo). Fine-tuning on the tested case itself would
+certainly raise its score, but it would measure memorisation, not the information needed to
+reconstruct an equation.
+
+% =====================================================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================================================
+
+\paragraph{Specification debt.} The ladder separates two kinds of content in a model. About a third of
+the equations are \emph{conventional}: their name plus a contract determines them, and any competent
+modeller -- human or LLM -- writes them correctly. The rest carry \emph{decisions}: which doctors a set
+contains, whether a slack relaxes or tightens, which bound a domain imposes, in which order integer
+operations are applied, whether an inequality is pairwise or aggregated. These decisions are not in the
+rule a domain expert would state (\Ltwo), so a model that contains them has a \emph{specification debt}:
+the gap between what its authors would say it does and what it does. The words added from \Ltwo{} to
+\Lthree{} are a direct measure of that debt, and the equations that need them are where the deployed
+model is most likely to surprise its users. In our case, the equations that (almost) all generations fail at \Ltwo{} are H7,
+C2, U1, U2 and O3 (0--1 of 9 verified), followed by F4 (4 of 9). C2, U2 and F4 coincide with documented
+defects of the deployed model (defects 2, 1 and 9), H7 with a side effect of the aggregated encoding
+that the pilot run revealed, U1 with a scope ambiguity, and O3 with integer details of the Chebyshev
+normalisation. In the aircraft-recovery model they are R6 and O1 (0 of 9 at \Ltwo), and the debt is
+visible in the length of the specification: \Lthree{} needs almost three times as many words as \Ltwo,
+against about 1.5 times in the routing model that we designed ourselves.
+
+\paragraph{LLM reconstruction as an audit.} This suggests a use of LLMs that does not depend on their
+reliability as modellers: write the rules of each equation as a domain expert would (\Ltwo), let an
+LLM implement them several times, verify against the existing model, and inspect the disagreements.
+In our experiment the disagreements at \Ltwo{} pointed at a slack that relaxes nothing, a ratio that
+forbids most working hours, underwork for the wrong doctors and an aggregated night rule that
+re-states H2 -- the same defects that a careful manual refactoring found. Where the LLM's version is
+the more sensible one (C2, F4), the reference should arguably be changed rather than the prompt. The
+aircraft-recovery case shows that the audit also works on a model one did not write: the rule-level
+prompt for R6 states what a planner and the benchmark mean by a closure, all 27 answers disagree with
+the original, and the disagreement leads to an exemption that halves the total delay or more. Whether
+the exemption is intended (the closure as a problem of the alerted aircraft) or a defect, it is a
+modelling decision that a user of the model should know about, and the ladder made it explicit.
+
+\paragraph{Verification design.} Isolated verification is simple and gives counter-examples that can
+be fed back to the LLM, but it is stricter than necessary: a third of all rejections are redundant
+safeguards or encodings that differ only on schedules that other constraints exclude. A practical
+pipeline should report both verdicts, and the counter-examples sent back should be restricted to
+admissible schedules, otherwise the feedback asks the model to remove harmless redundancy. Conversely,
+sample-based checks can miss differences that the instance never exercises (the 10--12\,h rest example),
+so a second instance with different shift patterns would strengthen the verifier.
+
+\paragraph{Implications for model acquisition.} For end-to-end generation of planning and scheduling
+models from text, our numbers are a warning and a guide. Even the best model reproduces only about
+three quarters of the equations from rules stated at expert level, but the failures are predictable:
+they are the equations with auxiliary variables, slacks, domains and normalisations. Interactive
+modelling assistants should ask about exactly these decisions instead of guessing them.
+
+\paragraph{Threats to validity.} (i) One model and one verification instance per case: other models of
+the same problems may have more or less specification debt, and the verifier only distinguishes
+behaviours exercised by one month of rostering data, one routing instance and one recovery instance.
+(ii) The prompt sets were written by the authors, who know the encoding; \Lthree{} was
+refined after a pilot with one of the evaluated models. The routing case was written by the same
+authors, after the rostering experiment. The aircraft-recovery model was written by others, but its
+prompts and oracles were written by us from its code; an oracle that shares our reading of the code
+would not detect a misreading, which is why we cross-checked the model against the benchmark's
+independent reference on 102 instances. (iii) The three hosted models come from one family;
+model identifiers behind CLI aliases change over time. The open-weight comparison uses one model of
+moderate size in 4-bit quantisation, other sampling settings than the CLI defaults and a single
+fine-tuning configuration; larger open-weight models may close part of the gap. (iv) The oracle was written by the same team as the
+reference; it was written from the specification, cross-checked by the equivalence test, by the
+agreement of all reference functions and by ten wrong implementations, but shared misunderstandings
+cannot be excluded. (v) Contamination: \todo{state whether the repository was public before the training cut-off of the
+models}; independently of that, generic rostering code in the training data may help at low levels.
+The routing case postdates all evaluated models and is free of this threat; the prompts, the contract
+and the interface of the aircraft-recovery case are new, but the original model may predate the models
+\todo{date and availability of the original aircraft-recovery code}. (vi) The sandbox restricts what the LLM can read; the
+generated code itself runs in a separate process with a time limit but not in a container.
+
+\paragraph{Ongoing work.} The pipeline is provider-agnostic, and we are extending the experiment to
+other hosted model families (OpenAI GPT, Google Gemini) and to large open-weight models served through
+the same OpenAI-compatible interface, to the feedback loop (how many counter-examples replace how many
+words of specification), and to fine-tuning with a fuller description of the data interface, which
+Table~\ref{tab:failures} identifies as the bottleneck of the small model.
+\todo{add results for GPT/Gemini or remove this sentence}
+
+% =====================================================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =====================================================================================================
+
+We decomposed a realistic CP-SAT model for physician rostering into 33 independently verifiable
+equations and measured how much natural-language specification three LLMs need to reproduce each of
+them. Names suffice for 42\% of the equations, expert-level rules for 76\%, and a full specification
+for 98\% -- 100\% once redundant safeguards that are harmless in the full model are accepted. The
+difference between the last two levels is not the LLM's capability but the implicit decisions of the
+encoding, which coincide with the defects of the deployed model. Equation-level verification with
+assumption-fixed schedules makes this measurable and turns LLM reconstruction into a tool for auditing
+planning and scheduling models. A second, newly built case -- parcel-locker routing with loading --
+shows the same ladder and the same kinds of hidden decisions, and an existing aircraft-recovery model
+written by others shows that the ladder also audits a foreign model: it exposed an undocumented
+exemption from airport closures that more than halves the total delay of the benchmark. A locally run
+open-weight model stays far behind (19--33\% against 74--83\%). Leave-one-case-out fine-tuning removes
+hallucinated solver calls; between the first two cases it replaces them by invented data fields, on the
+third case it doubles the pass rate at best, but mainly where the prompt spells everything out: the
+hard part of the task is grounding an equation in an unseen model, not the solver API.
+
+\ifanonymous
+\else
+\paragraph{Acknowledgements.} \todo{funding, data provider}
+\fi
+
+\paragraph{Data and code availability.} The model, the verifier, the prompt sets and all generated
+answers will be made available upon publication. \todo{repository link}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\appendix
+
+% =====================================================================================================
+\section{Example Prompt and Answers}\label{app:examples}
+% =====================================================================================================
+
+\paragraph{Prompt.} The \Ltwo{} prompt for H7, with 27 of the 37 rows of the interface table and the list
+of output fields omitted (``[\dots]''). The code excerpts below are shortened to the essential lines.
+
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\tiny, upquote=true]
+You are implementing one equation of a CP-SAT model (Google OR-Tools, Python) for hospital doctor rostering.
+## Interface
+The model is a monthly hospital doctor rostering problem.
+- Doctors (employed doctors and candidates who may be hired) are assigned to shifts.
+- Shifts belong to departments (WARD, ICU, CLINIC) and last from 4 to 24 hours.
+- Shift times are given in hours from the start of the planning horizon. A shift may end after
+  midnight: an end of 31 means 07:00 the next day.
+The function receives `m`, an object with the following fields. [...]
+| `m.model`                   | `cp_model.CpModel` to which variables and constraints are added |
+| `m.x[(d, s)]`               | BoolVar: doctor `d` works shift `s` (for every `d` in `D_all`, `s` in `S`) |
+| `m.p.date_list`             | sorted list of the days of the horizon (`"YYYY-MM-DD"` strings) |
+| `m.p.days_to_shifts[t]`     | list of shifts starting on day `t` |
+| `m.p.night_shifts_by_date[t]` | night shifts starting on day `t` |
+[...]
+## Task: equation H7 - day off after a night shift
+A doctor who works a night shift starting on one day works no shift starting on the next day of
+the horizon.
+Already available: only the fields of the interface table
+`h7_day_off_after_night(m)` adds its constraints to `m.model` and returns None.
+## Answer format
+- One ```python code block that defines `def h7_day_off_after_night(m):`.
+- Use the CP-SAT API from `from ortools.sat.python import cp_model` through `m.model`. Standard
+  library modules (`math`, `itertools`, `collections`) are allowed. No other imports.
+- Do not solve the model, read files or print.
+\end{lstlisting}
+
+\paragraph{Reference (H7).} The aggregated inequality of Table~\ref{tab:equations}:
+\begin{lstlisting}
+for d in m.ctx.D_all:
+    for i in range(len(p.date_list) - 1):
+        nights = p.night_shifts_by_date[p.date_list[i]]
+        next_day = p.days_to_shifts[p.date_list[i + 1]]
+        if nights and next_day:
+            m.model.Add(sum(m.x[(d, s)] for s in nights) + sum(m.x[(d, s)] for s in next_day) <= 1)
+\end{lstlisting}
+
+\paragraph{Claude Sonnet, \Ltwo{} (rejected in isolation, contextually equivalent).} The pairwise form
+states exactly the rule of the prompt, but does not forbid two shifts on the next day:
+\begin{lstlisting}
+for i in range(len(dates) - 1):
+    t, nxt = dates[i], dates[i + 1]
+    nights = m.p.night_shifts_by_date.get(t, [])
+    next_shifts = m.p.days_to_shifts.get(nxt, [])
+    if not nights or not next_shifts:
+        continue
+    for d in m.ctx.D_all:
+        for n in nights:
+            for s in next_shifts:
+                m.model.AddBoolOr([m.x[(d, n)].Not(), m.x[(d, s)].Not()])
+\end{lstlisting}
+
+\paragraph{Claude Haiku, \Ltwo{} (genuine failure).} Days are taken as integers although the contract
+says they are date strings; \code{.get} then returns empty lists and no constraint is added:
+\begin{lstlisting}
+n_days = len(m.p.date_list)
+for t in range(n_days - 1):
+    night_on_t = m.p.night_shifts_by_date.get(t, [])
+    next_day_shifts = m.p.days_to_shifts.get(t + 1, [])
+    if not night_on_t or not next_day_shifts:
+        continue
+    ...
+\end{lstlisting}
+
+\paragraph{Claude Opus, \Ltwo{} (genuine failure, defect 2).} Asked for the staffing cap C2 ``with a
+non-negative slack variable'', the answer relaxes the cap by the slack, whereas the reference
+(\code{sum(x) + slack <= regular}) can only tighten it:
+\begin{lstlisting}
+for s in ctx.S:
+    regular = int(p.regular_staff[s])
+    # Upper bound for the slack: at most all employed doctors beyond regular staffing
+    ub = max(0, n_employed - regular)
+    slack = model.NewIntVar(0, ub, f"slack_o_{s}")
+    model.Add(sum(m.x[(d, s)] for d in employed) <= regular + slack)
+    m.slacks_o[s] = slack
+\end{lstlisting}
+
+\end{document}

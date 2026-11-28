@@ -1,0 +1,80 @@
+{
+  "aircraft": [
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "A",
+      "initial_airport": "X",
+      "tat": 40,
+      "type": "A"
+    },
+    {
+      "available": 0,
+      "capacity": 180,
+      "id": "B",
+      "initial_airport": "Y",
+      "tat": 40,
+      "type": "A"
+    }
+  ],
+  "airports": [
+    "H",
+    "X",
+    "Y"
+  ],
+  "closures": [],
+  "data_kind": "hand-constructed control case",
+  "delta": 60,
+  "expected": {
+    "optimal_delay": 0,
+    "wsap_delay": 0
+  },
+  "family": "micro",
+  "flights": [
+    {
+      "destination": "H",
+      "duration": 60,
+      "id": "F0",
+      "max_delay": 600,
+      "origin": "X",
+      "pax": 100,
+      "std": 300,
+      "tail": "A"
+    },
+    {
+      "destination": "X",
+      "duration": 60,
+      "id": "F1",
+      "max_delay": 600,
+      "origin": "H",
+      "pax": 100,
+      "std": 400,
+      "tail": "A"
+    },
+    {
+      "destination": "H",
+      "duration": 40,
+      "id": "F2",
+      "max_delay": 600,
+      "origin": "Y",
+      "pax": 100,
+      "std": 300,
+      "tail": "B"
+    },
+    {
+      "destination": "Y",
+      "duration": 60,
+      "id": "F3",
+      "max_delay": 600,
+      "origin": "H",
+      "pax": 100,
+      "std": 460,
+      "tail": "B"
+    }
+  ],
+  "generator_version": "1.0.0",
+  "id": "micro_no_closure",
+  "scenario_seed": 0,
+  "schedule_seed": 0,
+  "schema_version": 1
+}

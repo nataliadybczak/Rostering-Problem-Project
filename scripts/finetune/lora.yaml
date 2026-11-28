@@ -1,0 +1,25 @@
+# LoRA fine-tune of Qwen3-Coder-30B-A3B (MLX, 4-bit base) - see scripts/finetune/train.sh
+model: mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit
+train: true
+fine_tune_type: lora
+optimizer: adamw
+mask_prompt: true            # loss only on the answer
+num_layers: 24               # last 24 of 48 blocks get adapters
+batch_size: 2
+iters: 800                   # ~2 epochs of ~800 examples
+learning_rate: 2.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 40
+  arguments: [2.0e-5, 800, 1.0e-6]
+max_seq_length: 3072
+grad_checkpoint: true
+val_batches: 40
+steps_per_report: 20
+steps_per_eval: 100
+save_every: 100
+seed: 0
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05

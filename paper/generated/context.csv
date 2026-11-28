@@ -1,0 +1,392 @@
+llm,set,repeat,equation,hash,class,detail
+sonnet,s0_name,1,C2,0cd94835f71d02bb7b5f83c4a9706d4896ec09a0,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s0_name,1,D1,658d6f8eac3c1fc7298544c88e2ba76e8775aec4,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,D2b,2d9fd3f5a70a4317e869761e7613bfd09c92ae93,contextual,"5 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,D3,3a455b86ec9206d1c689061d3e7d4363658695ea,contextual,"4 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,F1,c7f5b5ce87b164aa524c3b760c762242c8a79a9e,genuine,9/30 admissible: reference
+sonnet,s0_name,1,F2,b508c7ac14c8dd9a7cbf41c5a023e601d1626289,genuine,9/30 admissible: reference
+sonnet,s0_name,1,F3,a7786b4de2be7f74452c4a8e914a0680fd6e1af4,genuine,9/30 admissible: reference
+sonnet,s0_name,1,F4,9eb989f536a8f02ffa7225bd9766f1358e5f0ecf,error,aborted
+sonnet,s0_name,1,H3,94c3062cc5b4e94875c530a24bb407fb67423de0,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,H4,451b6f75803f611e22eaf5bfca7f5d96d0c24cfe,contextual,"7 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,H7,c9d1478a01201b4e435caeb511ddfee51d5b20eb,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,H8,032fbdf1080588812aa3d8f3ecff2422fdd76e12,genuine,7/24 admissible: reference
+sonnet,s0_name,1,HP1,f090921efdf822be1dd270aec4df26a0768b67f2,error,KeyError
+sonnet,s0_name,1,O1,d1c593bc7f0a269095963315811e927fe1445142,genuine,7/11 admissible: empty
+sonnet,s0_name,1,O1b,ef85374c35e0fba364fc8ef8a888b2237d55f6db,contextual,"7 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,O2,de4fcff722161fe727a74d21f5d27595c61676da,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,1,O3,29ecdaa8a62c9723b6d290f9f9a190d8bf809783,error,KeyError
+sonnet,s0_name,1,S1,d93dad1799d47935c4fcc1f2b7b512f40f442125,genuine,9/30 admissible: reference
+sonnet,s0_name,1,U1,9cc5ec1aa4174f56b91d5a7eb99c05dc9fb09c16,genuine,9/28 admissible: reference
+sonnet,s0_name,1,U2,96ddac7a19a52972e8332093eefd8b2e16d7b56d,genuine,9/22 admissible: reference
+sonnet,s0_name,2,C2,30c5c2e2ab5f96f5a466e962fd5eddfa7fb8f5a2,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s0_name,2,D1,c26be646190ead8ef9730c710709c1f127a47846,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,D2b,7ddb74eed016e17e1a423f9f420425dd2394664d,contextual,"5 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,D3,b265432d88d726477e9d24b40a7add9ba5fc15f5,contextual,"8 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,F1,05a472774919ac2c787d4d73a57951e2e5d8447b,genuine,9/30 admissible: reference
+sonnet,s0_name,2,F2,76d04f91f7ccc4c88393b1fb9ee8141d286e91b4,genuine,9/30 admissible: reference
+sonnet,s0_name,2,F3,c44cff0ae5d99b7db8ca21f0d2614db520af7bae,genuine,9/30 admissible: reference
+sonnet,s0_name,2,F4,1cdb93442209b9d00197c422a0ccc7de18551364,genuine,8/26 admissible: reference
+sonnet,s0_name,2,H3,8250bf5d4b2ca984a0a2249e756429397271c0d7,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,H4,15ec6d9215b4324d139c705cb24d8ad970c25ea2,contextual,"7 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,H5,fbff8570a431db6dc3a474a600ce2f1682259e9a,genuine,4/15 admissible: reference
+sonnet,s0_name,2,H7,13f9bc5c4e276f4668e4d4a9d82d6900b526b98b,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,H8,6b3ed82cf03cb8044fa42bc949aa7f685a4ffdb0,genuine,7/24 admissible: reference
+sonnet,s0_name,2,HP1,b7d65a05ec9b835da16bbbeaeca56be65775a1c7,error,KeyError
+sonnet,s0_name,2,O1,e27ade7fb2550cb75e98343df32da71ef0c8131a,genuine,7/11 admissible: empty
+sonnet,s0_name,2,O1b,5c3d6af123325c7d8f720fa592914002b6a3954e,contextual,"7 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,2,O3,046800926f1040244f055d8a51163bc0f164fc7d,genuine,6/17 admissible: reference
+sonnet,s0_name,2,S1,e65bb1056877950e9ef4c122ca41a52a5ea4dc5a,genuine,9/30 admissible: reference
+sonnet,s0_name,2,U1,4e871292789199c759270f040afe3180c4829b69,genuine,9/28 admissible: reference
+sonnet,s0_name,2,U2,5850ed02ddacd4d41fec5f61cee27fd581df2a19,genuine,9/22 admissible: reference
+sonnet,s0_name,3,C2,b74e598659337d94e27e37fe3ceb235177514d30,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s0_name,3,D1,a9fe2b9299800fdb9d3ea526cdcfdba62e15c4b1,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,D2b,6d38082f4adbe5a91464aa3ce843b8ff83c8448a,contextual,"5 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,D3,e7b061de3c0811a23f75023bf21e6506e0975dee,contextual,"4 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,F1,9d4b49b243f8d4087cb884dafa1ef9453b31a464,genuine,9/30 admissible: reference
+sonnet,s0_name,3,F2,dc898e81f43ae5edb20b908d9aa77857d02bc0b5,genuine,9/30 admissible: reference
+sonnet,s0_name,3,F3,a910e19339da78f5d53b9d8de8132511d2645adc,genuine,9/30 admissible: reference
+sonnet,s0_name,3,F4,26d8e95e91e0e1b4fb590d23c491e9ab00679c35,genuine,8/26 admissible: reference
+sonnet,s0_name,3,H3,9179dcc1c29e398417106d848bd1159e4f5215e4,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,H5,0e7eee423fa1446e85093b5bebde2dbdd9223701,genuine,4/15 admissible: reference
+sonnet,s0_name,3,H7,30da9f7d5e8404e75cca851aa0cdb7ef751b9ae5,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,H8,d642fa1472b571008439b4a51eddc40fdc999131,genuine,7/24 admissible: reference
+sonnet,s0_name,3,HP1,6031e3a1fe8fdafde5c06336fb6169e9772466d8,error,KeyError
+sonnet,s0_name,3,O1,664a91cbfe0a1b17bf5703aa99ec3f9a54d22f16,genuine,7/11 admissible: empty
+sonnet,s0_name,3,O1b,b876dc86c2effaa48e3c9bb4b85f7a34f799ddd1,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,O2,4d41a191c5e58275ff2a98a116ca567811bb011b,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s0_name,3,O3,303bb7d1a3603801faae2cc579da4b5c38df8f30,genuine,6/17 admissible: reference
+sonnet,s0_name,3,S1,8c041a5637a74d6bd296ffda478850e4f2a4f21c,genuine,9/30 admissible: reference
+sonnet,s0_name,3,U1,7598f5a34389c8567a8017b7fae0513217a54429,genuine,9/28 admissible: reference
+sonnet,s0_name,3,U2,ef3243213e2ccd7e15d13358e95c895d09bb561a,genuine,9/22 admissible: reference
+sonnet,s1_intent,1,D1,0de83186cd6943a9a97eaa47915decefb1970413,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,1,D3,bff3e03731ade8eaace863827f393defd68b0f9a,contextual,"8 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,1,F1,61aa1a815670da2b7e9a5aaccbf04b0f8e24b65f,genuine,9/30 admissible: reference
+sonnet,s1_intent,1,F4,b5c0999b3e6961462626038cc64b050929f750b9,genuine,8/26 admissible: reference
+sonnet,s1_intent,1,H3,70fadf699880e5c1f29515119c26f9d0030191e7,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,1,H5,34918fd29d633c8da69b1cb60ced64e83faccb81,genuine,4/15 admissible: reference
+sonnet,s1_intent,1,H7,cf5cb7f471d0694831885b0ceffd87d70a2943b0,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,1,H8,fd6af88920be107d7e97efce105bfe7d85b1855d,genuine,7/24 admissible: reference
+sonnet,s1_intent,1,HP1,9c83e87b7db76df007cb196a22b3a666504d3517,error,KeyError
+sonnet,s1_intent,1,O1,17584f5a32d8cfb1dd9ea70d28a2fae6c2cb8728,genuine,7/11 admissible: empty
+sonnet,s1_intent,1,O1b,14b68063d1c1f57376159cb4da0c01b95fee6ccd,contextual,"7 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,1,O3,f80c9964fbe186327e5d2ebd2426eb6502bf7de3,genuine,6/17 admissible: reference
+sonnet,s1_intent,1,S1,2df946303243546bfb916465e02c54600e180213,genuine,9/30 admissible: reference
+sonnet,s1_intent,1,U1,ef38406d6d1b2632b92a5976c0c5777f817a717e,genuine,9/28 admissible: reference
+sonnet,s1_intent,1,U2,105d2fa269a7162e4bea0b712d05f2926ce3878d,genuine,9/22 admissible: reference
+sonnet,s1_intent,2,D1,e4de6a640f4707266f63a677d59c03990830d8fe,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,2,D3,26a2dc7bba1f62f6e81615d111767a0bebdc7d9e,contextual,"8 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,2,F2,daebca0d4d55f1d3b906be04d0b1461fe882c01a,genuine,9/30 admissible: reference
+sonnet,s1_intent,2,F4,91815a5b6284472cafa482a8b2f99b3c8600cb1c,genuine,8/26 admissible: reference
+sonnet,s1_intent,2,H3,5b52f197678240bb0b453d01df1a1d39796a29ec,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,2,H7,5eb875e4484b9913dd9487685bdf1e8ea18be9e0,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,2,H8,d5c5570ff16ea6305fb7e57c14940ae81fd7a8b2,genuine,7/24 admissible: reference
+sonnet,s1_intent,2,HP1,59134736b31b08c0f81733168be73f79717c2a84,error,KeyError
+sonnet,s1_intent,2,O1,6375eaec547cd6a017f75774659fd74749de86b4,genuine,7/11 admissible: empty
+sonnet,s1_intent,2,O1b,e96a4961a3c52ef1801367f521931c1790a6115a,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,2,O3,d411a0cb5b1ee40a8c845d5db280bdf847ce9ddd,genuine,6/17 admissible: reference
+sonnet,s1_intent,2,S1,3ae75da7f52dfb122ec713a851d628e761b80aed,genuine,9/30 admissible: reference
+sonnet,s1_intent,2,U1,f3056963edc43f49d5b3cd857d47e31c2fddb641,genuine,9/28 admissible: reference
+sonnet,s1_intent,2,U2,e36e14484211d1ef89f9b384eac527fa6f0bff90,genuine,9/22 admissible: reference
+sonnet,s1_intent,3,D1,b5e62d1ec0afdac69efda22e5c5f427f84c647ba,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,3,D3,ae39360a6df4763f7c647c57cdfc66e7f6251127,contextual,"8 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,3,F2,6ebcfb1f1b3bf3e07cf13168c0f4474947124a1b,genuine,9/30 admissible: reference
+sonnet,s1_intent,3,F3,a6e5f0002fee6d76a2c49caf550082f52f572e9c,genuine,9/30 admissible: reference
+sonnet,s1_intent,3,F4,6c53296d69a2760eeb9c3fef228f4c40898af526,genuine,8/26 admissible: reference
+sonnet,s1_intent,3,H3,1e5def70b64d1993e003fd8aed26367e589abb0e,contextual,"1 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,3,H5,b8296b8568ba3147893a750e1458ca5ffc8bbb89,genuine,4/15 admissible: reference
+sonnet,s1_intent,3,H7,d84e7103413120df06f64a65fb3384e10bdb39ba,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,3,H8,9fcfe7e15b9d8c7ee5d0128f526a6c646f3fec5f,genuine,7/24 admissible: reference
+sonnet,s1_intent,3,HP1,fd50e4f7af77f49940b4d88985bb02d1070be7e8,error,KeyError
+sonnet,s1_intent,3,O1,9623b0f408addaa8266807eb70afb37a3c9b262c,genuine,7/11 admissible: empty
+sonnet,s1_intent,3,O1b,8c1ce041c9e731ff2d4c0c1bfb8c37771caa0e95,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s1_intent,3,O3,4dc897b00dcc47e9fb9b987460d5c3b6aa0f55a7,genuine,6/17 admissible: reference
+sonnet,s1_intent,3,S1,616509e43b63c8cf6a3b8faa0f17954d27d9f902,genuine,9/30 admissible: reference
+sonnet,s1_intent,3,U1,de2d04b2ea050b3be8a2375242f7b1f20bb88471,genuine,9/28 admissible: reference
+sonnet,s1_intent,3,U2,734d7890452211476a0ce2323f64c08becfd1498,genuine,9/22 admissible: reference
+sonnet,s2_rules,1,C2,c689ae88fad4d4648e154a0816e0c7de54a492d5,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s2_rules,1,F1,ecf48a65a508fa7071e0107c62b0a735aa90471f,genuine,9/30 admissible: reference
+sonnet,s2_rules,1,F3,f1395f34747479af63dcc126291947e90ca439b6,genuine,9/30 admissible: reference
+sonnet,s2_rules,1,H7,87f23f8dc24385c97e39c3e68067272063900506,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,1,O1b,a74981c00b29e53a22e8215810d3040c925fa04b,error,aborted
+sonnet,s2_rules,1,O3,4af393eec5d111d14d8151f389dca593c8b59893,genuine,3/7 admissible: remove 10-40
+sonnet,s2_rules,1,U1,0cfdcfdd2d0d8f513429560a4121d210bef2409e,genuine,9/28 admissible: reference
+sonnet,s2_rules,1,U2,a3f77066fbfb1d4045604818eaf73d2c5cb6dd3f,genuine,9/22 admissible: reference
+sonnet,s2_rules,2,C2,ee95ae68abf6efe9e314ab2bf8c740b8270d30ea,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s2_rules,2,D2a,793d8ea7768b2a3ecdee61797f7d03600c6538db,error,aborted
+sonnet,s2_rules,2,F1,dd713af2363e35cafa7112fc25bcaaaad34fae41,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,2,F4,425d9a65b5c88a9b181f2d65430cee6378981d58,error,aborted
+sonnet,s2_rules,2,H7,e00452fa13432b133252c0b6e162a24386b65dec,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,2,O1b,486e0a345da44cd28721517094105efbebca0016,contextual,"6 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,2,O3,5a5a4ed0607c201a933807c4c0cfb390d0fc5185,genuine,3/7 admissible: remove 10-40
+sonnet,s2_rules,2,U1,4f12c74afb727233dd9ec9da7d2b87d5f2c43136,genuine,9/28 admissible: reference
+sonnet,s2_rules,2,U2,9113327971fb8082d910cfa82cb7008df5ef7984,genuine,3/5 admissible: empty
+sonnet,s2_rules,3,C2,4af450845abf1d1538008076ae2567de85d9dc04,genuine,"1/15 admissible: add (10, 48)"
+sonnet,s2_rules,3,D2b,b2fe1567cb511ff9a52ab07046805eb00d620bcb,error,aborted
+sonnet,s2_rules,3,F1,2bf4c9773a8cceeacc025481c0a6b93fba61a908,contextual,"2 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,3,H7,2c5e2982642fab88fd22dbc43e602313f19a4238,contextual,"13 mismatches, all on schedules violating other constraints"
+sonnet,s2_rules,3,O3,b4714d0d6283f1001361823545837fe49818e09c,genuine,3/7 admissible: remove 10-40
+sonnet,s2_rules,3,S1,6fec84f9d764058d157be3563aae98346335826e,error,TypeError
+sonnet,s2_rules,3,U1,853a541e63eeb09301afcef4006d94dbfb4dacd4,genuine,9/28 admissible: reference
+sonnet,s2_rules,3,U2,5db3aca400ad3e3131ae75ea203c7d7de9bbe361,genuine,3/5 admissible: empty
+opus,s0_name,1,C2,995fbbed4ad2af5d856717674ae0db39ab5b38a3,genuine,"1/15 admissible: add (10, 48)"
+opus,s0_name,1,D1,6ae774a199fb7df4c907b78683fc7f20fc3a2412,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s0_name,1,D2a,218f2755a7d80c0d3ad2a34dc67d4536a410cbac,error,aborted
+opus,s0_name,1,D2b,e58d32bf9d50155ceba0fbfc41142e360e354b76,contextual,"5 mismatches, all on schedules violating other constraints"
+opus,s0_name,1,F1,e03f906785a29c068e3640347a5009330c2ea8ac,genuine,9/30 admissible: reference
+opus,s0_name,1,F2,71d8daf588624c387aabcc700df18ee60d8d6dfb,genuine,9/30 admissible: reference
+opus,s0_name,1,F3,72d041725c0d4f7bf74e7ad72575dc7c6cfab3a8,genuine,9/30 admissible: reference
+opus,s0_name,1,F4,eb1fda25e6c9099462a41d6a36fb420c1ade5369,genuine,8/26 admissible: reference
+opus,s0_name,1,H13,c06d081241aae8b4cf2352ab524f5bc80c880ec3,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s0_name,1,H3,b041f3c5567a750bec2471fb08687a85ebedc453,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s0_name,1,H5,a33cd0bf6ceb0d2f9abf21032a9d9bbfbf8a21aa,genuine,4/15 admissible: reference
+opus,s0_name,1,H7,03bbbc2be3742fdc6a5b0fda480b21a0a9d545b3,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s0_name,1,H8,59491fb19455e2a9fb3aa3af704bf9e23d3b6464,genuine,7/24 admissible: reference
+opus,s0_name,1,HP1,fdc52468cb0db17002117dbf94de62710559c039,error,KeyError
+opus,s0_name,1,O1,c47a2aa406dfc434faba6df54146da192b0a03e7,genuine,7/11 admissible: empty
+opus,s0_name,1,O3,b04a2e3d91878b1ff020b94afd39984a2dadbdd1,genuine,6/17 admissible: reference
+opus,s0_name,1,S1,efce9456c446091be23c395a6f6186d14c8e6856,genuine,9/30 admissible: reference
+opus,s0_name,1,U1,c5dc7c5f9f8d342ed01d290a21669da160145087,genuine,9/28 admissible: reference
+opus,s0_name,1,U2,6d6dc37c8921833e84fbbf885589796b1b69735e,genuine,9/22 admissible: reference
+opus,s0_name,2,C2,f0e39a94b55a50490599831ef44ec51e6f3ee511,genuine,"1/15 admissible: add (10, 48)"
+opus,s0_name,2,D1,230748a4d30ef360bf75b653d7fa16a7c7320e33,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,D2b,e29a788328042fe4b7ee8130fe4e793fef654d05,contextual,"5 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,D3,c20019c9e41d0dfde15f6227560acde12b74c470,contextual,"8 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,F1,0ff87d35d622a9cf75397d9bcae27fdcd4e24895,genuine,9/30 admissible: reference
+opus,s0_name,2,F2,0ab6a8904832d37746054e24d87c0f643f4b1586,genuine,9/30 admissible: reference
+opus,s0_name,2,F3,0251ad6cd8b5798d9daae235a155a849b34881aa,genuine,9/30 admissible: reference
+opus,s0_name,2,F4,11857670580c0c43cb253c157a868a619ea9f3a2,genuine,8/26 admissible: reference
+opus,s0_name,2,H13,2c06ce5511428ce167b560b59fcade1e5f8bf19f,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,H3,8219e14813ed3b455b82d4b3437c4b80e621c5e6,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,H5,c4c96c48c6253e8f4a7d1b6db3e3eab8a23a61e5,genuine,4/15 admissible: reference
+opus,s0_name,2,H7,ed68297797901ea79b478d7af1bd3b06a6f15697,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,H8,37fa718f1ff86a0347c4f0331519c06207ba78ac,genuine,7/24 admissible: reference
+opus,s0_name,2,HP1,d979fdfb54f013d9eacbde6c6974d5bc8395d8b6,error,KeyError
+opus,s0_name,2,O1,24705527abb0f81ab7de80edddfb5989bd745635,genuine,7/11 admissible: empty
+opus,s0_name,2,O2,63f554d20dfe105093ea03173b190660ece82cec,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s0_name,2,O3,ade017d2126825a3c3902642bedd51f7fddbe4d8,genuine,6/17 admissible: reference
+opus,s0_name,2,S1,6fd70f4996dcd88132b361f177533c13fa96cd8e,genuine,9/30 admissible: reference
+opus,s0_name,2,U1,d82937e5879ed483b261a1e8c548a18189533a01,genuine,9/28 admissible: reference
+opus,s0_name,2,U2,b49742c51bca3c1ea3b9470de6a4aab57d9432c3,genuine,9/22 admissible: reference
+opus,s0_name,3,C2,09106761018a71a12a309767c53b3313f7b5df60,genuine,"1/15 admissible: add (10, 48)"
+opus,s0_name,3,D1,0bc16593ad38df4451f732ad79058e5c91045d1e,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s0_name,3,D2b,69944d4c97eb7e28b8836b3fa7a4324bb3865ad5,error,aborted
+opus,s0_name,3,D3,cee9d3f45c59b1b6e70e5d134c425b853427087b,contextual,"8 mismatches, all on schedules violating other constraints"
+opus,s0_name,3,F1,fbff41e7e0e501f424af54db6423a661d874dce9,genuine,9/30 admissible: reference
+opus,s0_name,3,F2,e88cb8a7e059b77277009b41ce1ce699c69aec84,genuine,9/30 admissible: reference
+opus,s0_name,3,F3,755f6d7dd5c5ed952ca61324fb8d80127fe1d0c4,genuine,9/30 admissible: reference
+opus,s0_name,3,F4,261c052578c5136dbb0c710e120a7a8bf429334b,genuine,8/26 admissible: reference
+opus,s0_name,3,H13,90f172f39e3e1b583b8e523bad21af5439a87df6,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s0_name,3,H3,ecba896b1b37812941b476bd5376eb5baee896e9,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s0_name,3,H5,9e2e79ce1f394eec8e54bb8567a9a941adcfc67f,genuine,4/15 admissible: reference
+opus,s0_name,3,H7,3d75bf04fe2165264374f3d6f7e15ea6e12d8afc,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s0_name,3,H8,62d108a8a43267d4a5fb435915e8cca63e58d2ad,genuine,7/24 admissible: reference
+opus,s0_name,3,HP1,36f630c766b7732d2180fb38cd6c3e88673b8196,error,KeyError
+opus,s0_name,3,O1,377e0755ebcad3ce03d4570b4fbba0dbc675723b,genuine,7/11 admissible: empty
+opus,s0_name,3,O3,24c12a12701c26d3efe3e778e9907de41ef7ed11,genuine,6/17 admissible: reference
+opus,s0_name,3,S1,9f119e7cdbcb5c3222ca36cd782ecaee8736e94b,genuine,9/30 admissible: reference
+opus,s0_name,3,U1,10637f33f1f736aff4bd165086a7e79923fb539f,genuine,9/28 admissible: reference
+opus,s0_name,3,U2,55e7c0b8ea56830ce3b5dab6a23d5c679644e496,genuine,9/22 admissible: reference
+opus,s1_intent,1,C2,8d73df938e636f88c16323dd2db34592a3c41466,genuine,"1/15 admissible: add (10, 48)"
+opus,s1_intent,1,D1,1dbe622ada387e44341ea95881b6501113b78bca,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,D2b,292b444ba5a1f7aeabb9677b77dd5a2d7e97d250,contextual,"5 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,D3,3ea61a16b19c29422fec9df59cb5b1040eaea041,contextual,"8 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,F4,db00ba8063efefbe7258f3c37cab20ca63946e2a,genuine,8/26 admissible: reference
+opus,s1_intent,1,H13,1918add91ec5b8c0818f9cab5b4d194534c9a39e,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,H3,9d4000003850ee3fe01f42181c0eeaf7c89fe117,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,H5,1ed1ff357a1877ad9907f65d27aacbd475d47639,genuine,4/15 admissible: reference
+opus,s1_intent,1,H7,cc0bddcedb42008f0415cf6fca1578b96225b728,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,HP1,b34e667c83062c705edbd337739df9c116ea6527,error,KeyError
+opus,s1_intent,1,O1,71b67fafcddc6a9a33f2cea16f763b3377b7d9c1,genuine,7/11 admissible: empty
+opus,s1_intent,1,O1b,0e2e193b86217ed330472507b84b2bc7056e0a13,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,O2,8202f93f3d257cffbc80654c789656c5166e2bca,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,1,O3,6e22235e1705761186cea60402844430d16e2277,genuine,6/17 admissible: reference
+opus,s1_intent,1,S1,fd2c76709793d145e7691c45f7cecf91d83cdbf5,genuine,9/30 admissible: reference
+opus,s1_intent,1,U1,303fdb3dc2de44691b8719f0866b47b665440d54,genuine,9/28 admissible: reference
+opus,s1_intent,1,U2,4f39d9abb5a7da70ea50a55f60559f7efd880599,genuine,9/22 admissible: reference
+opus,s1_intent,2,C2,ed555796f3bacbe72b4e153ac39346834d9b61c1,genuine,"1/15 admissible: add (10, 48)"
+opus,s1_intent,2,D1,ec3b01c6d328d91fda63d28a4a2749f274bc7caf,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,D3,8418cf712103cee7b154f6ea1f36147b2d2a30fc,contextual,"8 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,F4,4c46052870621c7ee17c2068c95af9de72347c41,genuine,8/26 admissible: reference
+opus,s1_intent,2,H13,27d48f9c41a304b8a787bd734243d16f9157c166,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,H3,871baf3a3aafdc7e27839db6eb3ce3ac690b8247,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,H5,88d8e9ec08d19abf15b7fb2287765cc23d11a4be,genuine,4/15 admissible: reference
+opus,s1_intent,2,H7,4cf159b5ce51897443abc1c205a0c5b38d482495,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,HP1,842e31fbc62cbac53c3c8df4c2b68cadb251b1ea,error,KeyError
+opus,s1_intent,2,O1,8f5cb5c3d23ec2dfeff969e5b2b1d97d2dcd1670,genuine,7/11 admissible: empty
+opus,s1_intent,2,O1b,0317d40fe0c96896e23de249b2c732fb54c1521c,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,2,O3,48dd107f8783da95693c8e86a5fffeae552b2642,genuine,6/17 admissible: reference
+opus,s1_intent,2,S1,3260ebf32dc2c0c78947c2a574685d8ad6d54219,genuine,9/30 admissible: reference
+opus,s1_intent,2,U1,b12336e286e60cdc45ff718e30dc8ddd7de2c22e,genuine,9/28 admissible: reference
+opus,s1_intent,2,U2,ac75846887ba9128b94ec29118fe94a156fd5f49,genuine,9/22 admissible: reference
+opus,s1_intent,3,C2,f37bcf150626b668d8eeb04fda49d76597c1d23a,genuine,"1/15 admissible: add (10, 48)"
+opus,s1_intent,3,D1,c9b59edd801d348b9a471edda863c9dd58c9cd3d,contextual,"2 mismatches, all on schedules violating other constraints"
+opus,s1_intent,3,D2a,853dcb68262df4c58086e0150120609126456ca0,error,aborted
+opus,s1_intent,3,D3,28ecfd5619ff89515c4dbd8e7cb4bf2d3dab515b,contextual,"8 mismatches, all on schedules violating other constraints"
+opus,s1_intent,3,F1,13f34acf77c3f101129f4f642e049df5c64c15fe,genuine,8/29 admissible: reference
+opus,s1_intent,3,F4,55ddda31e35034439f4882edf4e4b7817d66d7c3,error,aborted
+opus,s1_intent,3,H13,d928c98ef8aec76a267e1f7c2b6a24d72dfa5585,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s1_intent,3,H3,e89d546910ed2dee0156acd28c8672b1b9197f22,contextual,"1 mismatches, all on schedules violating other constraints"
+opus,s1_intent,3,H5,6880e0ee441cb577abb4484e621997a69e9ef8b3,genuine,4/15 admissible: reference
+opus,s1_intent,3,H7,f1899ca0862bab8bb525308b8f6c862f1639aaee,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s1_intent,3,HP1,3422fe404e6e50976d31d113d71906daecb4ab17,error,TypeError
+opus,s1_intent,3,O1,9c858215ff9f8cccd09261885bd98a3c3fb444a8,genuine,7/11 admissible: empty
+opus,s1_intent,3,O3,5615e9d671e30eba7243818547f70ef4be845e19,genuine,6/17 admissible: reference
+opus,s1_intent,3,S1,75dc842db059ec2b45b24d7aceb9646fd2fd2ce4,genuine,9/30 admissible: reference
+opus,s1_intent,3,U1,604ae2520aad88ba2a5169e61ee09bef1b22ba49,genuine,9/28 admissible: reference
+opus,s1_intent,3,U2,0dbceaef448346217e8eba18ae40cbf64c9fac8a,genuine,9/22 admissible: reference
+opus,s2_rules,1,C2,69e98c8f6b8ddaffc5635163631b8ac6cd0d68f0,genuine,"1/15 admissible: add (10, 48)"
+opus,s2_rules,1,F4,cf44d67bd573c163e34e8aa6ead2b8152552aa03,genuine,8/27 admissible: reference
+opus,s2_rules,1,H7,7b640f395f74b6edccd3186342fabb7e8bec56e5,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s2_rules,1,O3,9781095bbcd27e51663cf8bb00df3c89bbf55ee5,genuine,3/7 admissible: remove 10-40
+opus,s2_rules,1,U1,c61af9f203fd90bad735bd9e9e1b2fc4bcf0901a,genuine,9/28 admissible: reference
+opus,s2_rules,1,U2,048c45a4926eca7ee73c2cd9b8d45509a7bd9cf7,genuine,3/5 admissible: empty
+opus,s2_rules,2,C2,733dd840da0ef650615e3d540af8c1f9ce901867,genuine,"1/15 admissible: add (10, 48)"
+opus,s2_rules,2,F4,6a69706545c884a64de8964c52bf1c3c1af72fa4,genuine,8/27 admissible: reference
+opus,s2_rules,2,H7,9609ccc3cd1a7b832264703782dce9ea4cf811dc,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s2_rules,2,O3,f95576cf57ff367f2cc9336a752d602dbed33ae7,genuine,3/7 admissible: remove 10-40
+opus,s2_rules,2,U1,2404684fa604dfd71f8af72078f8783c337276af,genuine,9/28 admissible: reference
+opus,s2_rules,2,U2,4e2a946fa645185899c8eaf9eead80027b3083f5,genuine,3/5 admissible: empty
+opus,s2_rules,3,C2,7eff1ee156911c904ca4b57878008d6857e2c27c,genuine,"1/15 admissible: add (10, 48)"
+opus,s2_rules,3,F4,b7350a2a3755fc199c93cbb2a763ce6386477405,genuine,3/12 admissible: reference
+opus,s2_rules,3,H7,b7c09ba67592aaa1142e4f6313962af667f92247,contextual,"13 mismatches, all on schedules violating other constraints"
+opus,s2_rules,3,O3,72c803bae89f95b6aeb9d5a8c2058992c7bb3c31,genuine,3/7 admissible: remove 10-40
+opus,s2_rules,3,U1,b23a657f4fb9a228c27ce8e4c33918109260687b,genuine,9/28 admissible: reference
+opus,s3_spec,1,H13,59e12f0b1a46fb8ddb06c45c659d9f397ee036c4,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s3_spec,2,H13,98dd46bb7e0d643d968e67942e616faf2080c1b1,contextual,"6 mismatches, all on schedules violating other constraints"
+opus,s3_spec,3,H13,3460f6953e3339437b5126a078793c6346222821,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s0_name,1,C2,2ae471ac09efe9e6f5b55c8b5d6a6d12a44efdc5,genuine,"1/15 admissible: add (10, 48)"
+haiku,s0_name,1,D1,e74d53b8c779058c622f648c7e1016b96d7a1c8a,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s0_name,1,F1,976049b15af902e7da2ca562094b05572f8998c3,genuine,5/23 admissible: reference
+haiku,s0_name,1,F2,095aa69c5913b75e012c3cbf1215b942847dfdbe,genuine,9/30 admissible: reference
+haiku,s0_name,1,F3,e0acbe89f8b8145531cd07868f82fc07ca320aa8,genuine,8/29 admissible: reference
+haiku,s0_name,1,F4,ee4715a7d931d48e01eac16b46757573e2121b6d,genuine,8/27 admissible: reference
+haiku,s0_name,1,H10a,6d50f23da1fe28edc9f9ca86c94d14485494eefe,genuine,3/14 admissible: reference
+haiku,s0_name,1,H3,4bd67dbd819b67f567e74ae369d18f60f30d6e44,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s0_name,1,H7,2195801609326093e3431aca0336ba36f1d595ef,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s0_name,1,H8,85393436d98e472d72c1d30d86e37208346b6cb1,genuine,7/24 admissible: reference
+haiku,s0_name,1,HP1,12b63ab409e41091afed24e6d0a5c0e6c99aebec,error,KeyError
+haiku,s0_name,1,O1,1aaa7632d0720e98e815f20983bd52f434cafac9,genuine,7/11 admissible: empty
+haiku,s0_name,1,O2,260c7d7f3ed362ef4ede649d152cb70d23373255,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s0_name,1,O3,7ab9a2b587b819462bf3ea48532306fdf62c5d98,genuine,6/17 admissible: reference
+haiku,s0_name,1,S1,60719a07fa166a6fe99bb7e463ccf3a31bc653f3,genuine,9/30 admissible: reference
+haiku,s0_name,1,U1,06b3931ea505fdf62aa297515d2cf211d3ca7dd1,genuine,9/28 admissible: reference
+haiku,s0_name,1,U2,beb5d1373327cff014bad40f9902f5e800905ddb,genuine,9/22 admissible: reference
+haiku,s0_name,2,C2,edc030da94315ca7e0f147751fc9dc5f76223f8e,genuine,"1/15 admissible: add (10, 48)"
+haiku,s0_name,2,D1,671e398b01747b8539b9359098658c424fd4b526,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s0_name,2,F1,24f5dc0f70d6a1f415ac921425a6d47dc3717beb,genuine,9/30 admissible: reference
+haiku,s0_name,2,F2,e2cf5ba58f62afe92d8a8271d4d9d5c2b6cd780b,genuine,9/30 admissible: reference
+haiku,s0_name,2,F3,5d76ffd772c0e6c0b576dc49052bfdec591e56c5,genuine,8/29 admissible: reference
+haiku,s0_name,2,F4,634c3d05da62444a4cd56ea82faa9bdd3ea3169a,genuine,8/26 admissible: reference
+haiku,s0_name,2,H10a,010ff808cbed8db36eb79755dc1660d1456ac1df,genuine,3/14 admissible: reference
+haiku,s0_name,2,H3,41858f66408f3eae7483ea88b6a93f957cd11746,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s0_name,2,H5,c11e237638402f0f53852b926e8bd07c387cdf52,genuine,4/15 admissible: reference
+haiku,s0_name,2,H6,e8a13361c885b165d416c7416572007cfb2b5b65,contextual,"15 mismatches, all on schedules violating other constraints"
+haiku,s0_name,2,H7,f8e1b4720f3284e6c2847f2fd191a46898a1ad4c,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s0_name,2,H8,3ab2e77bb1861ad62120e91a721990daaaf2aa37,genuine,7/24 admissible: reference
+haiku,s0_name,2,HP1,4265b749905dbf9333440804b355a409bf77e4a3,error,KeyError
+haiku,s0_name,2,O1,72cbc248334076c729366813325f8582625266d4,genuine,7/11 admissible: empty
+haiku,s0_name,2,O1b,48cceaaafbfa21bc05fd7a5510c3db1ff50259d3,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s0_name,2,O3,33105d7cb2bf153c0827bda5fb139f1029bf758e,error,KeyError
+haiku,s0_name,2,S1,41590872d599083016399810ae5b543c40ca3727,error,TypeError
+haiku,s0_name,2,U1,f8434040ce8b5053d42ca9d3e9ce67c59e634049,genuine,9/28 admissible: reference
+haiku,s0_name,2,U2,c257f2a7396121fb712048c0301fe5adcd702a3e,genuine,9/22 admissible: reference
+haiku,s0_name,3,C2,86426b3d8865a1ab6f2b28942226407ad7befc0e,genuine,"1/15 admissible: add (10, 48)"
+haiku,s0_name,3,D1,bc56e3daec4e3ff22864498d2b00127133707e88,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s0_name,3,D2b,75fa9c29c39f30b4d289081761cca51940085050,contextual,"5 mismatches, all on schedules violating other constraints"
+haiku,s0_name,3,F1,0902719a0886ba635d65a934e3633608f94a6b90,genuine,9/30 admissible: reference
+haiku,s0_name,3,F2,de499c1eec1d1ce1dabc9df4289e26b84148e78e,genuine,9/30 admissible: reference
+haiku,s0_name,3,F3,97cbc5af38eab1b185f215050c1c662d5ca476d7,genuine,8/29 admissible: reference
+haiku,s0_name,3,F4,83975e6d08089ec81633f739cab510363577c659,genuine,8/26 admissible: reference
+haiku,s0_name,3,H3,2ec756557e1f809538c5aa9f0a4f7fc10f48219f,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s0_name,3,H7,96625d2a017ff356568f64778b96b0b784ab9a5e,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s0_name,3,H8,f2c65ce21dcb3e34dc823b645f9a83b80058344e,genuine,7/24 admissible: reference
+haiku,s0_name,3,HP1,d452340c693ba894bb697d90dc0d0398baa327a3,error,KeyError
+haiku,s0_name,3,O1,d83b709696768eae5580f63f6eefd9f7079fbc57,genuine,7/11 admissible: empty
+haiku,s0_name,3,O1b,8f7252e0239f62258f46b8c1229a39a3f1ac8f72,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s0_name,3,O2,f363b8282f6cb303e3e3476c416ba1082dc16f4e,genuine,3/12 admissible: reference + all candidates hired
+haiku,s0_name,3,O3,d96980d694b96b4d487323021a8e95126b00602d,genuine,6/17 admissible: reference
+haiku,s0_name,3,S1,aa9e51c1ca317c079e392c17d7c7edc994b25021,error,TypeError
+haiku,s0_name,3,U1,2dad9d4da53ccfb5482ac2d46041615a6905f842,genuine,9/28 admissible: reference
+haiku,s0_name,3,U2,1114ed30649103870e853633221305c8bda5365a,genuine,9/22 admissible: reference
+haiku,s1_intent,1,D1,ea18f325300ea4a976767191ada8feaf6898d02c,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,1,D3,bf71f5e4f78f2c8e593d3d04d795ccf7098ba7fa,contextual,"8 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,1,F4,0fda230986cdc134a1c5dabee3d113c3cd240cca,genuine,8/27 admissible: reference
+haiku,s1_intent,1,H10a,7d446ef935a6fa3de7ce7e4ec734eea90be4b903,genuine,3/14 admissible: reference
+haiku,s1_intent,1,H3,df2c2e83bdc21913b26e0704da35f88c6f3038a4,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,1,H5,4f487830576f2e1cee51ed998ed6aecd8cfa3302,genuine,4/15 admissible: reference
+haiku,s1_intent,1,H7,2206b122d846b61d72f40e35ab4852807ed164b1,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,1,H8,7367873771567e83f9fb3933420f7f37c4fa43d0,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,1,HP1,5ecaa5f51f93744b36f6ad36b22f8ba241ebe426,error,KeyError
+haiku,s1_intent,1,O1,63212d6eef54a5c4ead0cdc7203a0522f4652e50,genuine,7/11 admissible: empty
+haiku,s1_intent,1,O3,cfc5bc863877fbb35a24e53ec2e574f014d5d9c2,error,KeyError
+haiku,s1_intent,1,S1,715063962f58fabc881fae3d3d037ac1bd38c73a,error,NotImplementedError
+haiku,s1_intent,1,U1,caaf131ce70723a3b732058f7b461535f4f0b871,genuine,9/28 admissible: reference
+haiku,s1_intent,1,U2,8d16f29b8ea56b340e5cddf85a368cef39a74bdf,genuine,9/22 admissible: reference
+haiku,s1_intent,2,D1,d89d527c3c3cd6aa59c4a3eb85f205849422cad9,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,2,D3,9f4cb4e6a21a0a62ab50ec5ee8dc6d7db0a58272,contextual,"8 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,2,F2,e311e0ba9691f82a83ac18cac02ab933c7e3b28e,genuine,8/29 admissible: reference
+haiku,s1_intent,2,F4,638806addba0d403b64c18a54fdf887cc340579d,genuine,8/26 admissible: reference
+haiku,s1_intent,2,H10a,65df8b24182bac3b87698bf809c0e4fe96c7fd4c,genuine,3/14 admissible: reference
+haiku,s1_intent,2,H3,512dd4e24bc4c340884cb18f05b9bfec4a05d0e2,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,2,H5,fba78883a3dcf31d3208f82a0efb8c179b6a3d6d,genuine,4/15 admissible: reference
+haiku,s1_intent,2,H7,e2b0b3d07a503d337a2f096c802ce9c3458185ec,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,2,H8,29c4d1369b8fd63bc182975873d2e152cd100088,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,2,HP1,627a19f664eb9ae1efb7e9c4e70aafa105c78a2b,error,KeyError
+haiku,s1_intent,2,O1,b320e0b484218ac46157bc6ab6c4e95f7e650dfb,genuine,7/11 admissible: empty
+haiku,s1_intent,2,O3,ec0ddd89d4ea6094f048395e34728e5cc3a257d0,genuine,6/17 admissible: reference
+haiku,s1_intent,2,S1,d93ad69a3b7473becf7c0f6cb35188b028fc01ea,error,NotImplementedError
+haiku,s1_intent,2,U1,5c1002de9ecb3ba6164d69928370e198a1220041,genuine,9/28 admissible: reference
+haiku,s1_intent,2,U2,72da03c7ceb3c03ae8e09784c0d00246222c92ef,genuine,9/22 admissible: reference
+haiku,s1_intent,3,D1,76a1123ca5adfd8308a448edb696cf3e334d5cbb,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,3,D3,0dfc959eb31b9c5809f982be49e6d68be04de2c3,contextual,"8 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,3,F2,cc95143c94e3f8f4ff41decaf533a9b19510dec0,genuine,8/29 admissible: reference
+haiku,s1_intent,3,F4,74c833219a7d3f2c71c98071848570665fa3b9a8,genuine,8/26 admissible: reference
+haiku,s1_intent,3,H10a,46b5a3fd354be4444f7e98ccf71713769a76d4cb,genuine,3/14 admissible: reference
+haiku,s1_intent,3,H3,21ec4ac89b819e89e66005e1687d973aaed3b2f0,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,3,H5,abbd7b6897772fcd3eb005042b6ab3458a6bb703,genuine,4/15 admissible: reference
+haiku,s1_intent,3,H7,eca8d8eb7fc8e7be70edca4021b07385b6ab52e7,contextual,"13 mismatches, all on schedules violating other constraints"
+haiku,s1_intent,3,H8,fd3c5850971377223a57dbda52f9dc7ded497e2d,genuine,7/24 admissible: reference
+haiku,s1_intent,3,HP1,43e5538ecf59d2425eb650833712f36b721d2e90,error,KeyError
+haiku,s1_intent,3,O1,9d5c4904039847450299a2872a38a48c5624aca9,genuine,7/11 admissible: empty
+haiku,s1_intent,3,O3,17660fa11e4f52974399f6e53a54b7308a9698b0,error,TypeError
+haiku,s1_intent,3,S1,b98f4a1946f4f0822e6f497349edff4b01d0ca77,error,NotImplementedError
+haiku,s1_intent,3,U1,64c5bc702b5e76e34a61d1c1666a23c36d072732,genuine,9/28 admissible: reference
+haiku,s1_intent,3,U2,501228298757f0c98548541c2c1e3fe86be98a05,genuine,9/22 admissible: reference
+haiku,s2_rules,1,C1,6555c073a999eca8df00958783bf47953038d984,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,1,C2,1b261d1b656505d984d19dd75e2e89cdc1caf9e0,genuine,"1/15 admissible: add (10, 48)"
+haiku,s2_rules,1,D1,cf7b80d26345031621a61ed7e00ba5f784891b02,contextual,"1 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,1,H6,06be4477af3ddeebf65a582ab8cfab91712ce3fa,contextual,"15 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,1,H7,28502d22b52c544dab7c2b0e6c4be77e82ebdb0a,genuine,"1/19 admissible: add (5, 96)"
+haiku,s2_rules,1,O3,b13616c081e55a0d2e64a303afb54d19dbb2a1a4,error,TypeError
+haiku,s2_rules,1,S1,957957be4b8192ca3cc5949f11013ad55247a36c,error,NotImplementedError
+haiku,s2_rules,1,U1,61d54605ef7593dcf36c635e9af9c0b2dc724a8d,genuine,9/28 admissible: reference
+haiku,s2_rules,1,U2,89a82dca13df440d0c8680fa2ffe95dbf2865499,genuine,3/5 admissible: empty
+haiku,s2_rules,2,C1,b90af6682f5f7f82db5a53d59300ab6eb050e322,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,2,C2,c4d517c978e265bbdb84a30efd041ef2f02bc760,genuine,"1/15 admissible: add (10, 48)"
+haiku,s2_rules,2,F1,1ea0c4347b046629b05c68bad656f0edc2f1f813,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,2,F4,40b3053c0d3ddeb3beab2f586f4f388b6a8a14b3,genuine,8/27 admissible: reference
+haiku,s2_rules,2,H7,4d1e056cd182fe522e8e0019ffa56468fc6554e3,genuine,"1/19 admissible: add (5, 96)"
+haiku,s2_rules,2,H8,7180aaf8d4b18264e4398919ecadf945b93dce14,contextual,"5 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,2,HP1,03d60ba3b3772817ce741bb9e5a4c4bcdabbf787,error,TypeError
+haiku,s2_rules,2,O3,a4a4142913be3bd0b91d038c64a576d32a4deef8,error,KeyError
+haiku,s2_rules,2,S1,c6ca1a42fa8e5c6cd7bc3ecd0791551d347dfc4e,error,NotImplementedError
+haiku,s2_rules,2,U1,1a1a304b09153ed623fa4e5bcf81426ed0fda748,genuine,9/28 admissible: reference
+haiku,s2_rules,2,U2,6ea54204d869ed733e25f3b598c4bd80e64e0aad,genuine,3/5 admissible: empty
+haiku,s2_rules,3,C1,30684a68a1c4d2af58fe9a95a5286bf3876d1d95,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,3,C2,e5a247e7372684a9ea54b5d69b148bd046b2eeac,genuine,"1/15 admissible: add (10, 48)"
+haiku,s2_rules,3,D2b,f66701af1b595d071fbb3df8e61ae11b68aa3d98,error,aborted
+haiku,s2_rules,3,F1,0c2431e1704174770038821794c8d271a401dcb0,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,3,H7,b602e7bd8fbfe1280bdb1a9c62ee694de8a064d7,genuine,"1/19 admissible: add (5, 96)"
+haiku,s2_rules,3,O1b,90a0a6a827f63ab377b1ba8e9d7ee9abd5c6a307,contextual,"3 mismatches, all on schedules violating other constraints"
+haiku,s2_rules,3,O3,26b1fe991d22fe3cef412a2e66848c74d52c4a37,error,KeyError
+haiku,s2_rules,3,S1,69fe91d135139e8513069641251028f43641dc62,error,NotImplementedError
+haiku,s2_rules,3,U1,877fd41ff07ff2b1e423843cfca7b76a01708d6a,genuine,9/28 admissible: reference
+haiku,s2_rules,3,U2,b0810f7838b3416fbedf882ac5e5073e5827f662,genuine,3/5 admissible: empty
+haiku,s3_spec,1,F1,c23c7fb71389bec633f1a2ec8da7cba7b22ee710,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s3_spec,2,F1,909943c177909e66a6cc78d5cc2d819362261445,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s3_spec,3,F1,c5fb2549fbd6a0c7ddf483791afebfd9f84e221d,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s3_spec,3,H13,5dfaa634682ecffb99e6945dca4c5189b04213fa,contextual,"6 mismatches, all on schedules violating other constraints"
+haiku,s4_formal,1,F1,aed1b2f874e0e34bf839f089d4177a0e50d727d0,contextual,"2 mismatches, all on schedules violating other constraints"
+haiku,s4_formal,1,H8,9411515d42247fd63e5c657d7ef14f72a6751b04,contextual,"5 mismatches, all on schedules violating other constraints"
+haiku,s4_formal,3,F1,75a3a43bc3675c7699ce4f70599c5181839f105b,contextual,"2 mismatches, all on schedules violating other constraints"
